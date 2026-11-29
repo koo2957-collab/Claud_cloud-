@@ -7967,6 +7967,7 @@
         const APP_RELEASE_DATE = '2026-10-14';
         const APP_RELEASE_NOTES = [
             { version: '1.5.7', date: '2026-10-14', notes: [
+                '묻는 창 줄임: 항목 창의 서식 지우기 · 자료실 폴더 지우기 · 건너뛰기 취소(이 항목만)는 묻지 않고 바로 하고, 알림의 [되돌리기]로 되돌림(영구 삭제·초기화처럼 되돌릴 수 없는 일은 그대로 물음)',
                 '검색이 넓어짐: 업무 제목·할 일 이름뿐 아니라 업무팁·처리결과·기록·서식과 붙인 파일 이름에서도 찾음 — 카드에 「찾은 곳」이 보이고, 누르면 그 할 일로 바로 감',
                 '일하는 화면 왼쪽 카드에서 겹치던 업무 제목·진행률을 뺌(제목은 가운데, 진행률은 가운데와 오른쪽 「업무 절차」에) — 왼쪽은 상태·마감·명령만. 업무 분담의 「내 담당 n%」는 그대로',
                 '색 맞춤: 오른쪽 「업무 절차」 패널 머리를 위 메뉴와 같은 남색으로(보라는 건너뛰기·처리결과 색) · 건너뛴 까닭 글자를 빨강에서 건너뛰기 색(보라)으로',
@@ -26196,7 +26197,7 @@ ${item.result.text}
                 if (!f) return;
                 const ids = store.filter(x => this._fbIsUnder(kind, x.id, id)).map(x => x.id);
                 const docs = (await cfg.getDocs()).filter(d => ids.includes(cfg.folderOf(d)));
-                if (!confirm(`「${f.name}」 폴더를 지울까요?${ids.length > 1 ? `\n안의 폴더 ${ids.length - 1}개도 함께 지워집니다.` : ''}${docs.length ? `\n안의 파일 ${docs.length}개는 지우지 않고 맨 위로 꺼냅니다.` : ''}`)) return;
+                // 묻지 않음: 파일은 지우지 않고 맨 위로 꺼내며, 아래 [실행 취소]·Ctrl+Z로 폴더와 파일 자리를 그대로 되돌림
                 const snapF = JSON.parse(JSON.stringify(store));
                 const prev = docs.map(d => [d.id, cfg.folderOf(d)]);
                 for (const d of docs) await cfg.setFolder(d.id, null);
@@ -26205,7 +26206,7 @@ ${item.result.text}
                 await this._fbRender(kind);
                 const undo = async () => { this._fbSaveFolderStore(kind, snapF); for (const [did, fid] of prev) await cfg.setFolder(did, fid); await cfg.afterChange(); await this._fbRender(kind); this.showToast('info', '↩', '되돌렸습니다.'); };
                 this._undoLast = undo;
-                this.showToast('success', '🗑', `「${f.name}」 폴더를 지웠습니다.`, 8000, { actions: [{ label: '실행 취소', onAction: () => { this._undoLast = null; undo(); } }] });
+                this.showToast('success', '🗑', `「${f.name}」 폴더를 지웠습니다${ids.length > 1 ? ` (안의 폴더 ${ids.length - 1}개도)` : ''}${docs.length ? ` — 안의 파일 ${docs.length}개는 맨 위로 꺼냈습니다` : ''}.`, 10000, { duration: 10000, actions: [{ label: '실행 취소', onAction: () => { this._undoLast = null; undo(); } }] });
             }
 
             // ═════ 메인 화면 업무 카드 — 바탕화면 방식 (한 번 클릭 = 고르기 · 두 번 클릭·Enter = 열기 · 오른쪽 클릭 메뉴) ═════
@@ -29507,13 +29508,18 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
             }
 
             deleteTemplate(id) {
-                if (!confirm('템플릿을 삭제하시겠습니까?')) return;
-
+                // 묻지 않고 지운 뒤 [되돌리기] — 목록의 제자리에 다시 넣음
+                const at = this.allData.templates.findIndex(t => t.id === id);
+                if (at < 0) return;
+                const tpl = this.allData.templates[at];
+                const redraw = () => { this.saveData(); this.updateStats(); this.displayTemplates(); };
                 this.allData.templates = this.allData.templates.filter(t => t.id !== id);
-                this.saveData();
-                this.updateStats();
-                this.displayTemplates();
-                this.showToast('success', '✅', '템플릿이 삭제되었습니다');
+                redraw();
+                this.showToast('success', '🗑', `템플릿 「${tpl.name || tpl.title || ''}」을 지웠습니다.`, 10000, { duration: 10000, actions: [{ label: '되돌리기', onAction: () => {
+                    if (this.allData.templates.some(t => t.id === id)) return;
+                    this.allData.templates.splice(Math.min(at, this.allData.templates.length), 0, tpl);
+                    redraw();
+                } }] });
             }
 
             // 개별 템플릿 내보내기
@@ -38966,8 +38972,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 const scrollEl = document.getElementById(`focus-checklist-scroll-${workflowId}`);
                 const preConfirmScrollTop = scrollEl ? scrollEl.scrollTop : 0;
 
-                if (!options.skipConfirm && !confirm('항목 건너뛰기를 취소하시겠습니까?\n건너뛰었던 항목들이 다시 활성화됩니다.')) return;
-
                 const { label, actionId, skippedItemIds } = currentItem.branchActionTaken;
                 this._freezeStartedAt(workflow);
                 this._markProgress(workflow);  // 분기 되돌리기도 업무 진행
@@ -39098,25 +39102,28 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 const originIndex = workflow.checklist.findIndex(c => c.branchActionTaken && c.branchActionTaken.actionId === skippedItem.skipActionId);
                 if (originIndex === -1) {
                     // 원본 항목이 삭제되는 등의 이유로 연결이 끊긴 경우: 다른 항목에 영향 없이 이 항목만 건너뛰기 해제
-                    if (!confirm('이 항목을 건너뛰게 한 원본 항목을 찾을 수 없습니다 (삭제되었을 수 있습니다).\n이 항목만 건너뛰기를 해제하시겠습니까?')) return;
+                    // 묻지 않고 풀고 [되돌리기](메뉴 이름이 이미 「건너뛰기 취소 (이 항목만)」이라 다시 물을 까닭이 없음)
+                    const snap = { skipped: skippedItem.skipped, skipReason: skippedItem.skipReason, skipActionId: skippedItem.skipActionId };
+                    const redraw = () => {
+                        this.syncAllParentsFromSubItems(workflow);
+                        this.saveData();
+                        this.refreshAIPanelDashboardIfNeeded();
+                        this.updateStats();
+                        if (this.selectedWorkflowId === workflowId) this.showProjectDetail(workflowId);
+                        else if (this.focusMode && this.focusedWorkflowId === workflowId) this.refreshFocusChecklist(workflow);
+                        else this.displayWorkflows();
+                    };
                     delete skippedItem.skipped;
                     delete skippedItem.skipReason;
                     delete skippedItem.skipActionId;
-                    this.syncAllParentsFromSubItems(workflow);
-                    this.saveData();
-                    this.refreshAIPanelDashboardIfNeeded();
-                    this.showToast('success', '↩️', '건너뛰기가 해제되었습니다.');
-                    this.updateStats();
-                    if (this.selectedWorkflowId === workflowId) {
-                        this.showProjectDetail(workflowId);
-                    } else if (this.focusMode && this.focusedWorkflowId === workflowId) {
-                        this.refreshFocusChecklist(workflow);
-                    } else {
-                        this.displayWorkflows();
-                    }
+                    redraw();
+                    this.showToast('success', '↩️', '건너뛰기를 취소했습니다.', 10000, { duration: 10000, actions: [{ label: '되돌리기', onAction: () => {
+                        Object.keys(snap).forEach(k => { if (snap[k] !== undefined) skippedItem[k] = snap[k]; });
+                        redraw();
+                    } }] });
                     return;
                 }
-                this.undoBranchOption(workflowId, originIndex);
+                this.cancelBranchSkip(workflowId, originIndex);   // 묻지 않고 [되돌리기]가 있는 길로
             }
 
             // ── 해당 없음 (현장 점검표의 N/A) ──
@@ -40548,36 +40555,43 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 
                 const format = item.formats[formatIndex];
                 if (!format) return;
-                
-                if (confirm(`서식 "${format.name}"을 삭제하시겠습니까?`)) {
-                    // IndexedDB에서도 삭제
-                    if (format.id && format.inIndexedDB) {
-                        try {
-                            await this.dbManager.deleteFile('formFiles', format.id);
-                        } catch (error) {
-                            console.error('IndexedDB 삭제 오류:', error);
-                        }
+
+                // 묻지 않고 지운 뒤 [되돌리기](2026-11-29) — 목록에서는 바로 빼고, 파일(IndexedDB)은 되돌릴 틈이 지난 뒤(12초)에 지움
+                item.formats.splice(formatIndex, 1);
+                const itemId = this.ensureChecklistItemId(item);
+                const detailKey = `${workflow.id}-${itemId}`;
+                const forms = this.checklistDetails[detailKey] && this.checklistDetails[detailKey].forms;
+                const dIdx = forms ? forms.findIndex(f => f.id === format.id || (f.name === format.name && f.size === format.size)) : -1;
+                const dForm = dIdx !== -1 ? forms.splice(dIdx, 1)[0] : null;
+                this.saveData();
+                this.refreshChecklistFormatsList(workflowId, index);
+
+                let closed = false;   // 되돌렸거나 파일까지 지워 더는 되돌릴 수 없음
+                const undo = () => {
+                    if (closed) return;
+                    closed = true; clearTimeout(timer);
+                    const wf = this.allData.workflows.find(w => w.id === workflowId);
+                    const it = wf && (wf.checklist || []).find(c => c.itemId === itemId);
+                    if (!it) return;
+                    it.formats = it.formats || [];
+                    it.formats.splice(Math.min(formatIndex, it.formats.length), 0, format);
+                    if (dForm) {
+                        const d = this.checklistDetails[detailKey] || (this.checklistDetails[detailKey] = {});
+                        d.forms = d.forms || [];
+                        d.forms.splice(Math.min(dIdx, d.forms.length), 0, dForm);
                     }
-                    
-                    // workflow.checklist[index].formats에서 제거
-                    item.formats.splice(formatIndex, 1);
-                    
-                    // checklistDetails[detailKey].forms에서도 제거하여 동기화 유지 (고유 ID 기반)
-                    const itemId = this.ensureChecklistItemId(item);
-                    const detailKey = `${workflow.id}-${itemId}`;
-                    if (this.checklistDetails[detailKey] && this.checklistDetails[detailKey].forms) {
-                        const detailFormIndex = this.checklistDetails[detailKey].forms.findIndex(f => 
-                            f.id === format.id || (f.name === format.name && f.size === format.size)
-                        );
-                        if (detailFormIndex !== -1) {
-                            this.checklistDetails[detailKey].forms.splice(detailFormIndex, 1);
-                        }
-                    }
-                    
                     this.saveData();
-                    this.refreshChecklistFormatsList(workflowId, index);
-                    this.showToast('success', '✅', '서식이 삭제되었습니다');
-                }
+                    this.refreshChecklistFormatsList(workflowId, wf.checklist.indexOf(it));
+                    this.showToast('info', '↩', '되돌렸습니다.');
+                };
+                const timer = setTimeout(() => {
+                    if (closed) return;
+                    closed = true;
+                    if (this._undoLast === undo) this._undoLast = null;
+                    if (format.id && format.inIndexedDB) this.dbManager.deleteFile('formFiles', format.id).catch(error => console.error('IndexedDB 삭제 오류:', error));
+                }, 12000);
+                this._undoLast = undo;
+                this.showToast('success', '🗑', `서식 「${format.name}」을 지웠습니다.`, 10000, { duration: 10000, actions: [{ label: '되돌리기', onAction: () => { if (this._undoLast === undo) this._undoLast = null; undo(); } }] });
             }
 
             // 처리결과 업데이트 (메인) - 원본 텍스트 저장만
