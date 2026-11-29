@@ -7963,10 +7963,10 @@
         // 새 버전을 배포할 때는 아래 세 가지(번호·배포일·바뀐 점)만 고친다.
         // 번호 규칙: 기능 추가는 가운데 숫자(1.1.0), 오류 수정만은 끝 숫자(1.0.1)를 올린다.
         // 업무 자료는 프로그램 파일이 아니라 브라우저 저장 공간에 있어, 파일만 바꿔도 그대로 남는다.
-        const APP_VERSION = '1.5.7';
-        const APP_RELEASE_DATE = '2026-10-14';
+        const APP_VERSION = '1.5.8';
+        const APP_RELEASE_DATE = '2026-11-29';
         const APP_RELEASE_NOTES = [
-            { version: '1.5.7', date: '2026-10-14', notes: [
+            { version: '1.5.8', date: '2026-11-29', notes: [
                 '되풀이 업무: 레퍼런스를 열고 왼쪽 [되풀이 정하기] — 「매달 n일」·「분기마다」를 정해 두면 그날 이후 프로그램을 처음 켤 때 새 업무(예: 「월간 보고 (2026년 12월)」)를 저절로 만들어 둠 · 마감 날도 함께 · 알림 [열기]·[되돌리기]',
                 '일정 창 [달력 파일로 저장]: 남은 마감(업무 전체 마감·할 일 마감)을 달력 파일(.ics)로 — 그 파일을 두 번 누르면 Outlook 같은 달력 프로그램에 들어가고, 전날 아침 9시에 알림',
                 '묻는 창 줄임: 항목 창의 서식 지우기 · 자료실 폴더 지우기 · 건너뛰기 취소(이 항목만)는 묻지 않고 바로 하고, 알림의 [되돌리기]로 되돌림(영구 삭제·초기화처럼 되돌릴 수 없는 일은 그대로 물음)',
@@ -7977,7 +7977,9 @@
                 '자동 백업: 환경설정 → 백업 및 복원 → 「자동 백업」 [켜기] — 바뀐 것이 있는 날마다 한 번, 다운로드 폴더에 저절로 백업 파일을 남김(허락을 묻지 않음 · 파일이 쌓이니 오래된 것은 가끔 지움). 인터넷 기록을 지우거나 PC를 바꿔도 「백업 파일로 되돌리기」로 되살림',
                 '[지금 백업하기]를 누르면 저장할 곳을 고르는 창이 뜸 — USB·공유 폴더에 바로 저장(크롬·엣지 · 다른 브라우저는 예전처럼 다운로드 폴더에) · 백업 파일을 빈칸 없이 적어 크기를 줄임(내용은 같음 — 자동 백업 파일과 같은 크기)',
                 '저장하지 못하면 알려 줌: 저장 공간이 가득 차는 등으로 저장이 안 되면 화면 아래 빨간 줄 「바꾼 내용을 저장하지 못했습니다」 + [백업 파일로 저장]·[다시 저장] (예전엔 아무 표시 없이 넘어가 다음에 켜면 한 일이 사라졌음) · 저장되면 줄이 사라짐',
-                '받은 업무 파일의 「건너뛴 까닭」 글에 기호(< > 등)가 섞여 있으면 편집 화면이 깨지거나 글이 명령처럼 실행될 수 있던 것 고침 — 글자로만 보임',
+                '받은 업무 파일의 「건너뛴 까닭」 글에 기호(< > 등)가 섞여 있으면 편집 화면이 깨지거나 글이 명령처럼 실행될 수 있던 것 고침 — 글자로만 보임'
+            ] },
+            { version: '1.5.7', date: '2026-10-14', notes: [
                 '(AI) AI 업무팁 중복 줄이기(AI로 채우기·AI 편집 세 칸): 단계 업무팁(단계 공통)에 이미 있는 줄 · 같은 단계 여러 할 일에 같은 줄은 프로그램이 걸러 단계에 한 번만 · 같은 근거 조문도 단계에 한 번 · 검토 화면에 「같은 내용 n줄 뺌 · n줄은 단계 공통으로」 · AI에게도 단계 공통 규칙과 줄 수(놓치기 쉬운 것 2줄·요령 3줄)를 알려 줌 · 「같은 뜻」 판단에서 숫자가 다르면 다른 줄(예전엔 「시행령 제25조」와 「제30조」를 같은 근거로 보고 빼던 것)',
                 '할 일 마감 알림: 켤 때 알림·왼쪽 「마감 임박」에 업무 이름 아래 「할 일 · 이름 외 n개」(마우스를 올리면 전부) · 업무 마감과 같은 날이어도 할 일이 묻히지 않음 · 누르면 그 할 일 줄까지 데려감 · 접힌 단계 줄에 그 안 할 일 마감 「할 일 D-1」',
                 '(AI) AI 길잡이 「법령·매뉴얼 점검」이 어디서 찾았는지 사실대로: 「연결한 자료 없음 · 법령·매뉴얼 전체에서 찾음」 / 「연결 자료 n개 + 전체에서」 · 연결 안 된 자료의 근거는 점선 + [＋ 자료 연결](한 번 누르면 이 업무 참고 자료, [실행 취소]) · 연결 안 된 자료는 더 꼭 맞는 조문만 보임',
@@ -8920,17 +8922,6 @@
                 });
             }
 
-            async getTemplate(id) {
-                if (!this.db) throw new Error('IndexedDB가 초기화되지 않았습니다');
-                
-                return new Promise((resolve, reject) => {
-                    const transaction = this.db.transaction(['templates'], 'readonly');
-                    const store = transaction.objectStore('templates');
-                    const request = store.get(id);
-                    request.onsuccess = () => resolve(request.result || null);
-                    request.onerror = () => reject(request.error);
-                });
-            }
 
             async getAllTemplates() {
                 if (!this.db) throw new Error('IndexedDB가 초기화되지 않았습니다');
@@ -8977,20 +8968,6 @@
                 });
             }
 
-            async getChecklistDetails(key) {
-                if (!this.db) throw new Error('IndexedDB가 초기화되지 않았습니다');
-                
-                return new Promise((resolve, reject) => {
-                    const transaction = this.db.transaction(['checklistDetails'], 'readonly');
-                    const store = transaction.objectStore('checklistDetails');
-                    const request = store.get(key);
-                    request.onsuccess = () => {
-                        const result = request.result;
-                        resolve(result ? result.details : null);
-                    };
-                    request.onerror = () => reject(request.error);
-                });
-            }
 
             async getAllChecklistDetails() {
                 if (!this.db) throw new Error('IndexedDB가 초기화되지 않았습니다');
@@ -11248,15 +11225,6 @@
                 }).join('');
             }
 
-            // 업무로 스크롤
-            filterByCategory(category) {
-                this.currentCategory = category;
-                this.currentPage = 1;  // 카테고리 변경 시 첫 페이지로
-                this.selectedProjectId = null;  // 카테고리 선택 시 업무 선택 해제
-                document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
-                event.target.closest('.menu-item').classList.add('active');
-                this.displayWorkflows();
-            }
 
             // 검색이 찾는 곳(2026-11-29 넓힘): 제목 · 업무내용 · 할 일 이름 + 업무팁 · 처리결과 · 여러 번 하는 일 기록 · 건너뛴 까닭 · 서식 이름 · 붙인 파일 이름(첨부·처리결과 첨부·예시).
             // 전임자가 업무팁에 적어 둔 말로도 찾을 수 있어야 인수인계 받은 사람이 쓴다. term은 소문자. 돌려주는 것: [{where, text?, index?}] — index가 있으면 그 할 일로 감
@@ -11325,11 +11293,6 @@
                 this.displayWorkflows();
             }
 
-            // 빠른 연속 호출 시 50ms 디바운스로 렌더링 1회로 압축
-            displayWorkflowsDebounced() {
-                if (this._dwTimer) clearTimeout(this._dwTimer);
-                this._dwTimer = setTimeout(() => { this.displayWorkflows(); this._dwTimer = null; }, 50);
-            }
 
             displayWorkflows() {
                 const container = document.getElementById('workflowList');
@@ -12037,26 +12000,6 @@
             }
 
 
-            // 탭 전환
-            switchProjectTab(workflowId, tabName) {
-                // 탭 버튼 활성화
-                document.querySelectorAll(`[data-tab-id^="${workflowId}-"]`).forEach(tab => {
-                    tab.classList.remove('active');
-                });
-                document.querySelector(`[data-tab-id="${workflowId}-${tabName}"]`).classList.add('active');
-
-                // 탭 콘텐츠 표시
-                document.querySelectorAll(`#tab-${workflowId}-checklist, #tab-${workflowId}-documents, #tab-${workflowId}-attachments`).forEach(pane => {
-                    pane.style.display = 'none';
-                });
-                document.getElementById(`tab-${workflowId}-${tabName}`).style.display = 'block';
-
-                // 첨부자료 탭 열 때 자료실 연결 파일 메타데이터 비동기 로드
-                if (tabName === 'attachments') {
-                    this._loadLinkedLibraryMeta(workflowId);
-                }
-            }
-
             // 자료실 연결 파일 메타데이터 로드 후 UI 갱신
             async _loadLinkedLibraryMeta(workflowId) {
                 const projectKey = `project-${workflowId}`;
@@ -12109,167 +12052,8 @@
                 const countEl = hd?.querySelector('.attach-sec-count');
                 if (countEl) countEl.textContent = `(${linkedIds.length + legacyCount}개)`;
             }
-            
-            // 체크리스트 탭 렌더링
-            renderChecklistTab(workflow) {
-                // 완료 여부 확인
-                const progress = workflow.checklist && workflow.checklist.length > 0 
-                    ? this.calculateProgress(workflow) 
-                    : (workflow.completedDate ? 100 : 0);
-                const isCompleted = progress === 100;
-                
-                if (!workflow.checklist || workflow.checklist.length === 0) {
-                    return `
-                        <div style="text-align: center; color: var(--text-gray); padding: 40px;">
-                            체크리스트가 없습니다.<br>
-                            <button class="btn btn-small btn-primary" onclick="app.focusWorkflow(${workflow.id},true)" style="margin-top: 10px;">체크리스트 편집</button>
-                        </div>
-                        <div class="workflow-actions" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--border-light);">
-                            ${isCompleted ? `<button class="btn btn-small" onclick="app.duplicateWorkflow(${workflow.id})" style="background: #10b981; color: white;">복사하여 시작</button>` : ''}
-                            <button class="btn btn-small btn-primary" onclick="app.focusWorkflow(${workflow.id},true)">체크리스트 편집</button>
-                            <button class="btn btn-small btn-accent" onclick="app.saveAsTemplate(${workflow.id})" style="background: var(--accent);">템플릿 저장</button>
-                            <button class="btn btn-small ai-only" onclick="app.generateOfficialDocument(${workflow.id})" style="background: #8b5cf6; color: white; display:inline-flex; align-items:center; gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path fill-rule="evenodd" d="M9 4.5a.75.75 0 01.721.544l.813 2.846a3.75 3.75 0 002.576 2.576l2.846.813a.75.75 0 010 1.442l-2.846.813a3.75 3.75 0 00-2.576 2.576l-.813 2.846a.75.75 0 01-1.442 0l-.813-2.846a3.75 3.75 0 00-2.576-2.576l-2.846-.813a.75.75 0 010-1.442l2.846-.813A3.75 3.75 0 007.466 7.89l.813-2.846A.75.75 0 019 4.5zM18 1.5a.75.75 0 01.728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 010 1.456l-1.036.258a2.25 2.25 0 00-1.91 1.91l-.258 1.036a.75.75 0 01-1.456 0l-.258-1.036a2.25 2.25 0 00-1.91-1.91l-1.036-.258a.75.75 0 010-1.456l1.036-.258a2.25 2.25 0 001.91-1.91l.258-1.036A.75.75 0 0118 1.5z" clip-rule="evenodd"/></svg>AI 공문 기안</button>
-                            <button class="btn btn-small btn-secondary" onclick="app.openPDFModal(${workflow.id})">체크리스트 출력</button>
-                            <button class="btn btn-small btn-secondary" onclick="app.deleteWorkflow(${workflow.id})">삭제</button>
-                        </div>
-                    `;
-                }
-                
-                // 체크리스트 항목의 completed 속성 정규화
-                this.normalizeWorkflowChecklist(workflow);
-                
-                // calculateProgress 사용하여 일관성 유지
-                const { completed: completedCount, total: checklistTotalCount } = this.getChecklistStats(workflow);
 
-                return `
-                    <div style="padding: 20px 0;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; position: relative;">
-                            <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
-                                <div style="font-weight: 600; color: var(--text-dark);">
-                                    진행률: ${completedCount}/${checklistTotalCount}
-                                </div>
-                                <div style="font-weight: 700; font-size: 1.2rem; color: var(--primary);">
-                                    ${progress}%
-                                </div>
-                            </div>
-                            <div style="display: flex !important; gap: 8px; align-items: center; flex-shrink: 0;">
-                                <span style="color: var(--text-gray); font-size: 0.9rem;">체크리스트 항목을 클릭하면 전문가용 상세 모달이 열립니다.</span>
-                            </div>
-                        </div>
-                        <div class="progress-bar" style="margin-bottom: 20px;">
-                            <div class="progress-fill" style="width: ${progress}%"></div>
-                        </div>
-                        <div class="checklist-items">
-                            ${workflow.checklist.map((item, index) => this.renderChecklistItem(workflow, item, index)).join('')}
-                        </div>
-                        <div class="workflow-actions" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--border-light);">
-                            ${isCompleted ? `<button class="btn btn-small" onclick="app.duplicateWorkflow(${workflow.id})" style="background: #10b981; color: white;">복사하여 시작</button>` : ''}
-                            <button class="btn btn-small btn-primary" onclick="app.focusWorkflow(${workflow.id},true)">체크리스트 편집</button>
-                            <button class="btn btn-small btn-accent" onclick="app.saveAsTemplate(${workflow.id})" style="background: var(--accent);">템플릿 저장</button>
-                            <button class="btn btn-small ai-only" onclick="app.generateOfficialDocument(${workflow.id})" style="background: #8b5cf6; color: white; display:inline-flex; align-items:center; gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path fill-rule="evenodd" d="M9 4.5a.75.75 0 01.721.544l.813 2.846a3.75 3.75 0 002.576 2.576l2.846.813a.75.75 0 010 1.442l-2.846.813a3.75 3.75 0 00-2.576 2.576l-.813 2.846a.75.75 0 01-1.442 0l-.813-2.846a3.75 3.75 0 00-2.576-2.576l-2.846-.813a.75.75 0 010-1.442l2.846-.813A3.75 3.75 0 007.466 7.89l.813-2.846A.75.75 0 019 4.5zM18 1.5a.75.75 0 01.728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 010 1.456l-1.036.258a2.25 2.25 0 00-1.91 1.91l-.258 1.036a.75.75 0 01-1.456 0l-.258-1.036a2.25 2.25 0 00-1.91-1.91l-1.036-.258a.75.75 0 010-1.456l1.036-.258a2.25 2.25 0 001.91-1.91l.258-1.036A.75.75 0 0118 1.5z" clip-rule="evenodd"/></svg>AI 공문 기안</button>
-                            <button class="btn btn-small btn-secondary" onclick="app.openPDFModal(${workflow.id})">체크리스트 출력</button>
-                            <button class="btn btn-small btn-secondary" onclick="app.deleteWorkflow(${workflow.id})">삭제</button>
-                        </div>
-                    </div>
-                `;
-            }
 
-            // 공문 관리 탭 렌더링
-            renderDocumentsTab(workflow) {
-                const savedDocs = workflow.documents || [];
-                
-                return `
-                    <div style="padding: 20px 0;">
-                        <div style="margin-bottom: 20px;">
-                            <div style="font-weight: 600; color: var(--text-dark); font-size: 1.1rem;">
-                                저장된 공문 (${savedDocs.length}개)
-                            </div>
-                            <div style="color: var(--text-gray); font-size: 0.9rem; margin-top: 5px;">
-                                하단의 [새 공문 작성] 버튼으로 공문을 작성할 수 있습니다.
-                            </div>
-                        </div>
-                        ${this.renderDocumentsList(workflow, savedDocs)}
-                    </div>
-                `;
-            }
-            
-            // 공문 목록 렌더링
-            renderDocumentsList(workflow, savedDocs) {
-                if (savedDocs.length === 0) {
-                    return `
-                        <div style="text-align: center; color: var(--text-gray); padding: 40px; background: var(--bg-light); border-radius: 10px;">
-                            저장된 공문이 없습니다.<br>
-                            <small>공문을 작성하면 자동으로 저장됩니다.</small>
-                        </div>
-                    `;
-                }
-                
-                const sortedDocs = [...savedDocs].reverse();
-                
-                return sortedDocs.map((doc, index) => {
-                    const actualIndex = savedDocs.length - 1 - index;
-                    const date = new Date(doc.createdAt);
-                    const dateStr = date.toLocaleDateString('ko-KR', {
-                        month: 'long',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    });
-                    
-                    const typeNames = {
-                        'plan': '계획',
-                        'report': '보고',
-                        'request': '요청',
-                        'notice': '알림',
-                        'reply': '회신'
-                    };
-                    const typeName = typeNames[doc.type] || doc.type;
-                    
-                    const typeColors = {
-                        'plan': '#3b82f6',
-                        'report': '#10b981',
-                        'request': '#f59e0b',
-                        'notice': '#8b5cf6',
-                        'reply': '#6366f1'
-                    };
-                    const typeColor = typeColors[doc.type] || '#6c757d';
-                    
-                    return `
-                        <div style="background: white; border: 2px solid var(--border-light); border-radius: 10px; padding: 15px; margin-bottom: 12px;">
-                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
-                                <div style="flex: 1;">
-                                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                                        <span style="background: ${typeColor}; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">${typeName}</span>
-                                        <span style="color: var(--text-gray); font-size: 0.85rem;">${dateStr}</span>
-                                    </div>
-                                    <div style="font-weight: 600; color: var(--text-dark); margin-bottom: 3px;">
-                                        ${this.escapeHtml(doc.title)}
-                                    </div>
-                                    <div style="color: var(--text-gray); font-size: 0.85rem;">
-                                        유형: ${this.escapeHtml(doc.scopeText || doc.dept || '문서 유형 미지정')}
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; gap: 6px; margin-top: 10px;">
-                                <button class="btn btn-small" onclick="app.viewSavedDocumentInline(${workflow.id}, ${actualIndex})" style="background: #3b82f6; color: white;">
-                                    보기
-                                </button>
-                                <button class="btn btn-small" onclick="app.openSavedDocInNewWindow(${workflow.id}, ${actualIndex})" style="background: #06b6d4; color: white;">
-                                    새 창
-                                </button>
-                                <button class="btn btn-small" onclick="app.downloadSavedDocument(${workflow.id}, ${actualIndex})" style="background: #10b981; color: white;">
-                                    다운로드
-                                </button>
-                                <button class="btn btn-small" onclick="app.deleteSavedDocument(${workflow.id}, ${actualIndex})" style="background: #ef4444; color: white;">
-                                    삭제
-                                </button>
-                            </div>
-                            <div id="doc-preview-${workflow.id}-${actualIndex}" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid var(--border-light);"></div>
-                        </div>
-                    `;
-                }).join('');
-            }
-            
             // 첨부 자료 탭 렌더링
             renderAttachmentsTab(workflow) {
                 // 포커스 모드 「첨부자료」와 같은 한 목록 — 올린 파일은 법령·매뉴얼 「미분류」에 저장되고 이 업무에 연결
@@ -12282,45 +12066,6 @@
                 </div>`;
             }
             
-            // 첨부 자료 콘텐츠 렌더링
-            renderProjectAttachmentsContent(workflow, attachments) {
-                const projectKey = `project-${workflow.id}`;
-                const maxAttachments = 20;
-                const canAddMore = attachments.length < maxAttachments;
-                const dropZoneId = `attachment-drop-zone-${workflow.id}`;
-                
-                if (attachments.length === 0) {
-                    return `
-                        <div class="drag-drop-zone" id="${dropZoneId}" style="text-align: center; color: var(--text-gray); padding: 40px; background: var(--bg-light); border-radius: 10px; min-height: 100px;">
-                            업무 첨부 자료가 없습니다.<br>
-                            <small>파일을 이 영역으로 드래그앤드롭 하거나 클릭하여 법령·공문·참고자료를 업로드하세요. (최대 ${maxAttachments}개)</small>
-                        </div>
-                    `;
-                }
-                
-                return `
-                    <div class="drag-drop-zone" id="${dropZoneId}" style="display: grid; gap: 10px; min-height: ${attachments.length * 60}px; padding: ${canAddMore ? '10px' : '0'}; border-radius: 8px; ${canAddMore ? 'border: 2px dashed transparent;' : ''}">
-                        ${attachments.map((att, idx) => `
-                            <div style="background: white; border: 2px solid var(--border-light); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
-                                <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                                    <div style="flex: 1; min-width: 0;">
-                                        <div style="font-weight: 600; color: var(--text-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                                            ${this.escapeHtml(att.name)}
-                                        </div>
-                                        <div style="font-size: 0.85rem; color: var(--text-gray);">
-                                            ${att.type === 'application/pdf' ? 'PDF 문서' : '이미지 파일'}
-                                        </div>
-                                    </div>
-                                </div>
-                                <button class="btn btn-small btn-secondary" onclick="app.removeProjectAttachment(${workflow.id}, ${idx})" style="background: #ef4444; color: white;">
-                                    삭제
-                                </button>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-            }
 
             // 분기 옵션 추가
             // 사이드바 업무 목록 업데이트
@@ -12451,28 +12196,6 @@
                 this.updateSidebarProjects();
             }
 
-            // 업무 선택 해제
-            clearProjectSelection() {
-                this.selectedProjectId = null;
-                setTimeout(() => this._aiCtxRefresh?.(), 0);
-
-                // 현재업무 정보 참조 체크박스 비활성화
-                const projectCheckbox = document.getElementById('useProjectContext');
-                const projectDetailDiv = document.getElementById('projectContextDetail');
-                const toggleWrap = document.getElementById('aiToggleWrap');
-                if (projectCheckbox) { projectCheckbox.checked = false; projectCheckbox.disabled = true; }
-                if (projectDetailDiv) projectDetailDiv.style.display = 'none';
-                if (toggleWrap) { toggleWrap.classList.remove('active'); toggleWrap.classList.add('disabled'); }
-                
-                // 카테고리 메뉴 활성화
-                document.querySelectorAll('.menu-item').forEach(item => {
-                    item.classList.remove('active');
-                });
-                document.querySelector('.menu-item[onclick*="filterByCategory(\'all\')"]').classList.add('active');
-                this.currentCategory = 'all';
-                
-                this.displayWorkflows();
-            }
 
             // 사이드바 「업무 분담 현황」: 여러 업무에 흩어진 「맡기고 회신을 기다리는 일」과 「내가 회신할 일」을 한곳에
             // (Jira 대시보드의 「기다리는 중」·Asana 「내가 맡긴 작업」처럼). 기한 순, 점·D-n 색은 마감 4단계.
@@ -13528,20 +13251,6 @@
                 return this._collabSafeName(chars.length > 30 ? chars.slice(0, 30).join('').trimEnd() + '…' : chars.join(''));
             }
 
-            collabAddPerson(name, dept = '', rank = '') {
-                name = String(name || '').trim(); dept = String(dept || '').trim(); rank = String(rank || '').trim();
-                if (!name) { this.showToast('info', 'ℹ️', '이름을 입력해 주세요'); return false; }
-                const { org, people } = this._abLoad();  // 같은 소속은 같은 묶음으로
-                const orgId = dept ? this._abEnsureFolder(org, dept) : null;
-                const found = people.find(p => p.name === name);
-                if (found) { if (orgId) found.orgId = orgId; if (rank) found.rank = rank; }
-                else people.push(orgId ? { name, rank, orgId } : { name, rank });
-                this._abSave(org, people);
-                return true;
-            }
-            collabRemovePerson(name) {
-                this._collabSavePeople(this._collabPeople().filter(p => p.name !== name));
-            }
             // 담당 고르기 칸 등에 쓰는 이름: 「김철수 · 예방과 소방위」
             _collabPersonLabel(name) {
                 const p = this._collabPeople().find(x => x.name === name);
@@ -15687,10 +15396,6 @@
                 const label = { jpg: 'IMG', jpeg: 'IMG', png: 'IMG', gif: 'IMG', webp: 'IMG', pdf: 'PDF', hwpx: 'HWP', hwp: 'HWP', docx: 'DOC', doc: 'DOC', xlsx: 'XLS', xls: 'XLS', pptx: 'PPT', zip: 'ZIP', txt: 'TXT' }[ext] || 'FILE';
                 return label;
             }
-            // 예전 이름(다른 곳에서 부르는 경우) — 미리보기 창으로
-            async openResultFile(workflowId, index, fileIdx) {
-                return this.previewResultFile(workflowId, index, fileIdx);
-            }
 
             // 최초 실행 시 사용자가 따로 클릭하지 않아도 마감일 알림을 자동으로 켬.
             // 시작 배너·알림센터는 OS 알림 권한과 무관하게 동작하므로 기본값은 항상 '하루에 한 번'이고,
@@ -16020,11 +15725,6 @@
                 return !(this.focusMode && this.focusEditMode && this.focusedWorkflowId === workflow.id);
             }
 
-            // 예전 이름 — 레퍼런스 등록/해제 전환으로 연결
-            toggleReference(workflowId) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (workflow) this.setReference(workflowId, !workflow.isReference);
-            }
 
             // 레퍼런스가 들어가는(또는 해제 후 돌아가는) 탭
             _workTabOf(workflow) {
@@ -17375,14 +17075,6 @@
                 });
             }
 
-            switchChecklistModalTab(tabName) {
-                ['result','tip','formats'].forEach(t => {
-                    const tab = document.getElementById('cim-tab-' + t);
-                    const content = document.getElementById('cim-content-' + t);
-                    if (tab)     tab.classList.toggle('cim-tab-active', t === tabName);
-                    if (content) content.style.display = t === tabName ? 'block' : 'none';
-                });
-            }
 
             // 심플 리스트: 정렬 방식 변경
             sortWorkflows(method) {
@@ -18027,31 +17719,6 @@
                 if (/\.hwp$/.test(n)) return { kind: 'none', why: '예전 한글(HWP)은 읽을 수 없음 — PDF나 DOCX로 저장해 넣어 주세요' };
                 if (/\.doc$/.test(n)) return { kind: 'none', why: '예전 워드(DOC)는 읽을 수 없음 — DOCX나 PDF로 저장해 넣어 주세요' };
                 return { kind: 'none', why: '이 형식은 읽지 않습니다 (PDF·DOCX·HWPX·TXT만)' };
-            }
-            // 글로 붙일 참고 자료의 본문 (한 번 뽑은 것은 기억) — 문서마다 6만 자, 모두 15만 자까지
-            async _aiDocTexts(list) {
-                this._aiDocTextCache = this._aiDocTextCache || new Map();
-                const parts = [], cut = [];
-                let total = 0;
-                for (const f of list) {
-                    const key = f.storeName ? `${f.storeName}:${f.id}` : null;
-                    let text = key && this._aiDocTextCache.get(key);
-                    if (text == null) {
-                        let blob = f.blob || null;
-                        if (!blob && f.storeName) { const rec = await this.dbManager.getFile(f.storeName, f.id).catch(() => null); blob = rec && (rec.blob || null); }
-                        text = blob ? ((await this._extractTextFromBlob(blob, f.name || '')) || '') : '';
-                        if (key) this._aiDocTextCache.set(key, text);
-                    }
-                    text = String(text || '').replace(/\n{3,}/g, '\n\n').trim();
-                    if (!text) { cut.push(`${f.name}(글을 찾지 못함)`); continue; }
-                    let t = text;
-                    if (t.length > 60000) { t = t.slice(0, 60000); cut.push(`${f.name}(앞부분만)`); }
-                    if (total + t.length > 150000) { t = t.slice(0, Math.max(0, 150000 - total)); cut.push(`${f.name}(일부만)`); }
-                    if (!t) continue;
-                    total += t.length;
-                    parts.push(`### 문서: ${f.name}\n${t}`);
-                }
-                return { text: parts.length ? `\n[글로 붙인 참고 문서 — 업무팁 근거를 찾는 데 씀. 쪽 번호는 없으니 근거는 「문서 이름 + 조문 번호」로 적음]\n${parts.join('\n\n')}\n` : '', cut };
             }
 
             // ══════ AI로 다시 정리 ══════
@@ -19283,38 +18950,6 @@ ${this._aiNoDupRule()}
                 requestAnimationFrame(() => { const first = container.querySelector('input'); if (first) first.focus(); });
             }
 
-            // 교체/추가 확인 다이얼로그 (Promise 반환)
-            _showAiReplaceConfirm() {
-                return new Promise(resolve => {
-                    const existing = document.querySelector('.ai-replace-confirm');
-                    if (existing) existing.remove();
-                    const dlg = document.createElement('div');
-                    dlg.className = 'ai-replace-confirm';
-                    dlg.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--white);border:1px solid var(--border-light);border-radius:10px;box-shadow:0 8px 32px rgba(17,31,53,0.18);padding:14px 18px;z-index:99999;display:flex;flex-direction:column;gap:10px;min-width:280px;';
-                    dlg.innerHTML = `
-                        <div style="font-size:0.84rem;font-weight:600;color:var(--text-dark);">기존 항목이 있습니다</div>
-                        <div style="font-size:0.78rem;color:var(--text-muted);">AI 생성 항목을 기존 항목에 추가할까요, 교체할까요?</div>
-                        <div style="display:flex;gap:6px;justify-content:flex-end;">
-                            <button style="padding:5px 12px;font-size:0.78rem;border:1px solid var(--border-light);border-radius:6px;background:transparent;color:var(--text-muted);cursor:pointer;font-family:inherit;" id="_airc_cancel">취소</button>
-                            <button style="padding:5px 12px;font-size:0.78rem;border:1px solid rgba(37,99,235,0.3);border-radius:6px;background:transparent;color:var(--accent);cursor:pointer;font-family:inherit;" id="_airc_add">추가</button>
-                            <button style="padding:5px 12px;font-size:0.78rem;border:none;border-radius:6px;background:var(--accent);color:white;cursor:pointer;font-family:inherit;" id="_airc_replace">교체</button>
-                        </div>`;
-                    document.body.appendChild(dlg);
-                    const cleanup = (val) => { dlg.remove(); resolve(val); };
-                    dlg.querySelector('#_airc_cancel').onclick = () => cleanup('cancel');
-                    dlg.querySelector('#_airc_add').onclick = () => cleanup('add');
-                    dlg.querySelector('#_airc_replace').onclick = () => cleanup('replace');
-                });
-            }
-
-            _toggleManualHint() {
-                const box = document.getElementById('manualHintBox');
-                const btn = document.getElementById('manualHintToggle');
-                if (!box) return;
-                const open = box.style.display !== 'none';
-                box.style.display = open ? 'none' : 'block';
-                if (btn) btn.textContent = open ? '사용법 ▾' : '사용법 ▴';
-            }
 
             _populateManualFolderSelect() {
                 const sel = document.getElementById('manualFolderPath');
@@ -20330,18 +19965,6 @@ ${this._aiNoDupRule()}
                 }
             }
 
-            // mammoth.js 동적 로드 (DOCX 텍스트 추출용)
-            _loadMammoth() {
-                if (window.mammoth) return Promise.resolve(window.mammoth);
-                return new Promise((resolve, reject) => {
-                    const s = document.createElement('script');
-                    s.src = './vendor/mammoth.browser.min.js';
-                    s.onload = () => window.mammoth ? resolve(window.mammoth) : reject(new Error('mammoth 로드 실패'));
-                    s.onerror = () => reject(new Error('mammoth.js 로드 실패 — vendor 폴더가 index.html과 같은 위치에 있는지 확인하세요'));
-                    document.head.appendChild(s);
-                });
-            }
-
 
             selectReportType(type) {
                 this.selectedReportType = type;
@@ -20760,9 +20383,6 @@ ${GOVERNMENT_DOCUMENT_GUIDELINES}
                 }
             }
 
-            editWorkflow(id) {
-                this.focusWorkflow(id);
-            }
 
             // 편집 중인 체크리스트 표시 (새로운 카드 형태)
             displayEditChecklist(checklist, readOnly = false) {
@@ -21026,25 +20646,6 @@ ${GOVERNMENT_DOCUMENT_GUIDELINES}
                 });
             }
 
-            // 체크리스트 항목 추가 (편집 모달) - 맨 아래에 추가
-            addEditChecklistItem() {
-                const workflow = this.allData.workflows.find(w => w.id === this.currentEditingWorkflowId);
-                if (!workflow) return;
-                this._commitFocusedEditChecklistInput();
-                if (!workflow.checklist) workflow.checklist = [];
-                
-                workflow.checklist.push({ 
-                    itemId: this.generateChecklistItemId(),  // 고유 ID 추가
-                    text: '', 
-                    completed: false,
-                    expanded: false,
-                    formats: [],
-                    result: { text: '', summary: '' },
-                    tip: { type: 'none', content: '', saved: false },
-                    completedAt: null
-                });
-                this.displayEditChecklist(workflow.checklist);
-            }
 
             // 체크리스트 항목 아래에 새 항목 추가 (편집 모달)
             addEditChecklistItemBelow(index) {
@@ -21295,13 +20896,6 @@ ${GOVERNMENT_DOCUMENT_GUIDELINES}
                 // 제목 줄의 [★ 내 담당] [전체 단계] 눌림 표시도 함께
                 document.querySelectorAll(`#focus-checklist-scroll-${workflowId}`).length && this._collabSyncAssigneeFilter(wf);
                 this.refreshAIPanelDashboardIfNeeded?.();
-            }
-            // 담당자가 업무를 열면 내 차례 단계로 바로 이동
-            _collabScrollToMine(workflowId) {
-                const wf = this.allData.workflows.find(w => w.id === workflowId);
-                if (!wf || !this._collabMineStageSet(wf)) return;
-                const { currentIdx } = this._stageInfo(wf.checklist, wf);
-                if (currentIdx >= 0) this.scrollToMainChecklistItem?.(workflowId, currentIdx);
             }
 
             // 항목이 속한 단계(상위)의 인덱스
@@ -21893,34 +21487,6 @@ ${GOVERNMENT_DOCUMENT_GUIDELINES}
                 else this.showToast('success', '↩', `「${workflow.title}」 업무를 진행중으로 되돌렸습니다`, 7000, { actionLabel: '되돌리기', onAction: () => this.markWorkflowDone(id) });
             }
 
-            // 완료된 업무를 레퍼런스로 등록하고, 이어서 업무관리 폴더에 바로 파일링할 수 있도록 폴더 선택창을 연다.
-            // "템플릿으로 저장"과 달리 체크리스트를 초기화하지 않아 실제 처리결과·첨부파일 등 검증된 내용이 그대로 남는다.
-            saveAsReference(id) {
-                const workflow = this.allData.workflows.find(w => w.id === id);
-                if (!workflow) return;
-                if (!workflow.isReference) {
-                    workflow.isReference = true;
-                    this.saveData();
-                    this.showToast('success', '🔒', `"${workflow.title}" 레퍼런스로 등록해 잠갔습니다.`);
-                }
-                this.moveWorkflowToFolder(id);
-            }
-
-            // 완료된 업무 섹션 접기/펼치기
-            toggleCompletedSection(headerEl) {
-                this._completedSectionOpen = !this._completedSectionOpen;
-                const body = headerEl.nextElementSibling;
-                const arrow = headerEl.querySelector('.completed-section-arrow');
-                if (this._completedSectionOpen) {
-                    headerEl.classList.add('open');
-                    body.classList.add('open');
-                    if (arrow) arrow.textContent = '▲';
-                } else {
-                    headerEl.classList.remove('open');
-                    body.classList.remove('open');
-                    if (arrow) arrow.textContent = '▼';
-                }
-            }
 
             // ===== 새로운 체크리스트 카드 기능 =====
 
@@ -21987,28 +21553,8 @@ ${GOVERNMENT_DOCUMENT_GUIDELINES}
                     workflow.checklist[index].text = newText;
                 }
             }
-            
-            // 서식 파일 1개 처리 (수정 모달용) — 옛 형식(item.formats) 저장은 중단하고 서식·문서함 저장·연결로 처리
-            async addChecklistFormatFromFile(index, file) {
-                return this.addChecklistLinkedDocFromFile(index, file);
-            }
 
-            // 서식 추가 (버튼 클릭용 - 수정 모달)
-            async addChecklistFormat(index) {
-                const input = document.createElement('input');
-                input.type = 'file';
-                input.accept = '.hwpx,.doc,.docx,.pdf,.xls,.xlsx,.jpg,.jpeg,.png';
-                input.multiple = true;
-                input.onchange = async (e) => {
-                    const files = e.target.files;
-                    if (!files || files.length === 0) return;
-                    for (const file of files) {
-                        await this.addChecklistFormatFromFile(index, file);
-                    }
-                };
-                input.click();
-            }
-            
+
             // 서식 제거
             async removeChecklistFormat(index, formatIndex) {
                 const workflow = this.allData.workflows.find(w => w.id === this.currentEditingWorkflowId);
@@ -22503,67 +22049,8 @@ ${GOVERNMENT_DOCUMENT_GUIDELINES}
                     this.showToast('error', '❌', '다운로드 실패: ' + error.message);
                 }
             }
-            
-            // File System Access API로 하드디스크에 저장
-            async saveFormatToDisk(workflowId, itemIndex, formatIndex) {
-                const workflow = this.allData.workflows.find(w => {
-                    const id = typeof workflowId === 'string' ? parseInt(workflowId) : workflowId;
-                    return w.id === id;
-                });
-                if (!workflow || !workflow.checklist) return;
-                
-                const format = workflow.checklist[itemIndex].formats[formatIndex];
-                if (!format) return;
-                
-                // File System Access API 지원 확인
-                if (!('showSaveFilePicker' in window)) {
-                    // 지원하지 않으면 일반 다운로드로 대체
-                    this.showToast('info', 'ℹ️', '이 브라우저는 하드디스크 저장을 지원하지 않습니다. 다운로드로 대체합니다.');
-                    await this.downloadFormat(workflowId, itemIndex, formatIndex);
-                    return;
-                }
-                
-                try {
-                    let fileBlob;
-                    
-                    // IndexedDB에서 파일 가져오기
-                    if (format.id && format.inIndexedDB) {
-                        const fileData = await this.dbManager.getFile('formFiles', format.id);
-                        fileBlob = fileData.blob;
-                    } else if (format.file) {
-                        fileBlob = format.file;
-                    } else {
-                        this.showToast('error', '❌', '파일을 찾을 수 없습니다');
-                        return;
-                    }
-                    
-                    // File System Access API 사용
-                    const fileHandle = await window.showSaveFilePicker({
-                        suggestedName: format.name,
-                        types: [{
-                            description: '파일',
-                            accept: {
-                                [format.type || 'application/octet-stream']: [format.name.split('.').pop()]
-                            }
-                        }]
-                    });
-                    
-                    const writable = await fileHandle.createWritable();
-                    await writable.write(fileBlob);
-                    await writable.close();
-                    
-                    this.showToast('success', '✅', '하드디스크에 저장되었습니다');
-                } catch (error) {
-                    if (error.name === 'AbortError') {
-                        // 사용자가 취소한 경우
-                        return;
-                    }
-                    console.error('하드디스크 저장 오류:', error);
-                    this.showToast('error', '❌', '저장 실패: ' + error.message);
-                }
-            }
-            
-            
+
+
             // 처리결과 업데이트
             updateChecklistResult(index, text) {
                 const workflow = this.allData.workflows.find(w => w.id === this.currentEditingWorkflowId);
@@ -22723,35 +22210,6 @@ ${item.result.text}
                 }
             }
             
-            // 업무팁 textarea 자동/수동 크기 조절 토글 (메인 작업창)
-            toggleMainTipResizeMode(workflowId, index) {
-                const textarea = document.getElementById(`main-checklist-tip-content-${workflowId}-${index}`);
-                const btn = document.getElementById(`main-checklist-tip-resize-${workflowId}-${index}`);
-                
-                if (!textarea || !btn) return;
-                
-                const isManual = textarea.classList.contains('manual-mode');
-                
-                if (isManual) {
-                    // 수동 모드 → 자동 모드
-                    textarea.classList.remove('manual-mode');
-                    textarea.style.height = 'auto';
-                    btn.classList.remove('active');
-                    btn.textContent = '⇱';
-                    btn.title = '수동 크기 조절로 전환';
-                    // 자동 크기 조절 적용
-                    this.autoResizeTextarea(textarea);
-                } else {
-                    // 자동 모드 → 수동 모드
-                    textarea.classList.add('manual-mode');
-                    btn.classList.add('active');
-                    btn.textContent = '⇲';
-                    btn.title = '자동 크기 조절로 전환';
-                    // 현재 높이 유지
-                    const currentHeight = textarea.scrollHeight;
-                    textarea.style.height = currentHeight + 'px';
-                }
-            }
             
             // 체크리스트 항목 저장
             saveChecklistItem(index) {
@@ -22819,39 +22277,6 @@ ${item.result.text}
                 return drawn !== undefined && drawn === this._stageInfo(workflow.checklist, workflow).currentIdx;
             }
 
-            // AI 로딩 표시
-            showAILoadingIndicator(mode = 'current-task-guide') {
-                // 기존 로딩 표시 제거
-                const existing = document.getElementById('aiSuggestionLoading');
-                if (existing) existing.remove();
-
-                const configs = {
-                    'current-task-guide':  { label: '현재 할 일 안내', msg: '현재 할 일을 분석 중입니다' }
-                };
-                const cfg = configs[mode] || configs['current-task-guide'];
-                const starSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color:#8b5cf6;flex-shrink:0;"><path fill-rule="evenodd" d="M9 4.5a.75.75 0 01.721.544l.813 2.846a3.75 3.75 0 002.576 2.576l2.846.813a.75.75 0 010 1.442l-2.846.813a3.75 3.75 0 00-2.576 2.576l-.813 2.846a.75.75 0 01-1.442 0l-.813-2.846a3.75 3.75 0 00-2.576-2.576l-2.846-.813a.75.75 0 010-1.442l2.846-.813A3.75 3.75 0 007.466 7.89l.813-2.846A.75.75 0 019 4.5zM18 1.5a.75.75 0 01.728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 010 1.456l-1.036.258a2.25 2.25 0 00-1.91 1.91l-.258 1.036a.75.75 0 01-1.456 0l-.258-1.036a2.25 2.25 0 00-1.91-1.91l-1.036-.258a.75.75 0 010-1.456l1.036-.258a2.25 2.25 0 001.91-1.91l.258-1.036A.75.75 0 0118 1.5z" clip-rule="evenodd"/></svg>`;
-
-                const loadingHtml = `
-                    <div id="aiSuggestionLoading" style="position:fixed;bottom:22px;right:22px;width:260px;background:var(--white);border-radius:10px;border:1px solid var(--border-subtle);border-left:3px solid #8b5cf6;box-shadow:0 4px 18px rgba(17,31,53,0.12),0 1px 4px rgba(17,31,53,0.06);z-index:var(--z-toast);overflow:hidden;animation:toastIn 0.2s ease;">
-                        <div style="padding:11px 14px;">
-                            <div style="display:flex;align-items:center;gap:6px;margin-bottom:7px;">
-                                ${starSvg}
-                                <span style="font-size:0.69rem;font-weight:700;color:#8b5cf6;text-transform:uppercase;letter-spacing:0.06em;">AI 길잡이</span>
-                                <span style="font-size:0.69rem;color:var(--text-muted);">${cfg.label}</span>
-                            </div>
-                            <div style="display:flex;align-items:center;gap:8px;">
-                                <div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">
-                                    <span style="width:5px;height:5px;border-radius:50%;background:#8b5cf6;display:inline-block;animation:aiDot 1.2s ease-in-out infinite;"></span>
-                                    <span style="width:5px;height:5px;border-radius:50%;background:#8b5cf6;display:inline-block;animation:aiDot 1.2s ease-in-out 0.2s infinite;"></span>
-                                    <span style="width:5px;height:5px;border-radius:50%;background:#8b5cf6;display:inline-block;animation:aiDot 1.2s ease-in-out 0.4s infinite;"></span>
-                                </div>
-                                <span style="font-size:0.79rem;color:var(--text-muted);">${cfg.msg}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                document.body.insertAdjacentHTML('beforeend', loadingHtml);
-            }
             
             // AI 로딩 표시 제거
             hideAILoadingIndicator() {
@@ -22896,33 +22321,6 @@ ${item.result.text}
                 }, 100);
             }
             
-            addTemplate() {
-                const name = document.getElementById('newTemplateName').value.trim();
-                const content = document.getElementById('newTemplateContent').value.trim();
-
-                if (!name || !content) {
-                    this.showToast('error', '⚠️', '템플릿 이름과 내용을 입력하세요');
-                    return;
-                }
-
-                const template = {
-                    id: Date.now(),
-                    name: name,
-                    content: content,
-                    checklist: [],
-                    checklistDetails: {},
-                    date: new Date().toLocaleDateString('ko-KR')
-                };
-
-                this.allData.templates.unshift(template);
-                this.saveData();
-                this.updateStats();
-                this.displayTemplates();
-                this.showToast('success', '✅', '템플릿이 추가되었습니다');
-
-                document.getElementById('newTemplateName').value = '';
-                document.getElementById('newTemplateContent').value = '';
-            }
 
             // ── 공유 모달 (여러 업무 선택 공유, workflowId 생략 시 전체 미선택 상태) ──
             // 업무 공유 — 공유 전용 창이지만 모양·조작은 업무관리 창과 같게 (위 상태 탭 · 왼쪽 폴더 · 오른쪽 표 · 아래 선택 줄)
@@ -23991,103 +23389,6 @@ ${item.result.text}
                 }
             }
 
-            // 저장된 공문 목록 표시
-            displaySavedDocuments(workflow) {
-                const savedDocs = workflow.documents || [];
-                const countEl = document.getElementById('savedDocsCount');
-                const listEl = document.getElementById('savedDocsList');
-                
-                countEl.textContent = savedDocs.length;
-                
-                if (savedDocs.length === 0) {
-                    listEl.innerHTML = `
-                        <div style="text-align: center; color: var(--text-gray); padding: 40px;">
-                            저장된 공문이 없습니다.<br>
-                            공문을 작성하면 자동으로 저장됩니다.
-                        </div>
-                    `;
-                    return;
-                }
-                
-                // 최신순으로 정렬
-                const sortedDocs = [...savedDocs].reverse();
-                
-                listEl.innerHTML = sortedDocs.map((doc, index) => {
-                    const actualIndex = savedDocs.length - 1 - index;
-                    const date = new Date(doc.createdAt);
-                    const dateStr = date.toLocaleDateString('ko-KR', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    });
-                    
-                    const typeNames = {
-                        'internal': '내부결재', 'external': '대내외 시행',
-                        'plan': '계획', 'report': '보고', 'request': '요청', 'notice': '알림', 'reply': '회신'
-                    };
-                    const typeName = typeNames[doc.type] || doc.scopeText || doc.type;
-
-                    const typeColors = {
-                        'internal': '#3b82f6', 'external': '#10b981',
-                        'plan': '#3b82f6', 'report': '#10b981', 'request': '#f59e0b', 'notice': '#8b5cf6', 'reply': '#6366f1'
-                    };
-                    const typeColor = typeColors[doc.type] || '#6c757d';
-
-                    return `
-                        <div style="background: white; border: 2px solid var(--border-light); border-radius: 10px; padding: 20px; margin-bottom: 15px;">
-                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
-                                <div style="flex: 1;">
-                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                                        <span style="background: ${typeColor}; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">${typeName}</span>
-                                        <span style="color: var(--text-gray); font-size: 0.9rem;">${dateStr}</span>
-                                    </div>
-                                    <div style="font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px;">
-                                        📄 ${this.escapeHtml(doc.title)}
-                                    </div>
-                                    <div style="color: var(--text-gray); font-size: 0.9rem;">
-                                        유형: ${this.escapeHtml(doc.scopeText || doc.dept || '문서 유형 미지정')}
-                                    </div>
-                                </div>
-                                <div style="display: flex; gap: 8px;">
-                                    <button class="btn btn-small" onclick="app.viewSavedDocument(${workflow.id}, ${actualIndex})" style="background: #3b82f6; color: white;">
-                                        👁️ 보기
-                                    </button>
-                                    <button class="btn btn-small" onclick="app.downloadSavedDocument(${workflow.id}, ${actualIndex})" style="background: #10b981; color: white;">
-                                        ⬇️ 다운로드
-                                    </button>
-                                    <button class="btn btn-small" onclick="app.deleteSavedDocument(${workflow.id}, ${actualIndex})" style="background: #ef4444; color: white;">
-                                        🗑️
-                                    </button>
-                                </div>
-                            </div>
-                            <div style="background: var(--bg-light); padding: 12px; border-radius: 6px; font-size: 0.9rem; color: var(--text-gray); max-height: 100px; overflow: hidden;">
-                                ${this.escapeHtml(doc.content.substring(0, 200))}${doc.content.length > 200 ? '...' : ''}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            // 저장된 공문 보기
-            viewSavedDocument(workflowId, docIndex) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.documents || !workflow.documents[docIndex]) return;
-                
-                const doc = workflow.documents[docIndex];
-                this.generatedDocument = doc.content;
-                this.currentWorkflowForDoc = workflowId;
-                
-                // 미리보기에 표시
-                document.getElementById('docContent').innerHTML = this.formatAIResponse(doc.content);
-                document.getElementById('docPreview').style.display = 'block';
-                
-                // 스크롤
-                document.getElementById('docPreview').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                
-                this.showToast('success', '✅', '저장된 공문을 불러왔습니다');
-            }
 
             // 저장된 공문 다운로드
             downloadSavedDocument(workflowId, docIndex) {
@@ -24194,49 +23495,7 @@ ${item.result.text}
                 this.showToast('success', '✅', '공문이 다운로드되었습니다');
             }
 
-            // 저장된 공문 삭제
-            deleteSavedDocument(workflowId, docIndex) {
-                if (!confirm('이 공문을 삭제하시겠습니까?')) return;
-                
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.documents || !workflow.documents[docIndex]) return;
-                
-                workflow.documents.splice(docIndex, 1);
-                this.saveData();
-                this.displayWorkflows(); // 전체 새로고침으로 변경
-                
-                this.showToast('success', '✅', '공문이 삭제되었습니다');
-            }
-            
-            // 저장된 공문 인라인 보기 (탭 안에서)
-            viewSavedDocumentInline(workflowId, docIndex) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.documents || !workflow.documents[docIndex]) return;
-                
-                const doc = workflow.documents[docIndex];
-                const previewEl = document.getElementById(`doc-preview-${workflowId}-${docIndex}`);
-                
-                if (previewEl.style.display === 'block') {
-                    // 토글
-                    previewEl.style.display = 'none';
-                    return;
-                }
-                
-                // 모든 미리보기 닫기
-                document.querySelectorAll(`[id^="doc-preview-${workflowId}-"]`).forEach(el => {
-                    el.style.display = 'none';
-                });
-                
-                // 해당 미리보기 표시
-                const formattedContent = this.formatAIResponse(doc.content);
-                previewEl.innerHTML = `
-                    <div style="background: var(--bg-light); padding: 20px; border-radius: 8px; max-height: 400px; overflow-y: auto;">
-                        ${formattedContent}
-                    </div>
-                `;
-                previewEl.style.display = 'block';
-            }
-            
+
             // 저장된 공문 새 창에서 열기
             openSavedDocInNewWindow(workflowId, docIndex) {
                 const workflow = this.allData.workflows.find(w => w.id === workflowId);
@@ -24357,16 +23616,6 @@ ${item.result.text}
                 this.openModal('documentManagerModal');
             }
 
-            openPackageModal() {
-                this.openModal('templateModal');
-                // 목록을 즉시 펼쳐서 보여줌 (openModal 훅의 collapse 이후 실행)
-                setTimeout(() => {
-                    const list = document.getElementById('templateList');
-                    const icon = document.getElementById('templateToggleIcon');
-                    if (list) list.style.display = 'grid';
-                    if (icon) icon.textContent = '▲';
-                }, 60);
-            }
 
             // 업무 관리 모달 열기
             // 업무관리 탭: 전체 / 진행중 / 레퍼런스 / 처리완료 / 보관함 (기준은 메인 화면 탭과 같음).
@@ -25743,11 +24992,6 @@ ${item.result.text}
                 }
                 this._clipRefresh(kind);
             }
-            async wfmCopyWorkflow(id) {
-                const w = this.allData.workflows.find(x => x.id === id);
-                if (!w) return;
-                await this._wfmCopyItems([id], [], (w.folderPath || '').trim());
-            }
             // ── 끌어다 놓기 (Ctrl을 누른 채 놓으면 복사 — 탐색기와 같음) ──
             _wfmItemDragStart(e, key) {
                 const a = this._selAdapter('wfm');
@@ -26476,18 +25720,6 @@ ${item.result.text}
                     null,
                     { label: `${bin} 삭제 <small>${n}줄</small>${kb('Delete')}`, js: "app._fciCmd('del')", danger: true },
                 ]));
-            }
-            _clInsert(index, before) {
-                const wf = this._clWf();
-                if (!wf) return;
-                if (!before) { this.focusAddItemAfterLive(wf.id, index); return; }
-                this._commitFocusedChecklistInput(wf.id);
-                const cl = wf.checklist;
-                const sub = this._isSubEntry(cl[index]);
-                cl.splice(index, 0, { text: '', completed: false, indent: sub ? 1 : 0 });
-                this._clSet().clear();
-                this._clDone(wf);
-                requestAnimationFrame(() => document.querySelector(`#fci-${index} .fci-title-input`)?.focus());
             }
             _clIndent(toSub) {
                 const wf = this._clWf();
@@ -28122,65 +27354,6 @@ ${item.result.text}
                 this._wfmMoveWorkflows([workflowId], key);
             }
             
-            // 폴더 선택 트리 렌더링
-            renderFolderSelectionTree() {
-                const container = document.getElementById('folderSelectionTree');
-                if (!container) return;
-                
-                // 기존 폴더 목록 수집
-                const existingFolders = new Set();
-                
-                // workflows에서 폴더 경로 추출
-                this.allData.workflows.forEach(w => {
-                    if (w.folderPath) {
-                        const parts = w.folderPath.split('/');
-                        for (let i = 1; i <= parts.length; i++) {
-                            existingFolders.add(parts.slice(0, i).join('/'));
-                        }
-                    }
-                });
-                
-                // allData.folders에 있는 빈 폴더들도 추가
-                if (this.allData.folders && Array.isArray(this.allData.folders)) {
-                    this.allData.folders.forEach(folderPath => {
-                        if (folderPath) {
-                            const parts = folderPath.split('/');
-                            for (let i = 1; i <= parts.length; i++) {
-                                existingFolders.add(parts.slice(0, i).join('/'));
-                            }
-                        }
-                    });
-                }
-                
-                const folderArray = Array.from(existingFolders).sort();
-                // 일괄 이동 모드에서는 여러 업무가 서로 다른 폴더에 있을 수 있어 "현재" 배지를 표시하지 않는다
-                const workflow = this._wfmBulkMoveIds ? null : this.allData.workflows.find(w => w.id === this.currentMovingWorkflowId);
-                const currentPath = this._wfmBulkMoveIds ? null : (workflow ? (workflow.folderPath || '') : '');
-                
-                // 폴더트리 구조 생성
-                const folderMap = new Map();
-                folderArray.forEach(path => {
-                    folderMap.set(path, []);
-                });
-                const folderTree = this.buildFolderTree(folderMap);
-                
-                let html = '';
-
-                // 미분류 옵션
-                const isNone = currentPath === '';
-                html += `<div class="wfm-folder-item${isNone ? ' active' : ''}" onclick="app.selectFolderForMove('')">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${isNone ? '#2563eb' : '#9ca3af'}" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    <span style="flex:1;">미분류</span>
-                    ${isNone ? '<span class="wfm-folder-count" style="background:rgba(37,99,235,0.15);color:var(--accent);">현재</span>' : ''}
-                </div>`;
-
-                // 폴더트리 렌더링
-                if (folderTree.length > 0) {
-                    html += this.renderFolderSelectionNode(folderTree, 0, currentPath);
-                }
-
-                container.innerHTML = html;
-            }
 
             // 폴더 선택 노드 렌더링
             renderFolderSelectionNode(nodes, level, currentPath) {
@@ -28201,27 +27374,6 @@ ${item.result.text}
                 return html;
             }
             
-            // ── 업무관리: 업무를 끌어 왼쪽 폴더에 놓아 옮기기 (탐색기·Outlook 방식) ──
-            // 체크한 업무를 끌면 체크한 업무 전부를, 아니면 그 업무 하나를 옮긴다. "미분류"에 놓으면 폴더에서 뺀다.
-            _wfmRowDragStart(e, workflowId) {
-                const sel = this._wfmSelectedIds || new Set();
-                const ids = sel.has(workflowId) && sel.size > 1 ? [...sel] : [workflowId];
-                this._wfmDragIds = ids;
-                try {
-                    e.dataTransfer.effectAllowed = 'move';
-                    e.dataTransfer.setData('text/plain', 'wfm-move:' + ids.join(','));
-                    if (ids.length > 1) {
-                        // 여러 개를 끌 때는 "업무 3개" 꼬리표를 끌림 이미지로
-                        const tag = document.createElement('div');
-                        tag.className = 'wfm-drag-tag';
-                        tag.textContent = `업무 ${ids.length}개`;
-                        document.body.appendChild(tag);
-                        e.dataTransfer.setDragImage(tag, 10, 10);
-                        setTimeout(() => tag.remove(), 0);
-                    }
-                } catch (err) {}
-                document.body.classList.add('wfm-dragging');
-            }
 
             _wfmRowDragEnd() {
                 this._wfmDragIds = null;
@@ -28385,17 +27537,6 @@ ${item.result.text}
                 this.currentMovingWorkflowId = null;
             }
 
-            // editModal에서 폴더 변경 모달 열기
-            openFolderChangeFromEditModal() {
-                const workflowId = this.currentEditingWorkflowId;
-                if (!workflowId) return;
-                // editModal을 닫지 않고 임시로 숨김 (close 로직 없이 — 내용 유지)
-                this.folderChangeFromEditModal = true;
-                this._editModalSavedScrollPos = this.modalScrollPosition;
-                const editModalEl = document.getElementById('editModal');
-                if (editModalEl) editModalEl.classList.remove('show');
-                this.moveWorkflowToFolder(workflowId);
-            }
             
             // 폴더 이동 모달 열기
             async moveFolderToLocation(oldPath) {
@@ -28420,82 +27561,6 @@ ${item.result.text}
                 });
             }
             
-            // 폴더 이동 선택 트리 렌더링
-            renderFolderMoveSelectionTree() {
-                const container = document.getElementById('folderMoveSelectionTree');
-                if (!container) return;
-                
-                const movingFolderPath = this.currentMovingFolderPath || '';
-                
-                // 기존 폴더 목록 수집
-                const existingFolders = new Set();
-                
-                // workflows에서 폴더 경로 추출
-                this.allData.workflows.forEach(w => {
-                    if (w.folderPath) {
-                        const parts = w.folderPath.split('/');
-                        for (let i = 1; i <= parts.length; i++) {
-                            existingFolders.add(parts.slice(0, i).join('/'));
-                        }
-                    }
-                });
-                
-                // allData.folders에 있는 빈 폴더들도 추가
-                if (this.allData.folders && Array.isArray(this.allData.folders)) {
-                    this.allData.folders.forEach(folderPath => {
-                        if (folderPath) {
-                            const parts = folderPath.split('/');
-                            for (let i = 1; i <= parts.length; i++) {
-                                existingFolders.add(parts.slice(0, i).join('/'));
-                            }
-                        }
-                    });
-                }
-                
-                // 이동 불가능한 폴더 제거 (자기 자신, 하위 폴더)
-                const validFolders = Array.from(existingFolders).filter(path => {
-                    // 자기 자신은 제외
-                    if (path === movingFolderPath) return false;
-                    // 하위 폴더는 제외 (순환 참조 방지)
-                    if (path.startsWith(movingFolderPath + '/')) return false;
-                    return true;
-                });
-                
-                const folderArray = validFolders.sort();
-                
-                // 폴더트리 구조 생성
-                const folderMap = new Map();
-                folderArray.forEach(path => {
-                    folderMap.set(path, []);
-                });
-                const folderTree = this.buildFolderTree(folderMap);
-                
-                let html = '';
-                
-                // 미분류 옵션 (최상위로 이동)
-                const currentParentPath = movingFolderPath.includes('/') 
-                    ? movingFolderPath.substring(0, movingFolderPath.lastIndexOf('/'))
-                    : '';
-                const isAtRoot = currentParentPath === '';
-                
-                html += `<div style="padding: 12px 15px; margin-bottom: 10px; background: ${isAtRoot ? '#e0f2fe' : 'white'}; border: 2px solid ${isAtRoot ? '#3b82f6' : '#dee2e6'}; border-radius: 8px; cursor: pointer; transition: all 0.2s;" 
-                         onmouseover="this.style.background='#f0f9ff'; this.style.borderColor='#3b82f6';" 
-                         onmouseout="this.style.background='${isAtRoot ? '#e0f2fe' : 'white'}'; this.style.borderColor='${isAtRoot ? '#3b82f6' : '#dee2e6'}';"
-                         onclick="app.selectFolderForMoveLocation('')">
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <span style="font-size: 1.2rem;">📂</span>
-                        <span style="font-weight: 600; flex: 1;">최상위 (루트)</span>
-                        ${isAtRoot ? '<span style="color: #3b82f6; font-weight: 600;">✓ 현재 위치</span>' : ''}
-                    </div>
-                </div>`;
-                
-                // 폴더트리 렌더링
-                if (folderTree.length > 0) {
-                    html += this.renderFolderMoveSelectionNode(folderTree, 0, currentParentPath);
-                }
-                
-                container.innerHTML = html;
-            }
             
             // 폴더 이동 선택 노드 렌더링
             renderFolderMoveSelectionNode(nodes, level, currentParentPath) {
@@ -28610,11 +27675,6 @@ ${item.result.text}
                 this.currentMovingFolderPath = null;
             }
             
-            // 폴더트리 새로고침
-            refreshWorkflowTree() {
-                this.renderWorkflowTree();
-                this.showToast('success', '🔄', '폴더트리가 새로고침되었습니다.');
-            }
 
             // ===== 보고서 관리 기능 =====
             
@@ -30020,69 +29080,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 this.saveData();
             }
 
-            selectModel(provider, model) {
-                this.allData.selectedModel[provider] = model;
-                
-                // 드롭다운 업데이트
-                const selectElement = document.getElementById(`${provider}ModelSelect`);
-                if (selectElement) {
-                    selectElement.value = model;
-                }
-                
-                // 모델 상태 표시 업데이트
-                const modelStatus = document.getElementById(`${provider}ModelStatus`);
-                if (modelStatus) {
-                    const isConnected = !!(this.providerConnected && this.providerConnected[provider]);
-                    let hasKey = false;
-                    if (provider === 'gemini') {
-                        hasKey = this.allData.geminiApiKey && isConnected;
-                    } else if (provider === 'chatgpt') {
-                        hasKey = this.allData.chatgptApiKey && isConnected;
-                    } else if (provider === 'claude') {
-                        hasKey = this.allData.claudeApiKey && isConnected;
-                    }
-                    
-                    if (hasKey) {
-                        modelStatus.textContent = `연결됨: ${this._modelLabel(model)}`;
-                        modelStatus.style.color = 'var(--success)';
-                    } else {
-                        modelStatus.textContent = '';
-                    }
-                }
-                
-                this.updateProviderBadge();
-                this.saveData();
-            }
-            
-            toggleAccordion(id, element) {
-                const content = document.getElementById(id);
-                
-                if (!content) {
-                    console.error('Accordion content not found:', id);
-                    return;
-                }
-                
-                // header 찾기: element(this)에서 또는 content의 이전 형제 요소에서
-                let headerElement = element || null;
-                
-                // element가 없으면 content의 이전 형제 요소에서 찾기
-                if (!headerElement) {
-                    if (content.previousElementSibling && 
-                        content.previousElementSibling.classList.contains('accordion-header')) {
-                        headerElement = content.previousElementSibling;
-                    }
-                }
-                
-                const isExpanded = content.classList.contains('expanded');
-                
-                if (isExpanded) {
-                    content.classList.remove('expanded');
-                    if (headerElement) headerElement.classList.remove('expanded');
-                } else {
-                    content.classList.add('expanded');
-                    if (headerElement) headerElement.classList.add('expanded');
-                }
-            }
 
             updateProviderBadge() {
                 const badge = document.getElementById('providerBadge');
@@ -30994,9 +29991,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 ];
             }
 
-            _ttsScopeLabel(scope) {
-                return { chat: '업무파트너 답변', procedure: '업무절차 업무팁', guide: 'AI 길잡이' }[scope] || '';
-            }
 
             _initTTS() {
                 if (!this.allData.ttsAuto) this.allData.ttsAuto = { chat: false, procedure: false, guide: false };
@@ -31023,9 +30017,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
                 return (h >>> 0).toString(36);
             }
-
-
-
 
 
             // ── 듣기 버튼 ──
@@ -32333,137 +31324,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 }
             }
 
-            async testApiConnection() {
-                const provider = this.allData.provider;
-                let keyInput;
-                if (provider === 'gemini') {
-                    keyInput = document.getElementById('geminiApiKeyInput');
-                } else if (provider === 'chatgpt') {
-                    keyInput = document.getElementById('chatgptApiKeyInput');
-                } else if (provider === 'claude') {
-                    keyInput = document.getElementById('claudeApiKeyInput');
-                }
-
-                if (!keyInput) return;
-
-                const key = keyInput.value.trim();
-
-                if (!key) {
-                    this.showToast('error', '⚠️', 'API 키를 입력하세요');
-                    return;
-                }
-
-                // 상태 span ID 결정
-                const statusSpanId = provider === 'gemini' ? 'geminiApiKeyStatus'
-                                   : provider === 'chatgpt' ? 'chatgptApiKeyStatus'
-                                   : 'claudeApiKeyStatus';
-                const statusSpan = document.getElementById(statusSpanId);
-
-                // ── 로딩 시작: 인라인 버튼·입력칸 비활성화, 스피너 표시 ──
-                const testBtn = document.getElementById(`${provider}TestBtn`);
-                const saveBtn = document.getElementById(`${provider}SaveBtn`);
-                if (testBtn) { testBtn.disabled = true; testBtn.innerHTML = '<span class="btn-spinner"></span>연결 중...'; }
-                if (saveBtn) saveBtn.disabled = true;
-                keyInput.disabled = true;
-                if (statusSpan) { statusSpan.textContent = 'AI 서버에 연결 중입니다...'; statusSpan.style.color = 'var(--text-muted)'; }
-
-                try {
-                    // 실제 호출로 연결 여부 테스트 (저장은 나중에)
-                    // 테스트 호출은 사용량 추적에서 제외 (skipTracking=true)
-                    let result;
-                    if (provider === 'gemini') {
-                        result = await this.callGemini('테스트', this.allData.selectedModel.gemini, key, 0, true);
-                    } else if (provider === 'chatgpt') {
-                        result = await this.callChatGPT('테스트', this.allData.selectedModel.chatgpt, key, true);
-                    } else if (provider === 'claude') {
-                        result = await this.callClaude('테스트', this.allData.selectedModel.claude, key, true);
-                    }
-
-                    // 테스트 성공 시: 임시 상태에만 저장
-                    this.pendingApiKeys[provider] = key;
-                    this.lastApiTestSuccess[provider] = true;
-                    this.updateApiStatusUI(true);
-
-                    // 입력칸 안내 문구로 전환
-                    keyInput.type = 'text';
-                    keyInput.readOnly = true;
-                    keyInput.value = '✅ 연결 성공! [저장] 버튼을 눌러 적용하세요.';
-
-                    if (statusSpan) {
-                        statusSpan.textContent = '✅ 이 키로 연결되었습니다. 아래 [저장] 버튼을 눌러 적용하세요.';
-                        statusSpan.style.color = '#16a34a';
-                    }
-
-                    this.showToast('success', '✅', 'API 연결 성공! 이제 [저장]을 눌러 키를 적용하세요.');
-                } catch (error) {
-                    console.error('API 테스트 오류:', error);
-                    this.lastApiTestSuccess[provider] = false;
-                    this.pendingApiKeys[provider] = null;
-
-                    if (statusSpan) {
-                        statusSpan.textContent = '연결에 실패했습니다. API 키를 확인하고 다시 시도하세요.';
-                        statusSpan.style.color = '#ef4444';
-                    }
-
-                    // 503 오류에 대한 특별한 안내
-                    let errorMessage = error.message;
-                    if (errorMessage.includes('503') || errorMessage.includes('overloaded') || errorMessage.includes('서버 과부하')) {
-                        errorMessage = '서버 과부하 (503)\n\nGemini API 서버가 일시적으로 과부하 상태입니다.\n자동으로 재시도했으나 실패했습니다.\n\n💡 해결 방법:\n1. 몇 분 후 다시 시도하세요\n2. 다른 AI 모델(ChatGPT/Claude)을 사용해보세요\n3. API 설정에서 모델을 변경해보세요';
-                    }
-
-                    this.showToast('error', '❌', 'API 연결 실패: ' + errorMessage);
-                } finally {
-                    // ── 로딩 종료: 버튼·입력칸 복원 ──
-                    if (testBtn) { testBtn.disabled = false; testBtn.innerHTML = '연결 테스트'; }
-                    if (saveBtn) saveBtn.disabled = false;
-                    keyInput.disabled = false;
-                }
-            }
-            
-            saveApiKey() {
-                const provider = this.allData.provider;
-                
-                // 테스트 성공 여부 확인
-                if (!this.lastApiTestSuccess[provider] || !this.pendingApiKeys[provider]) {
-                    this.showToast('error', '⚠️', '먼저 [테스트] 버튼으로 연결을 확인한 뒤 저장하세요');
-                    return;
-                }
-
-                const testedKey = this.pendingApiKeys[provider];
-
-                if (testedKey) {
-                    if (provider === 'gemini') {
-                        this.allData.geminiApiKey = testedKey;
-                    } else if (provider === 'chatgpt') {
-                        this.allData.chatgptApiKey = testedKey;
-                    } else if (provider === 'claude') {
-                        this.allData.claudeApiKey = testedKey;
-                    }
-
-                    this.providerConnected[provider] = true;
-                    this.allData.apiStatus = 'connected';
-                    this.saveDataImmediate();
-                    this._syncAiOff?.();
-                    this.updateApiStatusUI(true);
-
-                    // 임시 상태 초기화
-                    this.pendingApiKeys[provider] = null;
-                    this.lastApiTestSuccess[provider] = false;
-                    this.apiEditMode[provider] = false;
-
-                    // 저장 완료 피드백: 인라인 버튼 영역에 성공 메시지 표시 후 모달 닫기
-                    const newKeyActions = document.getElementById(`${provider}NewKeyActions`);
-                    if (newKeyActions) {
-                        newKeyActions.innerHTML = '<span style="font-size:0.82rem;font-weight:600;color:#16a34a;">✅ 저장 완료!</span>';
-                    }
-                    setTimeout(() => {
-                        this.closeModal('settingsModal');
-                        this.showToast('success', '✅', 'API 키가 저장되었습니다');
-                    }, 500);
-                } else {
-                    this.showToast('error', '⚠️', 'API 키를 입력하세요');
-                }
-            }
 
             resetApiKeyInput(provider) {
                 let keyInput;
@@ -32618,29 +31478,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
 
             showAddGroupInput() { return this._fbAddFolder('law'); }
 
-            async confirmAddGroup() {
-                const input = document.getElementById('lib-new-group-input');
-                const name = input?.value.trim();
-                if (!name) return;
-                const groups = this._getLibraryGroups();
-                groups.push({ id: Date.now(), name, order: groups.length });
-                this._saveLibraryGroups(groups);
-                await this._renderLawLibraryList();
-            }
-
-            async deleteLibraryGroup(groupId) {
-                if (!confirm('이 폴더를 삭제할까요?\n파일은 삭제되지 않고 미분류로 이동합니다.')) return;
-                const files = await this._getAllLibraryFiles();
-                for (const f of files.filter(x => x.groupId === groupId)) {
-                    await this.dbManager.saveFile('lawLibrary', { ...f, groupId: null });
-                    this._invalidateLibraryFileCache(f.id);
-                }
-                const groups = this._getLibraryGroups().filter(g => g.id !== groupId);
-                groups.forEach((g, i) => g.order = i);
-                this._saveLibraryGroups(groups);
-                await this._renderLawLibraryList();
-                this.showToast('success', '✅', '폴더 삭제 완료 (파일은 미분류로 이동됨)');
-            }
 
             startRenameLibraryGroup(groupId) {
                 const nameEl = document.getElementById(`lib-group-name-${groupId}`);
@@ -32669,56 +31506,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 await this._renderLawLibraryList();
             }
 
-            async moveLibraryFile(fileId, targetGroupId) {
-                const fileData = await this.dbManager.getFile('lawLibrary', fileId);
-                if (!fileData) return;
-                fileData.groupId = targetGroupId === 'null' ? null : (targetGroupId || null);
-                await this.dbManager.saveFile('lawLibrary', fileData);
-                this._invalidateLibraryFileCache(fileId);
-                const prevStates = this._getLibraryAccordionStates();
-                await this._renderLawLibraryList();
-                this._applyLibraryAccordionStates(prevStates, fileData.groupId);
-            }
-
-            showLibraryMovePopup(fileId, btnEl) {
-                this.hideLibraryMovePopups();
-                const groups = this._getLibraryGroups();
-                const rect = btnEl.getBoundingClientRect();
-                const popup = document.createElement('div');
-                popup.id = 'lib-move-popup';
-                popup.className = 'lib-move-popup';
-                popup.style.visibility = 'hidden';
-                const icoFolder = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
-                const icoUng  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
-                const items = [
-                    { id: null, name: '미분류', ico: icoUng },
-                    ...groups.map(g => ({ ...g, ico: icoFolder }))
-                ].map(g => `<div class="lib-move-item" onclick="app.moveLibraryFile(${fileId},${g.id == null ? 'null' : g.id});app.hideLibraryMovePopups()">${g.ico} ${this.escapeHtml(g.name)}</div>`).join('');
-                popup.innerHTML = `<div style="padding:5px 12px 4px;font-size:0.7rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">이동할 그룹 선택</div>${items}`;
-                document.body.appendChild(popup);
-
-                // 화면 밖으로 벗어나지 않도록 위치 보정 (아래 공간이 부족하면 버튼 위쪽에 표시)
-                const margin = 8;
-                const popupH = popup.offsetHeight;
-                const popupW = popup.offsetWidth;
-                let top = rect.bottom + 4;
-                if (top + popupH > window.innerHeight - margin) {
-                    top = Math.max(margin, rect.top - popupH - 4);
-                }
-                popup.style.top = top + 'px';
-                popup.style.left = Math.max(margin, Math.min(rect.left, window.innerWidth - popupW - margin)) + 'px';
-                popup.style.visibility = '';
-
-                setTimeout(() => document.addEventListener('click', this._libPopupClose = () => this.hideLibraryMovePopups(), { once: true }), 0);
-            }
-
-            hideLibraryMovePopups() {
-                document.getElementById('lib-move-popup')?.remove();
-                if (this._libPopupClose) {
-                    document.removeEventListener('click', this._libPopupClose);
-                    this._libPopupClose = null;
-                }
-            }
 
             _getLibraryAccordionStates() {
                 const states = {};
@@ -32815,25 +31602,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 this._applyLibraryAccordionStates(prevStates);
             }
 
-            _libGroupDragOver(e, el) {
-                if (!this._libDragFileId) return;
-                e.dataTransfer.dropEffect = 'move';
-                el.classList.add('lib-drop-over');
-            }
-
-            _libGroupDragLeave(e, el) {
-                if (!el.contains(e.relatedTarget)) {
-                    el.classList.remove('lib-drop-over');
-                }
-            }
-
-            async _libGroupDrop(e, el, targetGroupId) {
-                el.classList.remove('lib-drop-over');
-                const fileId = this._libDragFileId ?? Number(e.dataTransfer.getData('text/plain'));
-                if (!fileId) return;
-                this._libDragFileId = null;
-                await this.moveLibraryFile(fileId, targetGroupId);
-            }
 
             async downloadLibraryFile(id) {
                 try {
@@ -32849,10 +31617,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 } catch(e) { this.showToast('error', '⚠️', '다운로드 실패'); }
             }
 
-            async addLawLibraryFilesToGroup(event, groupId) {
-                event.stopPropagation();
-                await this.addLawLibraryFiles(event, groupId);
-            }
             // ── 자료실 그룹 관리 끝 ───────────────────────────────────────────
 
             // ═════ 법령·매뉴얼 · 서식·문서함 공용 화면 — 업무관리 창과 같은 틀 (왼쪽 폴더 · 오른쪽 표 · 아래 합계) ═════
@@ -33608,49 +32372,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 input.focus();
                 input.select();
             }
-            // 업무관리 [새 폴더]: 고른 폴더 안(없으면 맨 위)에 이름칸을 바로 띄움 — 탐색기처럼
-            _wfmInlineNewFolder() {
-                const sel = this.wfmSelectedFolder;
-                const parent = sel && sel !== '__all__' && sel !== '__none__' ? sel : '';
-                if (parent && this.wfmCollapsedFolders) this.wfmCollapsedFolders.delete(parent);
-                this.renderWorkflowTree();
-                const side = document.getElementById('wfmSidebar');
-                if (!side) return;
-                document.querySelector('#workflowManagerModal .wfm-body')?.classList.remove('sidebar-collapsed');
-                const items = [...side.querySelectorAll('.wfm-folder-item[data-drop-folder]')].filter(el => el.dataset.dropFolder);
-                let anchor = parent ? items.find(el => el.dataset.dropFolder === parent) : null;
-                if (anchor) items.forEach(el => { if (el.dataset.dropFolder.startsWith(parent + '/')) anchor = el; });
-                else anchor = items[items.length - 1] || side.querySelector('.wfm-folder-item');
-                if (!anchor) return;
-                const depth = parent ? parent.split('/').length : 0;
-                const row = document.createElement('div');
-                row.className = 'wfm-folder-item wfm-folder-new';
-                row.style.paddingLeft = (10 + depth * 14) + 'px';
-                row.innerHTML = `<span class="wfm-folder-caret-spacer"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="#2563eb22" stroke="#2563eb" stroke-width="2" style="flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><input class="wfm-inline-input" placeholder="새 폴더 이름 — Enter" maxlength="40">`;
-                anchor.after(row);
-                const input = row.querySelector('input');
-                let done = false;
-                const commit = () => {
-                    if (done) return;
-                    const name = input.value.trim();
-                    if (!name) { done = true; row.remove(); return; }
-                    const path = this._wfmCreateFolderAt(parent, name);
-                    if (!path) { setTimeout(() => input.focus(), 0); return; }
-                    done = true;
-                    this.wfmSelectedFolder = path;
-                    this.renderWorkflowTree();
-                    this.showToast('success', '📁', `「${name}」 폴더를 만들었습니다`);
-                };
-                input.onclick = (e) => e.stopPropagation();
-                input.onkeydown = (e) => {
-                    e.stopPropagation();
-                    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); commit(); }
-                    if (e.key === 'Escape') { e.preventDefault(); done = true; row.remove(); }
-                };
-                input.onblur = () => setTimeout(() => { if (!done && document.activeElement !== input) commit(); }, 0);
-                row.scrollIntoView({ block: 'nearest' });
-                input.focus();
-            }
             // 법령·매뉴얼 · 서식·문서함 [새 폴더] — 탐색기처럼 「새 폴더」로 바로 만들고 이름을 고친 채로
             async _fbAddFolder(kind, parentId) { return this._fbNewFolder(kind, parentId, parentId === undefined ? 'pane' : 'tree'); }
 
@@ -33778,21 +32499,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
             // 자료실 파일 목록 렌더링 — 업무관리 창과 같은 공용 화면(_fbRender)
             async _renderLawLibraryList() { return this._fbRender('law'); }
 
-            _libModalDragOver(e, el) {
-                e.dataTransfer.dropEffect = 'copy';
-                el.classList.add('lib-modal-drag-active');
-            }
-            _libModalDragLeave(e, el) {
-                if (!el.contains(e.relatedTarget)) {
-                    el.classList.remove('lib-modal-drag-active');
-                }
-            }
-            _libModalDrop(e, el) {
-                el.classList.remove('lib-modal-drag-active');
-                if (e.dataTransfer?.files?.length) {
-                    this.addLawLibraryFiles(e);
-                }
-            }
 
             // 자료실 파일 추가 (같은 이름이면 매번 물어봄: 바꾸기·그대로·둘 다 보관) — input onchange 또는 drag-drop ondrop 양쪽에서 호출
             // 돌려줌: [{ file: 넘겨받은 파일, id: 쓰게 된 자료실 파일 id(건너뛰면 null) }] — 업무에 바로 연결할 때 씀
@@ -34078,35 +32784,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 } catch(e) { return null; }
             }
 
-            // 자료실 전체 파일 임베딩 재생성
-            async reEmbedAllLibraryFiles() {
-                const apiKey = this.allData.geminiApiKey;
-                if (!apiKey) {
-                    this.showToast('error', '❌', 'Gemini API 키가 없습니다. 설정에서 키를 등록해 주세요.');
-                    return;
-                }
-                const files = await this._getAllLibraryFiles();
-                if (!files.length) {
-                    this.showToast('info', 'ℹ️', '법령·매뉴얼에 파일이 없습니다.');
-                    return;
-                }
-                let ok = 0, fail = 0, totalChunks = 0;
-                for (const f of files) {
-                    const result = await this._generateAndStoreLibraryEmbeddings(
-                        f.id, apiKey,
-                        (step) => this._setLibraryUploadStatus(f.name, step)
-                    );
-                    if (result?.success) { ok++; totalChunks += (result.successCount || 0); }
-                    else fail++;
-                }
-                this._setLibraryUploadStatus(null, null);
-                await this._renderLawLibraryList();
-                if (fail === 0) {
-                    this.showToast('success', '✅', `임베딩 완료 — ${ok}개 파일 · 총 ${totalChunks}개 청크 (의미 검색 활성화)`);
-                } else {
-                    this.showToast('info', '⚠️', `임베딩 결과 — 성공 ${ok}개 / 실패 ${fail}개 (실패 파일은 키워드 검색으로 작동)`);
-                }
-            }
 
             // ── 백그라운드 자동 임베딩 시스템 ────────────────────────────────────
             // 앱 시작 시 v2 미완료 파일을 자동 감지하여 무료 한도(RPD 1000/일) 내에서 처리
@@ -34659,38 +33336,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 return folder;
             }
 
-            promptAddDocumentRepoTopFolder() {
-                const name = prompt('새 폴더(최상위 카테고리) 이름을 입력하세요:');
-                if (!name?.trim()) return;
-                if (this.addDocumentRepoFolder(name, null)) this._renderDocumentRepoList();
-            }
-            promptAddDocumentRepoSubFolder(parentId) {
-                const name = prompt('하위 폴더 이름을 입력하세요:');
-                if (!name?.trim()) return;
-                if (this.addDocumentRepoFolder(name, parentId)) this._renderDocumentRepoList();
-            }
-
-            async deleteDocumentRepoFolder(folderId) {
-                if (!confirm('이 폴더를 삭제할까요?\n하위 폴더는 최상위로, 문서는 미분류로 이동합니다.')) return;
-                let folders = this._getDocumentRepoFolders();
-                const target = folders.find(f => f.id === folderId);
-                if (!target) return;
-
-                // 하위 폴더는 최상위로 승격
-                folders.forEach(f => { if (f.parentId === folderId) f.parentId = null; });
-                folders = folders.filter(f => f.id !== folderId);
-                folders.filter(f => f.parentId == null).forEach((f, i) => f.order = i);
-                this._saveDocumentRepoFolders(folders);
-
-                // 문서는 미분류로 이동
-                const docs = await this._getAllRepoDocuments();
-                for (const d of docs.filter(x => x.folderId === folderId)) {
-                    await this.dbManager.saveFile('repoDocuments', { ...d, folderId: null });
-                }
-                await this._loadRepoDocMetaCache();
-                await this._renderDocumentRepoList();
-                this.showToast('success', '✅', '폴더 삭제 완료 (문서는 미분류로 이동됨)');
-            }
 
             startRenameDocumentRepoFolder(folderId) {
                 const nameEl = document.getElementById(`doc-repo-folder-name-${folderId}`);
@@ -34854,14 +33499,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 if (!opts.silent) this.showToast('success', '✅', '문서 삭제 완료');
             }
 
-            async moveRepoDocument(docId, targetFolderId) {
-                const doc = await this._getRepoDocumentById(docId);
-                if (!doc) return;
-                doc.folderId = targetFolderId === 'null' ? null : (targetFolderId ?? null);
-                await this.dbManager.saveFile('repoDocuments', doc);
-                await this._loadRepoDocMetaCache();
-                await this._renderDocumentRepoList();
-            }
 
             async downloadRepoDocument(id) {
                 const doc = await this._getRepoDocumentById(id);
@@ -34883,57 +33520,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
             // ── 목록 렌더링 — 업무관리 창과 같은 공용 화면(_fbRender) ──
             async _renderDocumentRepoList() { return this._fbRender('repo'); }
 
-            _docRepoModalDragOver(e, el) {
-                e.dataTransfer.dropEffect = 'copy';
-                el.classList.add('lib-modal-drag-active');
-            }
-            _docRepoModalDragLeave(e, el) {
-                if (!el.contains(e.relatedTarget)) el.classList.remove('lib-modal-drag-active');
-            }
-            _docRepoModalDrop(e, el) {
-                el.classList.remove('lib-modal-drag-active');
-                if (e.dataTransfer?.files?.length) this.addDocumentRepoFiles(e);
-            }
-
-            showRepoDocMovePopup(docId, btnEl) {
-                this.hideRepoDocMovePopups();
-                const folders = this._getDocumentRepoFolders();
-                const rect = btnEl.getBoundingClientRect();
-                const popup = document.createElement('div');
-                popup.id = 'doc-repo-move-popup';
-                popup.className = 'lib-move-popup';
-                popup.style.visibility = 'hidden';
-                const icoFolder = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
-                const icoUng  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
-                const items = [{ id: null, label: '미분류', ico: icoUng, indent: 0 }];
-                for (const top of folders.filter(f => f.parentId == null).sort((a, b) => this._fbNameCmp(a, b))) {
-                    items.push({ id: top.id, label: top.name, ico: icoFolder, indent: 0 });
-                    for (const sub of folders.filter(f => f.parentId === top.id).sort((a, b) => this._fbNameCmp(a, b))) {
-                        items.push({ id: sub.id, label: sub.name, ico: icoFolder, indent: 1 });
-                    }
-                }
-                popup.innerHTML = `<div style="padding:5px 13px 4px;font-size:0.7rem;font-weight:600;color:var(--text-muted);">이동할 폴더 선택</div>${
-                    items.map(it => `<div class="lib-move-item" style="${it.indent ? 'padding-left:28px;' : ''}" onclick="app.moveRepoDocument(${docId},${it.id == null ? 'null' : it.id});app.hideRepoDocMovePopups()">${it.ico} ${this.escapeHtml(it.label)}</div>`).join('')
-                }`;
-                document.body.appendChild(popup);
-
-                // 화면 밖으로 벗어나지 않도록 위치 보정 (아래 공간이 부족하면 버튼 위쪽에 표시)
-                const margin = 8;
-                const popupH = popup.offsetHeight;
-                const popupW = popup.offsetWidth;
-                let top = rect.bottom + 4;
-                if (top + popupH > window.innerHeight - margin) {
-                    top = Math.max(margin, rect.top - popupH - 4);
-                }
-                popup.style.top = top + 'px';
-                popup.style.left = Math.max(margin, Math.min(rect.left, window.innerWidth - popupW - margin)) + 'px';
-                popup.style.visibility = '';
-
-                setTimeout(() => document.addEventListener('click', this._docRepoPopupClose = () => this.hideRepoDocMovePopups(), { once: true }), 0);
-            }
-            hideRepoDocMovePopups() {
-                document.getElementById('doc-repo-move-popup')?.remove();
-            }
 
             // 위 메뉴 「자료실」 — 마지막에 본 묶음(법령·매뉴얼 / 서식·문서함)을 엶
             openLibrary() {
@@ -35860,32 +34446,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 } catch(e) { /* 조용히 실패 */ }
             }
 
-            async fetchLawContextIfNeeded(question, useChatUI = true) {
-                const ocKey = this.allData.lawApiKey || '';
-                if (!ocKey) return null;
-
-                const lawKeywords = ['법', '조', '시행령', '시행규칙', '규정', '처벌', '과태료', '제재', '시효', '조문', '조항', '위반', '벌칙', '허가', '신고', '등록', '의무', '금지', '제한', '절차', '행정', '형사', '징역', '벌금'];
-                const isLawQ = lawKeywords.some(kw => question.includes(kw));
-                if (!isLawQ) return null;
-
-                // 질문 앞부분으로 검색
-                const queries = [question.substring(0, 20).trim()];
-
-                const results = [];
-                for (const q of queries.slice(0, 2)) {
-                    if (useChatUI) {
-                        this.addAIMessage('ai', `<div class="chat-status"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.55;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="chat-status-text">"${this.escapeHtml(q)}" 법령 검색 중</span><div class="chat-status-pulse"><span></span><span></span><span></span></div></div>`);
-                    } else {
-                        this.showToast('info', '📚', `"${q}" 법령 검색 중...`);
-                    }
-                    const r = await this.searchLawApi(q);
-                    if (useChatUI) this.removeLastAIMessage();
-                    if (r) results.push(r);
-                }
-
-                if (results.length === 0) return null;
-                return `[법제처 실시간 검색 결과]\n${results.join('\n\n')}\n\n위 법령 정보는 법제처 API에서 실시간으로 검색된 현행 법령입니다. 조문번호와 시행일을 반드시 인용하여 답변하세요. 첨부파일 내용과 현행 법령이 다를 경우 사용자에게 알려주세요.`;
-            }
 
             // ── 파일 변환 헬퍼 ──
             _blobToBase64(blob) {
@@ -36378,152 +34938,12 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 }
             }
 
-            downloadData() {
-                // 다운로드 전 즉시 저장 (최신 데이터 보장)
-                this.saveDataImmediate();
-                const dataStr = JSON.stringify(this.getSafeAllData(), null, 2);
-                const blob = new Blob([dataStr], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `행정업무_v5.1_${localDateStr()}.json`;
-                a.click();
-                URL.revokeObjectURL(url);
-                this.showToast('success', '✅', 'JSON 다운로드');
-            }
 
             // ===== 업무 패키징 기능 =====
             // 예전 「📦 업무 내보내기」 창 — 같은 업무 파일을 만드는 공유 창 하나로 합침
             exportProjectPackage(autoSelectAll = false) { return this.showShareModal(autoSelectAll ? '__all__' : null); }
 
-            // 업무 패키지 내보내기 모달에서 전체 선택
-            selectAllProjectsInExportModal(modal) {
-                if (!modal) return;
-                const checkboxes = modal.querySelectorAll('input[type="checkbox"]');
-                if (checkboxes.length === 0) return;
 
-                // 현재 상태 확인: 모든 체크박스가 이미 선택되어 있으면 전체 해제, 아니면 전체 선택
-                const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-                
-                checkboxes.forEach(cb => {
-                    cb.checked = !allChecked;
-                });
-            }
-
-            // 체크리스트 항목별 서식 파일 수집 (workflow.checklist[index].formats + checklistDetails[key].forms)
-            // executeExportProjectPackage 헬퍼
-            async _collectChecklistFormatFiles(project, packageData) {
-                if (!project.checklist || !Array.isArray(project.checklist)) return;
-                for (let checklistIndex = 0; checklistIndex < project.checklist.length; checklistIndex++) {
-                    const checklistItem = project.checklist[checklistIndex];
-                    if (checklistItem.formats && Array.isArray(checklistItem.formats)) {
-                        for (const format of checklistItem.formats) {
-                            // 이미 수집한 파일인지 확인 (중복 방지)
-                            const fileKey = format.id ?
-                                `project-${project.id}-form-${format.id}` :
-                                `project-${project.id}-form-${format.name}`;
-
-                            if (!packageData.files[fileKey] && format.inIndexedDB && format.id) {
-                                try {
-                                    const fileData = await this.dbManager.getFile('formFiles', format.id);
-                                    if (fileData && fileData.blob) {
-                                        const base64 = await this.dbManager.blobToBase64(fileData.blob);
-                                        packageData.files[fileKey] = {
-                                            name: format.name,
-                                            type: format.type,
-                                            data: base64,
-                                            checklistIndex: checklistIndex  // 체크리스트 항목 인덱스 정보 포함
-                                        };
-                                    }
-                                } catch (error) {
-                                    console.error('서식파일 수집 실패:', error);
-                                }
-                            } else if (!packageData.files[fileKey] && format.data) {
-                                // Base64 데이터가 직접 있는 경우
-                                packageData.files[fileKey] = {
-                                    name: format.name,
-                                    type: format.type,
-                                    data: format.data,
-                                    checklistIndex: checklistIndex  // 체크리스트 항목 인덱스 정보 포함
-                                };
-                            }
-
-                            // 이미 존재하는 파일이지만 checklistIndex 정보가 없으면 업데이트
-                            if (packageData.files[fileKey] && packageData.files[fileKey].checklistIndex === null &&
-                                (format.id && fileKey.includes(format.id) || fileKey.includes(format.name))) {
-                                packageData.files[fileKey].checklistIndex = checklistIndex;
-                            }
-                        }
-                    }
-
-                    // checklistDetails[${project.id}-${index}].forms에서도 수집
-                    const detailKey = `${project.id}-${checklistIndex}`;
-                    const itemDetails = this.checklistDetails[detailKey];
-                    if (itemDetails && itemDetails.forms && Array.isArray(itemDetails.forms)) {
-                        for (const form of itemDetails.forms) {
-                            const fileKey = form.id ?
-                                `project-${project.id}-form-${form.id}` :
-                                `project-${project.id}-form-${form.name}`;
-
-                            if (!packageData.files[fileKey] && form.inIndexedDB && form.id) {
-                                try {
-                                    const fileData = await this.dbManager.getFile('formFiles', form.id);
-                                    if (fileData && fileData.blob) {
-                                        const base64 = await this.dbManager.blobToBase64(fileData.blob);
-                                        packageData.files[fileKey] = {
-                                            name: form.name,
-                                            type: form.type,
-                                            data: base64,
-                                            checklistIndex: checklistIndex  // 체크리스트 항목 인덱스 정보 포함
-                                        };
-                                    }
-                                } catch (error) {
-                                    console.error('서식파일 수집 실패:', error);
-                                }
-                            } else if (!packageData.files[fileKey] && form.data) {
-                                packageData.files[fileKey] = {
-                                    name: form.name,
-                                    type: form.type,
-                                    data: form.data,
-                                    checklistIndex: checklistIndex  // 체크리스트 항목 인덱스 정보 포함
-                                };
-                            }
-
-                            // 이미 존재하는 파일이지만 checklistIndex 정보가 없으면 업데이트
-                            if (packageData.files[fileKey] && packageData.files[fileKey].checklistIndex === null &&
-                                (form.id && fileKey.includes(form.id) || fileKey.includes(form.name))) {
-                                packageData.files[fileKey].checklistIndex = checklistIndex;
-                            }
-                        }
-                    }
-                }
-            }
-
-            // [📦 업무 내보내기] 창에서 고른 업무들 — 공유와 같은 업무 파일(workflow_package) 하나로 내보낸다.
-            async executeExportProjectPackage(modal, btn = null) {
-                const checkboxes = modal.querySelectorAll('input[type="checkbox"]:checked');
-                if (checkboxes.length === 0) {
-                    this.showToast('error', '⚠️', '업무를 선택하세요');
-                    return;
-                }
-                // 파일을 만드는 동안 버튼을 다시 눌러 내보내기가 중복 실행되지 않게 막는다
-                if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
-                const selectedIds = Array.from(checkboxes).map(cb => {
-                    const raw = cb.hasAttribute('data-original-id') ? cb.getAttribute('data-original-id') : cb.value;
-                    const num = Number(raw);
-                    return isNaN(num) ? raw : num;
-                });
-                try {
-                    await this.exportMultipleWorkflowPackages(selectedIds);
-                } finally {
-                    if (this.closeExportModal) this.closeExportModal();
-                    if (document.body.contains(modal)) this.removeModalAndRestoreScroll(modal);
-                    this.currentExportModal = null;
-                    this.closeExportModal = null;
-                    if (btn) { btn.disabled = false; btn.style.opacity = ''; }
-                }
-            }
-            
             // 🔥 업무 내보내기 모달 닫기 함수
             closeExportModal() {
                 if (this.currentExportModal) {
@@ -36534,143 +34954,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 this.closeExportModal = null;
             }
 
-            async importProjectPackage() {
-                const input = document.createElement('input');
-                input.type = 'file';
-                input.accept = '.json';
-                input.onchange = async (e) => {
-                    const file = e.target.files[0];
-                    if (!file) return;
-
-                    try {
-                        const text = await file.text();
-                        const packageData = JSON.parse(text);
-                        
-                        // 디버깅: 파일 내용 확인
-
-                        // 업무 패키지 파일 타입 체크 (project 또는 yearly-backup)
-                        if (!packageData) {
-                            throw new Error('파일이 비어있거나 손상되었습니다.');
-                        }
-                        
-                        if (packageData.type === 'workflow_package' || packageData.type === 'full_backup') {
-                            // 지금 내보내기·백업 형식 파일은 메인 "업무 가져오기"와 같은 흐름(방식 선택 포함)으로 처리
-                            this._restoreFromFile([file]);
-                            return;
-                        }
-                        if (packageData.type !== 'project' && packageData.type !== 'yearly-backup') {
-                            throw new Error('올바른 업무 파일이 아닙니다. (type: ' + (packageData.type || '없음') + '). type은 "project" 또는 "yearly-backup"이어야 합니다.');
-                        }
-                        
-                        if (!packageData.projects) {
-                            throw new Error('업무 데이터(projects)가 없습니다. 파일이 손상되었을 수 있습니다.');
-                        }
-                        
-                        // projects가 배열이 아니거나 비어있는 경우 체크
-                        if (!Array.isArray(packageData.projects)) {
-                            throw new Error('projects가 배열이 아닙니다. (type: ' + typeof packageData.projects + ')');
-                        }
-                        
-                        if (packageData.projects.length === 0) {
-                            throw new Error('가져올 업무가 없습니다. (projects 배열이 비어있습니다)');
-                        }
-                        
-
-                        // 가져오기 방식 선택 모달 표시 (데이터를 메모리에 임시 저장 - sessionStorage 용량 제한 회피)
-                        this.tempImportData = packageData;
-                        
-                        const modal = document.createElement('div');
-                        modal.className = 'modal show';
-                        const projectCount = packageData.projects.length;
-                        modal.innerHTML = `
-                            <div class="modal-content" style="max-width: 500px;">
-                                <div class="modal-header">
-                                    <div class="modal-title">📦 업무 가져오기 방식 선택</div>
-                                    <button class="close-btn" data-close-modal>&times;</button>
-                                </div>
-                                <div class="modal-body">
-                                    <div style="margin-bottom: 20px; color: var(--text-gray); font-size: 0.9rem;">
-                                        가져올 업무: ${projectCount}개
-                                    </div>
-                                    <div style="display: flex; flex-direction: column; gap: 15px;">
-                                        <button class="btn btn-primary" data-import-mode="asIs" style="padding: 20px; text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
-                                            <div style="font-weight: 600; font-size: 1.1rem; margin-bottom: 8px;">그대로 가져오기</div>
-                                            <div style="font-size: 0.9rem; color: var(--text-gray);">원본 날짜와 체크 상태를 그대로 유지합니다</div>
-                                        </button>
-                                        <button class="btn btn-secondary" data-import-mode="new" style="padding: 20px; text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
-                                            <div style="font-weight: 600; font-size: 1.1rem; margin-bottom: 8px;">복사하여 시작</div>
-                                            <div style="font-size: 0.9rem; color: var(--text-gray);">오늘 날짜로 설정하고 모든 체크를 해제합니다</div>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                        
-                        // 이벤트 리스너 추가 (이벤트 위임 사용)
-                        modal.addEventListener('click', (e) => {
-                            const target = e.target.closest('[data-close-modal]');
-                            if (target) {
-                                this.tempImportData = null;  // 메모리 정리
-                                // 🔥 공통 함수 사용
-                                this.removeModalAndRestoreScroll(modal);
-                                return;
-                            }
-                            
-                            const importBtn = e.target.closest('[data-import-mode]');
-                            if (importBtn) {
-                                const mode = importBtn.getAttribute('data-import-mode');
-                                this.processImportProjectPackage(mode);
-                            }
-                        });
-                        
-                        document.body.appendChild(modal);
-                    } catch (error) {
-                        console.error('패키지 파일 읽기 오류:', error);
-                        this.showToast('error', '❌', '파일 읽기 실패: ' + error.message);
-                    }
-                };
-                input.click();
-            }
-
-            async processImportProjectPackage(importMode) {
-                // 🔥 스크롤 문제 해결: 모달 닫기 및 body 스타일 복원
-                const importModal = document.querySelector('.modal.show');
-                if (importModal && importModal.querySelector('[data-import-mode]')) {
-                    importModal.remove();
-                    
-                    // 열려있는 모달이 없으면 body 스타일 복원
-                    const remainingModals = document.querySelectorAll('.modal.show');
-                    if (remainingModals.length === 0) {
-                        document.body.style.overflow = '';
-                        document.body.style.position = '';
-                        document.body.style.top = '';
-                        document.body.style.width = '';
-                    }
-                }
-
-                // 메모리에서 데이터 가져오기 (sessionStorage 용량 제한 회피)
-                if (!this.tempImportData) {
-                    console.error('tempImportData가 없습니다.');
-                    this.showToast('error', '❌', '가져올 데이터를 찾을 수 없습니다. 파일을 다시 선택해주세요.');
-                    return;
-                }
-
-                const packageData = this.tempImportData;
-                
-                // 메모리 정리 전에 데이터 확인
-                
-                // 새 업무로 가져오기일 경우 마감일 선택 모달 표시
-                if (importMode === 'new') {
-                    // tempImportData는 나중에 사용하므로 유지
-                    this.showImportDeadlineModal(packageData);
-                    return;
-                }
-                
-                this.tempImportData = null;  // 메모리 정리
-
-                // 실제 가져오기 실행 (마감일 없음)
-                await this.executeImportProjectPackage(packageData, importMode, null);
-            }
 
             // 실제 업무 가져오기 실행 함수
             async executeImportProjectPackage(packageData, importMode, deadline) {
@@ -37061,230 +35344,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 }
             }
 
-            // 새 업무로 가져오기 시 마감일 선택 모달 표시
-            showImportDeadlineModal(packageData) {
-                // 🔥 스크롤 문제 해결: 열려있는 모달이 없을 때만 스크롤 위치 저장 및 스크롤 방지
-                const openModals = document.querySelectorAll('.modal.show');
-                if (openModals.length === 0) {
-                    this.modalScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-                    document.body.style.overflow = 'hidden';
-                    document.body.style.position = 'fixed';
-                    document.body.style.top = `-${this.modalScrollPosition}px`;
-                    document.body.style.width = '100%';
-                }
-
-                const modal = document.createElement('div');
-                modal.className = 'modal show';
-                
-                const closeModal = () => {
-                    this.tempImportData = null;  // 메모리 정리
-                    this.removeModalAndRestoreScroll(modal);
-                };
-
-                const projectCount = packageData.projects ? packageData.projects.length : 0;
-                
-                modal.innerHTML = `
-                    <div class="modal-content" style="max-width: 500px;">
-                        <div class="modal-header">
-                            <div class="modal-title">📦 새 업무로 가져오기</div>
-                            <button class="close-btn" onclick="app.closeImportDeadlineModal()">&times;</button>
-                        </div>
-                        <div class="modal-body">
-                            <div style="margin-bottom: 20px; color: var(--text-gray); font-size: 0.9rem;">
-                                가져올 업무: ${projectCount}개<br>
-                                오늘 날짜로 설정하고 모든 체크를 해제합니다.
-                            </div>
-                            <div style="margin-bottom: 20px;">
-                                <label class="form-label">📅 마감일 (선택)</label>
-                                <div class="deadline-input-group">
-                                    <input type="date" class="deadline-input" id="importDeadlineInput" style="flex: 1;">
-                                    <button class="deadline-clear-btn" onclick="document.getElementById('importDeadlineInput').value = ''">✕</button>
-                                </div>
-                            </div>
-                            <div style="display: flex; gap: 10px; margin-top: 20px;">
-                                <button class="btn btn-primary" onclick="app.executeImportWithDeadline()" style="flex: 1;">가져오기</button>
-                                <button class="btn btn-secondary" onclick="app.closeImportDeadlineModal()" style="flex: 1;">취소</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-
-
-                this.currentImportDeadlineModal = modal;
-                this.closeImportDeadlineModal = closeModal;
-                document.body.appendChild(modal);
-            }
-
-            closeImportDeadlineModal() {
-                if (this.currentImportDeadlineModal) {
-                    this.tempImportData = null;  // 메모리 정리
-                    this.removeModalAndRestoreScroll(this.currentImportDeadlineModal);
-                    this.currentImportDeadlineModal = null;
-                }
-            }
-
-            // 마감일 모달에서 가져오기 버튼 클릭 시 실행
-            async executeImportWithDeadline() {
-                if (!this.tempImportData) {
-                    this.showToast('error', '❌', '가져올 데이터를 찾을 수 없습니다.');
-                    this.closeImportDeadlineModal();
-                    return;
-                }
-
-                // 마감일 가져오기
-                const deadlineInput = document.getElementById('importDeadlineInput');
-                const deadline = deadlineInput && deadlineInput.value ? deadlineInput.value : null;
-
-                const packageData = this.tempImportData;
-                this.tempImportData = null;  // 메모리 정리
-
-                // 모달 닫기
-                this.closeImportDeadlineModal();
-
-                // 실제 가져오기 실행
-                await this.executeImportProjectPackage(packageData, 'new', deadline);
-            }
-
-            // ===== 템플릿 패키징 기능 =====
-            async exportTemplatePackage() {
-                if (this.allData.templates.length === 0) {
-                    this.showToast('error', '❌', '내보낼 템플릿이 없습니다');
-                    return;
-                }
-
-                const modal = document.createElement('div');
-                modal.className = 'modal show';
-                modal.innerHTML = `
-                    <div class="modal-content" style="max-width: 600px;">
-                        <div class="modal-header">
-                            <div class="modal-title">📋 템플릿 패키지 내보내기</div>
-                        </div>
-                        <div class="modal-body">
-                            <div style="margin-bottom: 15px; color: var(--text-gray); font-size: 0.9rem;">
-                                내보낼 템플릿을 선택하세요.
-                            </div>
-                            <div style="max-height: 400px; overflow-y: auto;">
-                                ${this.allData.templates.map(template => `
-                                    <label style="display: flex; align-items: center; padding: 10px; margin-bottom: 8px; background: var(--bg-light); border-radius: 6px; cursor: pointer;">
-                                        <input type="checkbox" value="${template.id}" style="margin-right: 10px; width: 18px; height: 18px;">
-                                        <div style="flex: 1;">
-                                            <div style="font-weight: 600;">${this.escapeHtml(template.name || template.title || '템플릿')}</div>
-                                            <div style="font-size: 0.85rem; color: var(--text-gray); margin-top: 4px;">
-                                                ${template.checklist ? template.checklist.length : 0}개 체크리스트
-                                            </div>
-                                        </div>
-                                    </label>
-                                `).join('')}
-                            </div>
-                            <div style="display: flex; gap: 10px; margin-top: 20px;">
-                                <button class="btn btn-primary" onclick="app.executeExportTemplatePackage(this.closest('.modal'))" style="flex: 1;">내보내기</button>
-                                <button class="btn btn-secondary" onclick="app.removeModalAndRestoreScroll(this.closest('.modal'))" style="flex: 1;">취소</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                document.body.appendChild(modal);
-            }
-
-            async executeExportTemplatePackage(modal) {
-                const checkboxes = modal.querySelectorAll('input[type="checkbox"]:checked');
-                if (checkboxes.length === 0) {
-                    this.showToast('error', '⚠️', '템플릿을 선택하세요');
-                    return;
-                }
-
-                const selectedIds = Array.from(checkboxes).map(cb => parseInt(cb.value));
-                this.showToast('info', '⏳', '업무 파일 생성 중...');
-
-                try {
-                    const packageData = {
-                        version: '6.2',
-                        exportDate: new Date().toISOString(),
-                        type: 'template',
-                        templates: []
-                    };
-
-                    for (const templateId of selectedIds) {
-                        const template = this.allData.templates.find(t => t.id === templateId);
-                        if (template) {
-                            packageData.templates.push(template);
-                        }
-                    }
-
-                    const jsonStr = JSON.stringify(packageData, null, 2);
-                    const blob = new Blob([jsonStr], { type: 'application/json' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    const dateStr = localDateStr();
-                    const count = selectedIds.length;
-                    
-                    // 파일명 생성: 단일이면 제목 포함, 다중이면 개수만
-                    let fileName;
-                    if (count === 1) {
-                        const template = this.allData.templates.find(t => t.id === selectedIds[0]);
-                        const sanitizedName = sanitizeFileName(template?.name || '템플릿', 80);
-                        fileName = `템플릿_${sanitizedName}_${dateStr}.json`;
-                    } else {
-                        fileName = `템플릿패키지_${count}개_${dateStr}.json`;
-                    }
-                    
-                    a.href = url;
-                    a.download = fileName;
-                    a.click();
-                    URL.revokeObjectURL(url);
-
-                    // 🔥 모달 닫기 및 스크롤 복원
-                    this.removeModalAndRestoreScroll(modal);
-                    this.showToast('success', '✅', `템플릿 ${selectedIds.length}개 패키지 내보내기 완료`);
-                } catch (error) {
-                    console.error('템플릿 패키지 내보내기 오류:', error);
-                    this.showToast('error', '❌', '패키지 내보내기 실패: ' + error.message);
-                    
-                    // 에러 발생 시에도 모달 닫기 및 스크롤 복원
-                    this.removeModalAndRestoreScroll(modal);
-                }
-            }
-
-            async importTemplatePackage() {
-                const input = document.createElement('input');
-                input.type = 'file';
-                input.accept = '.json';
-                input.onchange = async (e) => {
-                    const file = e.target.files[0];
-                    if (!file) return;
-
-                    this.showToast('info', '⏳', '템플릿 가져오는 중...');
-
-                    try {
-                        const text = await file.text();
-                        const packageData = JSON.parse(text);
-
-                        if (packageData.type !== 'template' || !packageData.templates) {
-                            throw new Error('올바른 업무 파일이 아닙니다');
-                        }
-
-                        let importedCount = 0;
-
-                        for (const template of packageData.templates) {
-                            // ID 충돌 방지: 새 ID 생성
-                            template.id = Date.now() + Math.random();
-                            template.importedAt = new Date().toISOString();
-
-                            await this.dbManager.saveTemplate(template);
-                            this.allData.templates.push(template);
-                            importedCount++;
-                        }
-
-                        await this.saveDataImmediate();
-                        this.displayTemplates();
-                        this.showToast('success', '✅', `템플릿 ${importedCount}개 가져오기 완료`);
-                    } catch (error) {
-                        console.error('템플릿 패키지 가져오기 오류:', error);
-                        this.showToast('error', '❌', '템플릿 가져오기 실패: ' + error.message);
-                    }
-                };
-                input.click();
-            }
 
             openModal(id) {
                 // 예전 'API 설정' 창은 환경설정 창의 'AI 연결' 분류로 합쳤다
@@ -37587,17 +35646,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 if (dd) dd.style.display = 'none';
             }
             
-            sortBy(method) {
-                if (method === 'latest') {
-                    // 최신순: createdAt 또는 date 기준 내림차순
-                    this.allData.workflows.sort((a, b) => {
-                        const dateA = this.parseWorkflowDate(a) || 0;
-                        const dateB = this.parseWorkflowDate(b) || 0;
-                        return dateB - dateA;
-                    });
-                }
-                this.displayWorkflows();
-            }
 
             showToast(type, icon, message, duration = 3000, options = null) {
                 const toast = document.getElementById('toast');
@@ -37799,16 +35847,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 return div.innerHTML.replace(/"/g, '&quot;');
             }
 
-            // onclick="...('${str}')" 형태로 HTML 속성에 삽입되는 JS 문자열 리터럴 이스케이프.
-            // 사용자가 입력한 라벨/액션 문자열에 작은따옴표(')가 포함되면 onclick이 깨지거나
-            // 임의 JS가 실행될 수 있어, 백슬래시/따옴표/줄바꿈을 이스케이프한다.
-            escapeJsAttr(text) {
-                return String(text ?? '')
-                    .replace(/\\/g, '\\\\')
-                    .replace(/'/g, "\\'")
-                    .replace(/"/g, '&quot;')
-                    .replace(/\r?\n/g, '\\n');
-            }
 
             // AI 응답을 읽기 좋은 HTML로 변환
             formatAIResponse(text, opts = {}) {
@@ -37951,23 +35989,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 return `<div style="line-height: 1.6; color: var(--text-dark);">${html}</div>`;
             }
 
-            // 체크리스트 항목용 인라인 마크다운 변환 (블록 요소 제외)
-            formatInlineMarkdown(text) {
-                if (!text) return '';
-                
-                let html = this.escapeHtml(text);
-                
-                // 인라인 코드 처리 (`)
-                html = html.replace(/`([^`]+)`/g, '<code style="background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: \'Courier New\', monospace; font-size: 0.9em; color: #e83e8c;">$1</code>');
-                
-                // 볼드 처리 (**)
-                html = html.replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight: 600;">$1</strong>');
-                
-                // 이탤릭 처리 (*) - 볼드 처리 후에 해야 함
-                html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-                
-                return html;
-            }
 
             // 업무 전체 첨부 자료 렌더링
             // domSuffix: 수정 모달(-edit) 등에서 메인 카드와 id 충돌 방지
@@ -38271,13 +36292,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 else this._rerenderChecklist(wf);
             }
 
-            // 건너뛴 항목 그룹 펼치기/접기
-            toggleSkippedGroup(workflowId) {
-                if (!this._skippedGroupExpanded) this._skippedGroupExpanded = {};
-                this._skippedGroupExpanded[workflowId] = !this._skippedGroupExpanded[workflowId];
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (workflow) this.refreshFocusChecklist(workflow);
-            }
 
             // 단계(상위)의 할 일 목록을 펼쳐 보일지 — 아코디언 방식: 진행중 단계만 자동으로 펼친다.
             // 직접 펼치거나 접은 것은 "진행중 단계가 바뀌기 전까지만" 유지하고, 다음 단계로 넘어가면 다시 자동 규칙으로 돌아간다
@@ -38705,27 +36719,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
 
             // ===== 메인 작업창 체크리스트 카드 기능 =====
             
-            // 체크리스트 카드 펼침/접힘 (메인)
-            async toggleMainChecklistCard(workflowId, index) {
-                // 다른 항목 클릭 시 현재 입력 중인 내용 즉시 저장
-                await this.saveDataImmediate();
-                
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                const item = workflow.checklist[index];
-                if (!item) return;
-                
-                item.expanded = !item.expanded;
-                this.saveData();
-                
-                // 상세창에서 호출 시 상세창 재렌더링, 아니면 메인 목록 재렌더링
-                if (this.selectedWorkflowId === workflowId) {
-                    this.showProjectDetail(workflowId);
-                } else {
-                    this.displayWorkflows();
-                }
-            }
 
             // 분기 옵션이 실제로 설정되어 있는지 (신규 ID 방식·구버전 문자열 방식 모두 지원)
             isBranchOptionConfigured(opt) {
@@ -39597,12 +37590,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 document.getElementById(`focus-checklist-scroll-${workflowId}`)?.addEventListener('scroll', () => tip.remove(), { once: true, passive: true });
             }
 
-            // 편집 단축키 자세히 (제목 아래 줄의 ⓘ·「⌨ 단축키」)
-            showEditShortcuts() {
-                this._showChoiceDialog('편집 단축키',
-                    'Enter — 아래에 항목 추가\nTab — 상위(단계) ↔ 하위(할 일) 바꾸기 (누를 때마다 번갈아 바뀜)\nBackspace — 빈 항목에서 누르면 삭제\n⠿ 끌기 — 순서 바꾸기\n\n마우스로는 줄에 올리면 나오는 버튼이나 줄 끝 ⚙ 메뉴를 쓰세요.',
-                    [{ label: '확인', primary: true, onClick: () => {} }], null, '닫기');
-            }
 
             // 체크리스트 편집 화면: 항목의 [⚙ 설정] 메뉴 (MS Forms의 질문 ⋯ → "분기 추가"처럼 규칙은 만드는 화면에서)
             // 줄의 「⤼ 버튼 이름」 알약을 누르면: 이 줄의 건너뛰기 버튼 목록 (고치기·지우기·새 버튼)
@@ -40208,17 +38195,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                     [{ label: '삭제', primary: true, onClick: () => doRemove('건너뛰기 버튼을 삭제했습니다') }]);
             }
 
-            // 분기 옵션 값 하나 저장 (예전 방식 호환용)
-            saveBranchOption(workflowId, index, optionIndex, field, value) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-
-                if (workflow.checklist[index].branchOptions && workflow.checklist[index].branchOptions[optionIndex]) {
-                    workflow.checklist[index].branchOptions[optionIndex][field] = value;
-                    this.saveData();
-                }
-            }
-
 
             // 체크리스트 항목 마감일 선택 UI 표시
             showChecklistItemDeadlinePicker(workflowId, index) {
@@ -40376,160 +38352,7 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                     this.currentChecklistItemDeadlineModal = null;
                 }
             }
-            
-            // 체크리스트 전체 펼침/닫힘 상태 확인
-            areAllChecklistExpanded(workflowId) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist || workflow.checklist.length === 0) return false;
-                
-                return workflow.checklist.every(item => item.expanded === true);
-            }
-            
-            // 체크리스트 전체 펼치기/닫기 토글
-            toggleAllChecklist(workflowId) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                const allExpanded = this.areAllChecklistExpanded(workflowId);
-                
-                // 모든 항목이 펼쳐져 있으면 닫기, 아니면 펼치기
-                workflow.checklist.forEach(item => {
-                    item.expanded = !allExpanded;
-                });
-                this.saveData();
-                
-                // 상세창에서 호출 시 상세창 재렌더링, 아니면 메인 목록 재렌더링
-                if (this.selectedWorkflowId === workflowId) {
-                    this.showProjectDetail(workflowId);
-                } else {
-                    this.displayWorkflows();
-                }
-            }
-            
-            // 체크리스트 전체 펼치기 (하위 호환성)
-            expandAllChecklist(workflowId) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                workflow.checklist.forEach(item => {
-                    item.expanded = true;
-                });
-                this.saveData();
-                
-                if (this.selectedWorkflowId === workflowId) {
-                    this.showProjectDetail(workflowId);
-                } else {
-                    this.displayWorkflows();
-                }
-            }
-            
-            // 체크리스트 전체 닫기 (하위 호환성)
-            collapseAllChecklist(workflowId) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                workflow.checklist.forEach(item => {
-                    item.expanded = false;
-                });
-                this.saveData();
-                
-                if (this.selectedWorkflowId === workflowId) {
-                    this.showProjectDetail(workflowId);
-                } else {
-                    this.displayWorkflows();
-                }
-            }
-            
-            // 서식 섹션 표시 (메인)
-            showMainChecklistFormats(workflowId, index) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                if (!workflow.checklist[index].expanded) {
-                    workflow.checklist[index].expanded = true;
-                    this.saveData();
-                    
-                    // 상세창에서 호출 시 상세창 재렌더링, 아니면 메인 목록 재렌더링
-                    if (this.selectedWorkflowId === workflowId) {
-                        this.showProjectDetail(workflowId);
-                    } else {
-                        this.displayWorkflows();
-                    }
-                }
-                
-                setTimeout(() => {
-                    const section = document.getElementById(`main-checklist-formats-${workflowId}-${index}`);
-                    if (section) {
-                        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
-                }, 100);
-            }
-            
-            // 처리결과 섹션 표시 (메인)
-            showMainChecklistResult(workflowId, index) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                if (!workflow.checklist[index].expanded) {
-                    workflow.checklist[index].expanded = true;
-                    this.saveData();
-                    
-                    // 상세창에서 호출 시 상세창 재렌더링, 아니면 메인 목록 재렌더링
-                    if (this.selectedWorkflowId === workflowId) {
-                        this.showProjectDetail(workflowId);
-                    } else {
-                        this.displayWorkflows();
-                    }
-                }
-                
-                setTimeout(() => {
-                    const section = document.getElementById(`main-checklist-result-${workflowId}-${index}`);
-                    if (section) {
-                        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
-                }, 100);
-            }
-            
-            // 팁 섹션 표시 (메인)
-            showMainChecklistTip(workflowId, index) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                if (!workflow.checklist[index].expanded) {
-                    workflow.checklist[index].expanded = true;
-                    this.saveData();
-                    
-                    // 상세창에서 호출 시 상세창 재렌더링, 아니면 메인 목록 재렌더링
-                    if (this.selectedWorkflowId === workflowId) {
-                        this.showProjectDetail(workflowId);
-                    } else {
-                        this.displayWorkflows();
-                    }
-                }
-                
-                setTimeout(() => {
-                    const section = document.getElementById(`main-checklist-tip-${workflowId}-${index}`);
-                    if (section) {
-                        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
-                }, 100);
-            }
-            
-            // 서식 추가 (메인)
-            async addMainChecklistFormat(workflowId, index) {
-                const input = document.createElement('input');
-                input.type = 'file';
-                input.accept = '.hwpx,.doc,.docx,.pdf,.xls,.xlsx,.jpg,.jpeg,.png';
-                input.multiple = true;
-                input.onchange = async (e) => {
-                    const files = e.target.files;
-                    if (!files || files.length === 0) return;
-                    for (const file of files) {
-                        await this.addMainChecklistLinkedDocFromFile(workflowId, index, file);
-                    }
-                };
-                input.click();
-            }
+
 
             // label input onchange 핸들러 (CIM 서식 탭 파일 추가)
             async addMainChecklistFormatFromInput(workflowId, index, inputEl) {
@@ -40543,10 +38366,6 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 inputEl.value = '';
             }
 
-            // 서식 파일 1개 처리 (메인 화면용) — 옛 형식(item.formats) 저장은 중단하고 서식·문서함 저장·연결로 처리
-            async addMainChecklistFormatFromFile(workflowId, index, file) {
-                return this.addMainChecklistLinkedDocFromFile(workflowId, index, file);
-            }
 
             // 서식 제거 (메인)
             async removeMainChecklistFormat(workflowId, index, formatIndex) {
@@ -40814,68 +38633,7 @@ ${item.result.text}
                 if (toggle) { const hint = toggle.querySelector('span:last-child'); if (hint) hint.textContent = '접힘 — 클릭하여 보기'; }
             }
 
-            // 처리결과 저장 + 1.5초 버튼 피드백
-            async saveResultWithFeedback(workflowId, index) {
-                if (this.guardReferenceLock(workflowId, '편집')) return;
-                if (this._collabGuard(workflowId, index, '처리결과 저장')) return;
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow?.checklist) return;
-                const btn = document.getElementById(`save-result-btn-${workflowId}-${index}`);
 
-                // 현재 textarea 값 수집
-                const textTA = document.getElementById(`main-checklist-result-text-${workflowId}-${index}`);
-                const summaryTA = document.getElementById(`main-checklist-result-summary-${workflowId}-${index}`);
-                if (!workflow.checklist[index].result) workflow.checklist[index].result = { text: '', summary: '' };
-                if (textTA) workflow.checklist[index].result.text = textTA.value;
-                if (summaryTA) workflow.checklist[index].result.summary = summaryTA.value;
-                await this.saveDataImmediate();
-
-                if (btn) {
-                    btn.textContent = '✓ 저장됨';
-                    btn.style.background = '#10b981';
-                    btn.disabled = true;
-                    setTimeout(() => {
-                        btn.textContent = '저장';
-                        btn.style.background = '#8b5cf6';
-                        btn.disabled = false;
-                    }, 1500);
-                }
-            }
-
-            // 원본으로 복원 (메인)
-            restoreOriginalResult(workflowId, index) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                const item = workflow.checklist[index];
-                if (!item.result || !item.result.text) {
-                    this.showToast('error', '⚠️', '원본 내용이 없습니다');
-                    return;
-                }
-                
-                // summary를 삭제하여 원본 입력창으로 전환
-                item.result.summary = '';
-                
-                this.saveData();
-                this.showProjectDetail(workflowId);
-                this.showToast('success', '✅', '원본으로 복원되었습니다');
-            }
-            
-            // 원본 보기 (메인)
-            showOriginalResult(workflowId, index) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-                
-                const item = workflow.checklist[index];
-                if (!item.result || !item.result.text) {
-                    this.showToast('info', 'ℹ️', '원본 내용이 없습니다');
-                    return;
-                }
-                
-                // 원본 내용을 알림으로 표시
-                alert(`📝 원본 내용:\n\n${item.result.text}`);
-            }
-            
             // 팁 타입 처리 (메인)
             // 팁 업데이트 (메인)
             updateMainChecklistTip(workflowId, index, content) {
@@ -41020,37 +38778,6 @@ ${item.result.text}
                 }
             }
 
-            // 업무팁 저장 + 1.5초 버튼 피드백 → 뷰 모드 전환
-            async saveTipWithFeedback(workflowId, index) {
-                if (this.guardReferenceLock(workflowId, '편집')) return;
-                if (this._collabGuard(workflowId, index, '업무팁 저장', { materials: true })) return;
-                const textarea = document.getElementById(`main-checklist-tip-content-${workflowId}-${index}`);
-                const btn = document.getElementById(`save-tip-btn-${workflowId}-${index}`);
-                if (!textarea) return;
-
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-
-                if (!workflow.checklist[index].tip) workflow.checklist[index].tip = { content: '' };
-                workflow.checklist[index].tip.content = textarea.value;
-                await this.saveDataImmediate();
-                this.refreshAIPanelDashboardIfNeeded();
-
-                // 1.5초 피드백 후 뷰 모드 전환
-                if (btn) {
-                    btn.textContent = '✓ 저장됨';
-                    btn.style.background = '#10b981';
-                    btn.disabled = true;
-                    setTimeout(() => {
-                        btn.textContent = '저장';
-                        btn.style.background = '#8b5cf6';
-                        btn.disabled = false;
-                        this.switchTipToViewMode(workflowId, index);
-                    }, 1500);
-                } else {
-                    this.switchTipToViewMode(workflowId, index);
-                }
-            }
 
             // AI 업무팁 구조화 정리
             // [정리 ▾]의 ▾ 메뉴
@@ -41151,11 +38878,6 @@ ${old}`;
                     { actionLabel: '되돌리기', onAction: () => { this._tipApply(t.w, t.i, t.old); this.switchTipToViewMode(t.w, t.i); } });
             }
 
-            // 일반 정리(기호 맞추기)의 글만 — 예전 이름 그대로 (가운데 칸 글 → 정리한 글)
-            formatTipTextRuleBased(content) {
-                if (!content) return content;
-                return tipTidyText(content).body;
-            }
 
             // [정리] = 기호 맞추기: 글자는 그대로, 단계에 맞춰 기호·들여쓰기 · 주의:/근거: 줄은 제 칸으로 · [되돌리기]
             organizeTipRuleBased(workflowId, index) {
@@ -41170,33 +38892,6 @@ ${old}`;
                     { actionLabel: '되돌리기', onAction: () => { this._tipApply(workflowId, index, old); this.switchTipToViewMode(workflowId, index); } });
             }
 
-            // 저장 완료 시각적 피드백 (초록색 테두리)
-            showSaveFeedback(element) {
-                if (!element) return;
-                
-                // 저장 완료 클래스 추가
-                element.classList.add('saved');
-                
-                // 0.5초 후 클래스 제거
-                setTimeout(() => {
-                    element.classList.remove('saved');
-                }, 500);
-            }
-            
-            // 세부 정보 토글 (구버전 - 호환성 유지)
-            toggleDetail(detailId, iconId) {
-                const detail = document.getElementById(detailId);
-                const icon = document.getElementById(iconId);
-                
-                if (detail) {
-                    const isShowing = detail.classList.toggle('show');
-                    
-                    // 아이콘 변경
-                    if (icon) {
-                        icon.textContent = isShowing ? '▼' : '▶';
-                    }
-                }
-            }
 
             // 업무 내용 접기/펼치기
             toggleContentCollapse(contentId) {
@@ -41216,48 +38911,8 @@ ${old}`;
                     }
                 }
             }
-            
-            // 수정 모달 설명 펼치기/접기
-            toggleEditContentCollapse() {
-                const content = document.getElementById('editContent');
-                const icon = document.getElementById('editContent-icon');
-                const text = document.getElementById('editContent-text');
-                
-                if (content && icon && text) {
-                    if (content.style.display === 'none') {
-                        content.style.display = 'block';
-                        icon.textContent = '−';
-                        text.textContent = '접기';
-                    } else {
-                        content.style.display = 'none';
-                        icon.textContent = '+';
-                        text.textContent = '펼치기';
-                    }
-                }
-            }
-            
-            // 체크리스트 순서 변경 모드 토글
-            toggleChecklistReorder() {
-                const workflow = this.allData.workflows.find(w => w.id === this.currentEditingWorkflowId);
-                if (!workflow || !workflow.checklist || workflow.checklist.length === 0) {
-                    this.showToast('error', '⚠️', '변경할 항목이 없습니다');
-                    return;
-                }
-                
-                this.isReorderMode = !this.isReorderMode;
-                const btn = document.getElementById('reorderBtn');
-                
-                if (this.isReorderMode) {
-                    btn.style.background = '#ef4444';
-                    btn.innerHTML = '✓ 완료';
-                    this.displayEditChecklistReorderMode(workflow.checklist);
-                } else {
-                    btn.style.background = '#8b5cf6';
-                    btn.innerHTML = '🔄 순서 변경';
-                    this.displayEditChecklist(workflow.checklist);
-                }
-            }
-            
+
+
             // 순서 변경 모드 체크리스트 표시
             displayEditChecklistReorderMode(checklist) {
                 const container = document.getElementById('editChecklistItems');
@@ -41304,38 +38959,6 @@ ${old}`;
                 this.showToast('success', '✅', '순서가 변경되었습니다');
             }
 
-            // 세부 정보 저장
-            saveDetail(detailKey, field, value) {
-                if (!this.checklistDetails[detailKey]) {
-                    this.checklistDetails[detailKey] = {
-                        details: '', forms: [], attachments: [], memo: '', law: '', tip: ''
-                    };
-                }
-                this.checklistDetails[detailKey][field] = value;
-                this.saveData();
-            }
-
-            // 서식 파일 업로드
-            async uploadForm(detailKey, files) {
-                if (!files || files.length === 0) return;
-                if (!this.checklistDetails[detailKey]) {
-                    this.checklistDetails[detailKey] = { details: '', forms: [], memo: '', law: '', result: '', tip: '' };
-                }
-                for (const file of Array.from(files)) {
-                    if (!this._validateFile(file)) continue;
-                    try {
-                        const meta = await this._storeFile(file, 'formFiles', { detailKey });
-                        if (!meta) continue;
-                        this.checklistDetails[detailKey].forms.push(meta);
-                    } catch (error) {
-                        console.error('IndexedDB 저장 실패:', error);
-                        this.showToast('error', '⚠️', `${this.escapeHtml(file.name)} 저장 실패`);
-                    }
-                }
-                this.saveData();
-                this.displayWorkflowsDebounced();
-                this.showToast('success', '✅', '서식이 업로드되었습니다');
-            }
 
             // 첨부 자료 업로드
             // 업무 전체 첨부 자료 업로드
@@ -41516,24 +39139,6 @@ ${old}`;
                 attachmentsContainer.innerHTML = this.renderProjectAttachments(workflow, '-edit');
             }
             
-            // 업무 첨부자료 섹션 접기/펼치기 토글 (수정 모달용)
-            toggleAttachmentsSection() {
-                const content = document.getElementById('editAttachmentsContent');
-                const icon = document.getElementById('editAttachments-icon');
-                const text = document.getElementById('editAttachments-text');
-
-                if (content && icon && text) {
-                    if (content.style.display === 'none') {
-                        content.style.display = 'block';
-                        icon.textContent = '−';
-                        text.textContent = '접기';
-                    } else {
-                        content.style.display = 'none';
-                        icon.textContent = '+';
-                        text.textContent = '펼치기';
-                    }
-                }
-            }
 
             // 첨부자료 아코디언 섹션 토글
             toggleAttachSection(bdId) {
@@ -41569,194 +39174,7 @@ ${old}`;
                     this.showToast('error', '⚠️', '다운로드 실패');
                 }
             }
-            
-            // 업무 첨부자료 섹션 접기/펼치기 토글 (일반 업무 패키지용)
-            // domSuffix: 수정 모달은 '-edit' (메인 카드와 id 중복 방지)
-            toggleProjectAttachments(workflowId, domSuffix = '') {
-                const suf = domSuffix || '';
-                const contentId = `project-attachments-content-${workflowId}${suf}`;
-                const iconId = `project-attachments-icon-${workflowId}${suf}`;
-                const textId = `project-attachments-text-${workflowId}${suf}`;
-                
-                const content = document.getElementById(contentId);
-                const icon = document.getElementById(iconId);
-                const text = document.getElementById(textId);
-                
-                if (content && icon && text) {
-                    const projectKey = `project-${workflowId}`;
-                    // checklistDetails 초기화
-                    if (!this.checklistDetails[projectKey]) {
-                        this.checklistDetails[projectKey] = { attachments: [] };
-                    }
-                    
-                    if (content.style.display === 'none') {
-                        content.style.display = 'block';
-                        icon.textContent = '−';
-                        text.textContent = '접기';
-                        // 펼침 상태 저장
-                        this.checklistDetails[projectKey].attachmentsCollapsed = false;
-                    } else {
-                        content.style.display = 'none';
-                        icon.textContent = '+';
-                        text.textContent = '펼치기';
-                        // 접힘 상태 저장
-                        this.checklistDetails[projectKey].attachmentsCollapsed = true;
-                    }
-                    
-                    // 상태 저장
-                    this.saveData();
-                }
-            }
-            
-            // 탭에서 파일 추가 (이벤트 핸들러)
-            // 첨부 자료 업로드 진행 상태 표시 헬퍼
-            // step: 1=저장, 2=분석, 3=요약, null=완료(제거)
-            // 포커스 패널(focus-sub-attach) + 드롭존(project-attachment-drop) 모두 지원
-            _setAttachUploadStatus(workflowId, filename, step) {
-                const statusId = `attach-progress-${workflowId}`;
-                // 삽입 위치: 포커스 패널 → 첨부 패널 순으로 탐색
-                const panel = document.getElementById(`focus-sub-attach-${workflowId}`)
-                           || document.getElementById(`attach-panel-${workflowId}`);
-                // 업로드 시작 시 파일 섹션 자동 열기
-                if (step !== null) {
-                    const filesBd = document.getElementById(`attach-files-bd-${workflowId}`);
-                    if (filesBd && !filesBd.classList.contains('open')) this.toggleAttachSection(`attach-files-bd-${workflowId}`);
-                }
-                // 파일 input: ID 방식(tab view) 또는 label 내부 input(focus mode)
-                const inputById = document.getElementById(`projectAttachment-${workflowId}`);
-                const inputInPanel = panel?.querySelector('input[type="file"]');
-                const labelEl = panel?.querySelector('label[onmouseover]'); // 파일추가 label
 
-                const _disableAll = (disabled) => {
-                    if (inputById)   inputById.disabled  = disabled;
-                    if (inputInPanel && inputInPanel !== inputById) inputInPanel.disabled = disabled;
-                    const addBtn = panel?.querySelector('[data-attach-add-btn]');
-                    if (addBtn) { addBtn.disabled = disabled; addBtn.style.opacity = disabled ? '0.5' : ''; }
-                    if (labelEl) { labelEl.style.pointerEvents = disabled ? 'none' : ''; labelEl.style.opacity = disabled ? '0.5' : ''; }
-                };
-
-                if (step === null) {
-                    const el = document.getElementById(statusId);
-                    if (el) el.remove();
-                    _disableAll(false);
-                    return;
-                }
-
-                _disableAll(true);
-
-                const stepMsg = { 1:'파일 저장 중...', 2:'내용 분석 중...', 3:'AI 요약 생성 중 (최대 30초)' }[step] || '처리 중...';
-                const safeFile = this.escapeHtml(filename || '');
-
-                // 점 + 선 방식 — 버튼처럼 보이지 않는 상태 표시
-                const stepDefs = [
-                    { label: '저장', done: step > 1, active: step === 1 },
-                    { label: '분석', done: step > 2, active: step === 2 },
-                    { label: '요약', done: step > 3, active: step === 3 },
-                ];
-                const stepsHTML = stepDefs.map((s, i) => {
-                    const dotColor = s.done ? '#10b981' : s.active ? 'var(--accent)' : 'var(--border-light)';
-                    const txtColor = s.done ? '#10b981' : s.active ? 'var(--accent)'  : 'var(--text-muted)';
-                    const dot      = s.done
-                        ? `<svg width="13" height="13" viewBox="0 0 13 13"><circle cx="6.5" cy="6.5" r="6.5" fill="#10b981"/><path d="M3.5 6.5L5.5 8.5L9.5 4.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`
-                        : s.active
-                            ? `<div class="btn-spinner-blue" style="width:11px;height:11px;border-width:1.5px;"></div>`
-                            : `<div style="width:11px;height:11px;border-radius:50%;border:1.5px solid var(--border-light);background:var(--white);"></div>`;
-                    const line = i < 2
-                        ? `<div style="flex:1;height:1px;background:${s.done ? '#10b981' : 'var(--border-light)'};margin:0 3px;align-self:center;"></div>`
-                        : '';
-                    return `<div style="display:flex;flex-direction:column;align-items:center;gap:3px;">`
-                        + `<div style="display:flex;align-items:center;">${dot}${line}</div>`
-                        + `<span style="font-size:0.67rem;color:${txtColor};font-weight:${s.active?'700':'500'};">${s.label}</span>`
-                        + `</div>`;
-                }).join('');
-
-                const html = '<div style="margin:0 0 10px;padding:10px 13px;background:rgba(37,99,235,0.05);border:1px solid rgba(37,99,235,0.18);border-radius:8px;">'
-                    + '<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">'
-                    + '<div class="btn-spinner-blue"></div>'
-                    + `<span style="font-size:0.8rem;font-weight:600;color:var(--accent);">${stepMsg}</span>`
-                    + '</div>'
-                    + `<div style="font-size:0.73rem;color:var(--text-muted);margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${safeFile}">${safeFile}</div>`
-                    + `<div style="display:flex;align-items:flex-start;">${stepsHTML}</div>`
-                    + '</div>';
-
-                let el = document.getElementById(statusId);
-                if (!el) {
-                    el = document.createElement('div');
-                    el.id = statusId;
-                    if (panel) panel.insertBefore(el, panel.firstChild);
-                }
-                el.innerHTML = html;
-            }
-
-            async handleProjectAttachment(workflowId, event) {
-                const files = Array.from(event.target.files || []);
-                event.target.value = '';
-                await this.addRefFilesToWorkflow(workflowId, files);
-            }
-            
-            // 탭에서 파일 삭제
-            async removeProjectAttachment(workflowId, fileIndex) {
-                if (!confirm('이 파일을 삭제하시겠습니까?')) return;
-                
-                const projectKey = `project-${workflowId}`;
-                const attachments = this.checklistDetails[projectKey]?.attachments || [];
-                
-                if (fileIndex < 0 || fileIndex >= attachments.length) return;
-                
-                const attachment = attachments[fileIndex];
-                
-                // IndexedDB에서 삭제
-                if (attachment.inIndexedDB && attachment.id) {
-                    this.dbManager.deleteFile(attachment.storeName || 'projectFiles', attachment.id)
-                        .catch(err => console.error('IndexedDB 삭제 실패:', err));
-                }
-                
-                // AI 참조 목록에서도 삭제 (파일명 기준)
-                if (attachment.name) {
-                    await _deletePdfDocByFilename(workflowId, attachment.name);
-                }
-                
-                // 메타데이터 삭제
-                attachments.splice(fileIndex, 1);
-                
-                this.saveData();
-                
-                // 첨부자료 탭 콘텐츠만 업데이트 (탭 유지)
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (workflow) {
-                    const tabContent = document.getElementById(`tab-${workflowId}-attachments`);
-                    if (tabContent) {
-                        tabContent.innerHTML = this.renderAttachmentsTab(workflow).match(/<div style="padding: 20px 0;">[\s\S]*<\/div>\s*$/)[0];
-                    }
-                }
-                
-                this.showToast('success', '✅', '파일이 삭제되었습니다');
-
-                // 수정 모달이 열려 있으면 첨부 목록 즉시 반영 (탭 UI와 동시 사용)
-                this.refreshEditModalAttachments(workflowId);
-            }
-
-            // 체크리스트 항목별 첨부 자료 업로드 (제거됨 - 이제 업무 레벨에서만 사용)
-            async uploadAttachment(detailKey, files) {
-                if (!files || files.length === 0) return;
-                if (!this.checklistDetails[detailKey]) {
-                    this.checklistDetails[detailKey] = { details: '', forms: [], attachments: [], memo: '', law: '', result: '' };
-                }
-                for (const file of Array.from(files)) {
-                    if (!this._validateFile(file)) continue;
-                    try {
-                        const meta = await this._storeFile(file, 'formFiles', { detailKey });
-                        if (!meta) continue;
-                        this.checklistDetails[detailKey].attachments.push(meta);
-                    } catch (error) {
-                        console.error('IndexedDB 저장 실패:', error);
-                        this.showToast('error', '⚠️', `${this.escapeHtml(file.name)} 저장 실패`);
-                    }
-                }
-                this.saveData();
-                this.displayWorkflowsDebounced();
-                this.showToast('success', '✅', '첨부 자료가 업로드되었습니다');
-            }
 
             // 파일을 Base64로 변환
             fileToBase64(file) {
@@ -41768,51 +39186,6 @@ ${old}`;
                 });
             }
 
-            // 파일 다운로드
-            async downloadFile(detailKey, fileType, fileIndex) {
-                const detail = this.checklistDetails[detailKey];
-                if (!detail) return;
-
-                const files = detail[fileType];
-                if (!files || !files[fileIndex]) return;
-
-                const file = files[fileIndex];
-                
-                // IndexedDB에서 파일 가져오기
-                if (file.inIndexedDB && this.dbReady) {
-                    try {
-                        // storeName이 명시되어 있으면 사용, 없으면 fileType으로 추론
-                        const storeName = file.storeName || 
-                            (fileType === 'forms' || fileType === 'attachments' ? 'formFiles' : 'projectFiles');
-                        
-                        const fileData = await this.dbManager.getFile(storeName, file.id);
-                        
-                        if (fileData && fileData.blob) {
-                            const url = URL.createObjectURL(fileData.blob);
-                            const link = document.createElement('a');
-                            link.href = url;
-                            link.download = file.name;
-                            link.click();
-                            URL.revokeObjectURL(url);
-                            
-                            this.showToast('success', '✅', '파일 다운로드 시작');
-                        } else {
-                            this.showToast('error', '⚠️', '파일을 찾을 수 없습니다');
-                        }
-                    } catch (error) {
-                        console.error('파일 다운로드 오류:', error);
-                        this.showToast('error', '⚠️', '파일 다운로드 실패');
-                    }
-                } else {
-                    // 기존 Base64 방식
-                    const link = document.createElement('a');
-                    link.href = file.data;
-                    link.download = file.name;
-                    link.click();
-                    
-                    this.showToast('success', '✅', '파일 다운로드 시작');
-                }
-            }
 
             // 파일 삭제
             async removeFile(detailKey, fileType, fileIndex) {
@@ -41872,207 +39245,6 @@ ${old}`;
                 }
             }
 
-            // 체크리스트 항목 삭제
-            deleteChecklistItem(workflowId, itemIndex) {
-                if (!confirm('이 체크리스트 항목을 삭제하시겠습니까?')) return;
-
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-
-                const item = workflow.checklist[itemIndex];
-                workflow.checklist.splice(itemIndex, 1);
-
-                // 세부 정보(서식·첨부)도 삭제 — 신규 항목은 itemId 기반 키(`workflowId-itemId`)에,
-                // 구버전 항목은 인덱스 기반 키(`workflowId-itemIndex`)에 저장돼 있어 둘 다 확인한다.
-                // 예전엔 인덱스 기반 키만 지워서, itemId가 있는 항목의 첨부파일·서식 blob이
-                // IndexedDB에 고아로 영구히 남아있었다.
-                const keysToPurge = new Set([`${workflowId}-${itemIndex}`]);
-                if (item?.itemId) keysToPurge.add(`${workflowId}-${item.itemId}`);
-                for (const key of keysToPurge) {
-                    const detail = this.checklistDetails[key];
-                    if (detail) {
-                        (detail.forms || []).forEach(form => {
-                            if (form.inIndexedDB && form.id) {
-                                this.dbManager.deleteFile(form.storeName || 'formFiles', form.id).catch(() => {});
-                            }
-                        });
-                        (detail.attachments || []).forEach(att => {
-                            if (att.inIndexedDB && att.id) {
-                                this.dbManager.deleteFile(att.storeName || 'projectFiles', att.id).catch(() => {});
-                            }
-                        });
-                    }
-                    delete this.checklistDetails[key];
-                    if (this.dbReady && this.dbManager) {
-                        this.dbManager.deleteChecklistDetails(key).catch(() => {});
-                    }
-                }
-
-                this.saveData();
-                this.displayWorkflows();
-                this.showToast('success', '✅', '항목이 삭제되었습니다');
-            }
-
-            // AI 도움말 (항목별)
-            async askChecklistAI(workflowId, itemIndex) {
-                const workflow = this.allData.workflows.find(w => w.id === workflowId);
-                if (!workflow || !workflow.checklist) return;
-
-                // 버튼을 누르자마자 바로 안내 표시 (체감 속도 개선)
-                this.showToast('info', '⏳', 'AI가 분석을 준비 중입니다...');
-
-                const item = workflow.checklist[itemIndex];
-
-                // 기본 컨텍스트 정보
-                let contextInfo = `
-[업무 정보]
-업무: ${workflow.title}
-업무 내용: ${workflow.content}
-
-[체크리스트 항목]
-항목: ${item.text}`;
-
-                // 실제 존재하는 데이터만 포함
-                if (item.formats && item.formats.length > 0) {
-                    const formatNames = item.formats.map(f => f.name || f).join(', ');
-                    contextInfo += `\n필요서식: ${formatNames}`;
-                }
-                
-                if (item.result?.summary) {
-                    contextInfo += `\nAI 결과요약: ${item.result.summary}`;
-                }
-                
-                if (item.tip?.content) {
-                    contextInfo += `\n업무팁: ${item.tip.content}`;
-                }
-                
-                if (item.completedAt) {
-                    contextInfo += `\n완료일시: ${fmtDateTime(item.completedAt) || item.completedAt}`;
-                }
-                
-                contextInfo = contextInfo.trim();
-
-                // PDF 문서 참조 추가 (요약 사용)
-                const provider = this.allData.provider || 'gemini';
-                const model = this.allData.selectedModel?.[provider] || 'gemini-3.5-flash-lite';
-                let apiKey;
-                if (provider === 'gemini') {
-                    apiKey = this.allData.geminiApiKey;
-                } else if (provider === 'chatgpt') {
-                    apiKey = this.allData.chatgptApiKey;
-                } else if (provider === 'claude') {
-                    apiKey = this.allData.claudeApiKey;
-                }
-                
-                let pdfDocsContext = '';
-                const docs = await getProjectDocs(workflowId);
-                if (docs.length > 0) {
-                    pdfDocsContext = `[참조 문서 - 법령/공문/참고자료]\n`;
-                    const recent = docs.slice(-3); // 최근 3개
-                    
-                    for (const doc of recent) {
-                        pdfDocsContext += `📄 ${doc.filename}\n`;
-                        
-                        if (apiKey) {
-                            try {
-                                // getSmartDocContext 사용 (질문 기반 동적 추출)
-                                const questionText = item.text; // 체크리스트 항목 텍스트
-                                const summary = await getSmartDocContext(doc, questionText, workflowId, apiKey, provider, model);
-                                pdfDocsContext += `${summary}\n\n`;
-                            } catch (error) {
-                                console.error('문서 요약 오류:', error);
-                                pdfDocsContext += `${doc.content.substring(0, 1500)}...\n\n`;
-                            }
-                        } else {
-                            pdfDocsContext += `${doc.content.substring(0, 1500)}...\n\n`;
-                        }
-                    }
-                    pdfDocsContext += `--- 문서 끝 ---\n\n`;
-                }
-                
-                // 업무 첨부파일 확인
-                const projectKey = `project-${workflowId}`;
-                const attachments = this.checklistDetails[projectKey]?.attachments || [];
-                
-                let question = `다음 체크리스트 항목에 대해 도움을 주세요:\n\n${contextInfo}\n\n`;
-                
-                // PDF 문서 요약 추가
-                if (pdfDocsContext) {
-                    question += pdfDocsContext;
-                }
-                
-                if (attachments.length > 0) {
-                    question += `[첨부 파일]\n`;
-                    
-                    let hasAttachmentSummary = false;
-                    const attachmentSummaries = [];
-                    const imageFiles = [];
-                    
-                    // 각 첨부파일 처리
-                    for (const att of attachments) {
-                        const fileName = att.name.toLowerCase();
-                        const isPdf = att.type === 'application/pdf' || fileName.endsWith('.pdf');
-                        const isTxt = att.type === 'text/plain' || fileName.endsWith('.txt') || fileName.endsWith('.md');
-
-                        if (isPdf || isTxt) {
-                            // PDF/TXT/MD 파일: 요약 조회
-                            const summary = await getAttachmentSummary(att, workflowId, apiKey, provider, model);
-                            if (summary) {
-                                question += `📄 ${att.name}\n${summary}\n\n`;
-                                hasAttachmentSummary = true;
-                            } else {
-                                // 요약이 없으면 파일명만 표시
-                                question += `📄 ${att.name} (파싱 중...)\n`;
-                            }
-                        } else {
-                            // 이미지 등: 원본 파일 사용
-                            imageFiles.push(att);
-                            question += `📎 ${att.name} (${att.type})\n`;
-                        }
-                    }
-                    
-                    question += `\n첨부된 문서를 참조하여 이 항목을 수행하기 위한 구체적인 가이드, 법적 근거, 주의사항을 상세히 알려주세요.`;
-                } else {
-                    question += `이 항목을 수행하기 위한 구체적인 가이드와 주의사항을 알려주세요.`;
-                }
-
-                try {
-                    this.showToast('success', '⏳', 'AI가 분석 중입니다...');
-                    
-                    let response;
-                    // 첨부파일이 있고 이미지가 있으면 문서와 함께 전송
-                    if (attachments.length > 0 && imageFiles.length > 0) {
-                        // 이미지 파일이 있으면 함께 전송
-                        response = await this.callAIWithDocuments(question, imageFiles);
-                    } else {
-                        // 텍스트만 있으면 일반 AI 호출 (요약만 사용)
-                        response = await this.callAI(question, { temperature: 0.1 });
-                    }
-                    
-                    // AI 채팅 패널에 표시
-                    const chatBox = document.getElementById('chatBox');
-                    chatBox.innerHTML += `
-                        <div class="chat-message user-message">
-                            <div style="display: flex; flex-direction: column;">
-                                <div class="message-label">나</div>
-                                <div class="message-content" style="white-space: pre-wrap;">${this.escapeHtml(question)}</div>
-                            </div>
-                        </div>
-                        <div class="chat-message ai-message">
-                            <div style="display: flex; flex-direction: column;">
-                                <div class="message-label">AI 업무파트너</div>
-                                <div class="message-content">${this.formatAIResponse(response, { outline: true })}</div>
-                            </div>
-                        </div>
-                    `;
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                    this._ttsAutoPlay(chatBox.querySelector('.ai-message:last-child .message-content'));
-                    
-                    this.showToast('success', '✅', 'AI 도움말이 생성되었습니다');
-                } catch (error) {
-                    this.showToast('error', '❌', 'AI 도움말 생성 실패: ' + error.message);
-                }
-            }
 
             // ===== v6.0 신규 메서드 =====
 
@@ -42138,81 +39310,11 @@ ${old}`;
                 localStorage.setItem('darkMode', isDark);
                 this.showToast('success', isDark ? '🌙' : '☀️', isDark ? '다크모드' : '라이트모드');
             }
-            
-            manualBackup() {
-                // 백업 전 즉시 저장 (최신 데이터 보장)
-                this.saveDataImmediate();
-                const backup = {
-                    time: new Date().toISOString(),
-                    data: JSON.stringify(this.getSafeAllData())
-                };
-                localStorage.setItem('backup_v6', JSON.stringify(backup));
-                
-                // Phase 1.5: 백업 시간 저장
-                localStorage.setItem('lastBackupTime', new Date().toISOString());
-                this.updateBackupStatus();
-                
-                this.showToast('success', '💾', '백업 완료');
-            }
-            
-            restoreBackup() {
-                try {
-                    const backup = JSON.parse(localStorage.getItem('backup_v6'));
-                    if (backup && backup.data) {
-                        this.allData = JSON.parse(backup.data);
-                        this._allowMassDelete = true;   // 백업으로 바꾸는 것이라 지금 업무를 지워도 됨
-                        this.saveData();
-                        this.updateStats();
-                        this.displayWorkflows();
-                        this.showToast('success', '✅', '백업 복원 완료');
-                    } else {
-                        this.showToast('error', '❌', '백업 파일이 없습니다');
-                    }
-                } catch (error) {
-                    this.showToast('error', '❌', '복원 실패');
-                }
-            }
-            
+
+
             // ===== v6.1 자동 백업 시스템 =====
-            
-            loadBackupHistory() {
-                const saved = localStorage.getItem('backup_history_v6');
-                return saved ? JSON.parse(saved) : [];
-            }
-            
-            saveBackupHistory(history) {
-                localStorage.setItem('backup_history_v6', JSON.stringify(history));
-            }
-            
-            autoBackup() {
-                if (!this.allData.workflows || this.allData.workflows.length === 0) {
-                    return; // 데이터가 없으면 백업하지 않음
-                }
-                
-                const backup = {
-                    id: Date.now(),
-                    time: new Date().toISOString(),
-                    data: JSON.stringify(this.getSafeAllData()),
-                    auto: true,
-                    workflowCount: this.allData.workflows.length
-                };
-                
-                // 백업 이력 로드
-                let history = this.loadBackupHistory();
-                
-                // 새 백업 추가
-                history.unshift(backup);
-                
-                // 최대 10개만 보관
-                if (history.length > 10) {
-                    history = history.slice(0, 10);
-                }
-                
-                // 저장
-                this.saveBackupHistory(history);
-                localStorage.setItem('lastAutoBackupTime', new Date().toISOString());
-            }
-            
+
+
             // 예전 v6.1 자동 백업(5분마다 전체 업무를 브라우저 저장 공간에 10벌)은 읽는 곳이 없고
             // 저장 공간(약 5MB)을 가득 채워 다른 저장(AI 사용량 등)이 모두 실패하게 만들어 없앰 — 켤 때 남은 것을 지움.
             // 실제 백업은 「전체 백업」 파일과 IndexedDB가 맡음
@@ -43908,118 +41010,6 @@ ${old}`;
                 attemptOpenPrintWindow();
             }
 
-            // Phase 1.2 마감일 관리
-            calculateDDay(deadline) {
-                if (!deadline) return null;
-                
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                
-                const deadlineDate = new Date(deadline);
-                deadlineDate.setHours(0, 0, 0, 0);
-                
-                const diffTime = deadlineDate - today;
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                
-                return diffDays;
-            }
-
-            getDeadlineBadge(deadline) {
-                if (!deadline) return '';
-                
-                const dDay = this.calculateDDay(deadline);
-                let badgeClass = 'deadline-normal';
-                let text = '';
-                
-                if (dDay < 0) {
-                    badgeClass = 'deadline-overdue';
-                    text = `⚠️ ${Math.abs(dDay)}일 초과`;
-                } else if (dDay === 0) {
-                    badgeClass = 'deadline-critical';
-                    text = '🔥 오늘 마감';
-                } else if (dDay === 1) {
-                    badgeClass = 'deadline-critical';
-                    text = '🔥 D-1';
-                } else if (dDay <= 3) {
-                    badgeClass = 'deadline-upcoming';
-                    text = `⏰ D-${dDay}`;
-                } else if (dDay <= 7) {
-                    badgeClass = 'deadline-upcoming';
-                    text = `📅 D-${dDay}`;
-                } else {
-                    badgeClass = 'deadline-normal';
-                    text = `📅 D-${dDay}`;
-                }
-                
-                return `<span class="deadline-badge ${badgeClass}">${text}</span>`;
-            }
-
-            setDeadline(date) {
-                this.selectedDeadline = date;
-            }
-
-            clearDeadline() {
-                this.selectedDeadline = null;
-                const input = document.getElementById('deadlineInput');
-                if (input) input.value = '';
-            }
-
-            setManualDeadline(date) {
-                this.manualDeadline = date;
-            }
-
-            clearManualDeadline() {
-                this.manualDeadline = null;
-                const input = document.getElementById('manualDeadlineInput');
-                if (input) input.value = '';
-            }
-
-            setEditDeadline(date) {
-            }
-
-            clearEditDeadline() {
-                const input = document.getElementById('editDeadlineInput');
-                if (input) input.value = '';
-            }
-
-            sortByDeadline() {
-                this.allData.workflows.sort((a, b) => {
-                    if (!a.deadline && !b.deadline) return 0;
-                    if (!a.deadline) return 1;
-                    if (!b.deadline) return -1;
-                    return new Date(a.deadline) - new Date(b.deadline);
-                });
-                this.displayWorkflows();
-                this.showToast('success', '✅', '마감일순으로 정렬되었습니다');
-            }
-
-            // Phase 1.4 인쇄 최적화
-            printWorkflow(id) {
-                const workflow = this.allData.workflows.find(w => w.id === id);
-                if (!workflow) {
-                    this.showToast('error', '❌', '워크플로우를 찾을 수 없습니다');
-                    return;
-                }
-                
-                // 현재 페이지 내용 저장
-                const originalContent = document.body.innerHTML;
-                
-                // 인쇄용 HTML 생성
-                const printContent = this.generatePrintHTML(workflow);
-                
-                // 페이지를 인쇄용으로 교체
-                document.body.innerHTML = printContent;
-                
-                // 인쇄 실행
-                window.print();
-                
-                // 원래 내용으로 복원
-                document.body.innerHTML = originalContent;
-                
-                // 이벤트 리스너 재설정
-                this.setupEventListeners();
-                this.displayWorkflows();
-            }
 
             // 체크리스트 전용 인쇄용 HTML 생성 (브라우저 인쇄 방식)
             generateChecklistPrintHTML(workflow, authorInfo = {}) {
@@ -44119,216 +41109,6 @@ ${old}`;
 </html>`;
             }
 
-            generatePrintHTML(workflow) {
-                const priorityText = {
-                    'urgent': '🚨 긴급',
-                    'high': '⚠️ 높음',
-                    'normal': '📌 보통',
-                    'low': '📋 낮음'
-                };
-                
-                const priority = workflow.priority ? priorityText[workflow.priority] : '📌 보통';
-                const deadline = workflow.deadline ? `마감일: ${workflow.deadline}` : '마감일 없음';
-                
-                let checklistHTML = '';
-                if (workflow.checklist && workflow.checklist.length > 0) {
-                    checklistHTML = `
-                        <div style="margin-top: 20px; border: 2px solid #000; padding: 15px;">
-                            <h3 style="margin: 0 0 15px 0; font-size: 13pt; border-bottom: 2px solid #000; padding-bottom: 5px;">체크리스트</h3>
-                            ${workflow.checklist.map((item, index) => `
-                                <div style="padding: 8px 0; border-bottom: 1px solid #ddd;">
-                                    <input type="checkbox" ${item.completed ? 'checked' : ''} style="margin-right: 8px;">
-                                    <span style="${item.completed ? 'text-decoration: line-through; color: #666;' : ''}">${index + 1}. ${this.escapeHtml(item.text || item.task || '')}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    `;
-                }
-                
-                return `
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <meta charset="UTF-8">
-                        <title>${this.escapeHtml(workflow.title)}</title>
-                        <style>
-                            body { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; padding: 20px; }
-                            .print-header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #000; padding-bottom: 15px; }
-                            .print-title { font-size: 18pt; font-weight: bold; margin-bottom: 10px; }
-                            .print-meta { font-size: 10pt; color: #666; margin: 5px 0; }
-                            .print-content { margin: 20px 0; line-height: 1.8; white-space: pre-wrap; }
-                            .print-footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid #000; text-align: center; font-size: 9pt; color: #666; }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="print-header">
-                            <div class="print-title">행정 업무보고서</div>
-                            <div class="print-title">${this.escapeHtml(workflow.title)}</div>
-                        </div>
-                        
-                        <div class="print-meta">
-                            <div>작성일: ${workflow.date || workflow.createdAt || ''}</div>
-                            <div>우선순위: ${priority}</div>
-                            <div>${deadline}</div>
-                        </div>
-                        
-                        <div class="print-content">
-                            <h3 style="font-size: 13pt; margin: 20px 0 10px 0; border-bottom: 2px solid #000; padding-bottom: 5px;">업무 내용</h3>
-                            <div style="margin: 10px 0;">${workflow.content ? workflow.content.replace(/\\n/g, '<br>') : ''}</div>
-                        </div>
-                        
-                        ${checklistHTML}
-                        
-                        <div class="print-footer">
-                            인쇄일: ${fmtDateTime(new Date())}
-                        </div>
-                    </body>
-                    </html>
-                `;
-            }
-
-            printAllWorkflows() {
-                if (this.allData.workflows.length === 0) {
-                    this.showToast('error', '❌', '인쇄할 업무가 없습니다');
-                    return;
-                }
-                
-                this.showToast('info', '🖨️', '전체 업무를 인쇄합니다...');
-                
-                setTimeout(() => {
-                    window.print();
-                }, 500);
-            }
-
-            // Phase 1.5 데이터 백업 강화
-            async downloadBackupFile() {
-                try {
-                    // 다운로드 전 즉시 저장 (최신 데이터 보장)
-                    await this.saveDataImmediate();
-                    const backupData = {
-                        version: '6.0_phase1',
-                        exportDate: new Date().toISOString(),
-                        data: this.getSafeAllData(),
-                        checklistDetails: this.checklistDetails,
-                        totalWorkflows: this.allData.workflows.length,
-                        totalTemplates: this.allData.templates.length
-                    };
-                    
-                    const jsonStr = JSON.stringify(backupData, null, 2);
-                    const blob = new Blob([jsonStr], { type: 'application/json' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    
-                    const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
-                    a.href = url;
-                    a.download = `행정업무백업_${timestamp}.json`;
-                    a.click();
-                    
-                    URL.revokeObjectURL(url);
-                    
-                    this.showToast('success', '💾', '백업 파일이 다운로드되었습니다');
-                    
-                    // 마지막 백업 시간 저장
-                    localStorage.setItem('lastBackupTime', new Date().toISOString());
-                    this.updateBackupStatus();
-                    
-                } catch (error) {
-                    console.error('백업 다운로드 오류:', error);
-                    this.showToast('error', '❌', '백업 다운로드 실패');
-                }
-            }
-
-            loadBackupFile() {
-                const input = document.createElement('input');
-                input.type = 'file';
-                input.accept = '.json';
-                
-                input.onchange = async (e) => {
-                    const file = e.target.files[0];
-                    if (!file) return;
-                    
-                    try {
-                        const text = await file.text();
-                        const backupData = JSON.parse(text);
-                        
-                        // 데이터 유효성 검사
-                        if (!backupData.data || !backupData.data.workflows) {
-                            throw new Error('올바른 백업 파일이 아닙니다');
-                        }
-                        
-                        // 확인 받기
-                        const confirmed = confirm(
-                            `백업 파일을 불러오시겠습니까?
-
-` +
-                            `백업 날짜: ${fmtDateTime(backupData.exportDate) || '알 수 없음'}
-` +
-                            `워크플로우: ${backupData.totalWorkflows}개
-` +
-                            `템플릿: ${backupData.totalTemplates}개
-
-` +
-                            `현재 데이터는 덮어씌워집니다.`
-                        );
-                        
-                        if (!confirmed) return;
-                        
-                        // 데이터 복원
-                        this.allData = backupData.data;
-                        if (backupData.checklistDetails) {
-                            this.checklistDetails = backupData.checklistDetails;
-                        }
-                        this._allowMassDelete = true;   // 백업으로 바꾸는 것이라 지금 업무를 지워도 됨
-
-                        this.saveData();
-                        this.updateStats();
-                        this.displayWorkflows();
-                        
-                        this.showToast('success', '✅', `백업 복원 완료 (${backupData.totalWorkflows}개 업무)`);
-                        
-                    } catch (error) {
-                        console.error('백업 불러오기 오류:', error);
-                        this.showToast('error', '❌', '백업 파일 불러오기 실패: ' + error.message);
-                    }
-                };
-                
-                input.click();
-            }
-
-            updateBackupStatus() {
-                const lastBackupTime = localStorage.getItem('lastBackupTime');
-                const statusElement = document.getElementById('backupStatus');
-                
-                if (!statusElement) return;
-                
-                if (lastBackupTime) {
-                    const lastBackup = new Date(lastBackupTime);
-                    const now = new Date();
-                    const diffHours = Math.floor((now - lastBackup) / (1000 * 60 * 60));
-                    const diffDays = Math.floor(diffHours / 24);
-                    
-                    let statusText = '';
-                    let statusColor = '';
-                    
-                    if (diffHours < 1) {
-                        statusText = '방금 전 백업';
-                        statusColor = '#10b981';
-                    } else if (diffHours < 24) {
-                        statusText = `${diffHours}시간 전 백업`;
-                        statusColor = '#10b981';
-                    } else if (diffDays < 7) {
-                        statusText = `${diffDays}일 전 백업`;
-                        statusColor = '#f59e0b';
-                    } else {
-                        statusText = `${diffDays}일 전 백업 (백업 권장)`;
-                        statusColor = '#ef4444';
-                    }
-                    
-                    statusElement.innerHTML = `<span style="color: ${statusColor};">📦 ${statusText}</span>`;
-                } else {
-                    statusElement.innerHTML = '<span style="color: #ef4444;">⚠️ 백업 기록 없음</span>';
-                }
-            }
 
             // Phase 1.3 업무 복제
             // ── 되풀이 업무 (2026-11-29) ─────────────────────────────────────────
@@ -44951,37 +41731,6 @@ ${old}`;
                 }
             }
 
-            // Phase 1.1 우선순위 시스템
-            getPriorityBadge(priority) {
-                const priorities = {
-                    'urgent': { text: '🚨 긴급', class: 'priority-urgent' },
-                    'high': { text: '⚠️ 높음', class: 'priority-high' },
-                    'normal': { text: '📌 보통', class: 'priority-normal' },
-                    'low': { text: '📋 낮음', class: 'priority-low' }
-                };
-                const p = priorities[priority] || priorities['normal'];
-                return `<span class="priority-badge ${p.class}">${p.text}</span>`;
-            }
-
-            setPriority(priority) {
-                this.selectedPriority = priority;
-                document.querySelectorAll('.priority-option').forEach(opt => {
-                    opt.classList.remove('selected');
-                });
-                const selectedOpt = document.querySelector(`.priority-option.${priority}`);
-                if (selectedOpt) selectedOpt.classList.add('selected');
-            }
-
-            sortByPriority() {
-                const priorityOrder = { 'urgent': 0, 'high': 1, 'normal': 2, 'low': 3 };
-                this.allData.workflows.sort((a, b) => {
-                    const aPriority = priorityOrder[a.priority] ?? 2;
-                    const bPriority = priorityOrder[b.priority] ?? 2;
-                    return aPriority - bPriority;
-                });
-                this.displayWorkflows();
-                this.showToast('success', '✅', '우선순위순으로 정렬되었습니다');
-            }
 
             setupEventListeners() {
                 // 브라우저 뒤로가기 → 포커스 모드 종료 처리 (1회만 등록)
