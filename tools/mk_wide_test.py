@@ -25,7 +25,7 @@ step("준비", "window.confirm=()=>true;['tipNwTab','tipSkipTargetSeen','startup
 step("A 보통: ⤢ 단추", "const b=document.getElementById('aiPanelWideBtn');return '단추 보임='+(b&&getComputedStyle(b).display!=='none')+' | 말풍선='+b.title")
 S.append({"shot": "wide_a.png"})
 click("document.getElementById('aiPanelWideBtn')")
-step("B ⤢ 누름 → 넓게", "await W(700);const z=getComputedStyle(D().firstElementChild).zoom;return st()+' | 가운데 같음='+(center()===window.__c0)+' 줄 높이 그대로·왼쪽으로 옮겨 감='+(window.__x0-rowX())+'px'+' | 패널 글자 배율='+z+' | 아이콘 줄='+[...document.querySelectorAll('.fap-rail .fap-rail-btn')].map(b=>b.title).join(',')+' | 진행률='+document.querySelector('.fap-rail-pct').textContent+' | 왼쪽 원래 내용 숨김='+(getComputedStyle(document.querySelector('.fap-title')).display==='none')+' | 단추 말풍선='+document.getElementById('aiPanelWideBtn').title.slice(0,10)")
+step("B ⤢ 누름 → 넓게", "await W(700);const z=getComputedStyle(D().firstElementChild).zoom;return st()+' | 가운데 같음='+(center()===window.__c0)+' 줄 높이 그대로·왼쪽으로 옮겨 감='+(window.__x0-rowX())+'px'+' | 패널 글자 배율='+z+' | 아이콘 줄='+[...document.querySelectorAll('.fap-rail .fap-rail-btn')].map(b=>b.title).join(',')+' | 진행률='+document.querySelector('.fap-rail-pct').textContent+' | 왼쪽 원래 내용 숨김='+(getComputedStyle(document.querySelector('.fap-meta-label')).display==='none')+' | 단추 말풍선='+document.getElementById('aiPanelWideBtn').title.slice(0,10)")
 S.append({"shot": "wide_b.png"})
 # 아이콘 줄 명령
 click("[...document.querySelectorAll('.fap-rail-btn')].find(b=>b.title==='진행상황 출력')")
