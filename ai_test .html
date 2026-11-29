@@ -7967,6 +7967,7 @@
         const APP_RELEASE_DATE = '2026-10-14';
         const APP_RELEASE_NOTES = [
             { version: '1.5.7', date: '2026-10-14', notes: [
+                '일정 창 [달력 파일로 저장]: 남은 마감(업무 전체 마감·할 일 마감)을 달력 파일(.ics)로 — 그 파일을 두 번 누르면 Outlook 같은 달력 프로그램에 들어가고, 전날 아침 9시에 알림',
                 '묻는 창 줄임: 항목 창의 서식 지우기 · 자료실 폴더 지우기 · 건너뛰기 취소(이 항목만)는 묻지 않고 바로 하고, 알림의 [되돌리기]로 되돌림(영구 삭제·초기화처럼 되돌릴 수 없는 일은 그대로 물음)',
                 '검색이 넓어짐: 업무 제목·할 일 이름뿐 아니라 업무팁·처리결과·기록·서식과 붙인 파일 이름에서도 찾음 — 카드에 「찾은 곳」이 보이고, 누르면 그 할 일로 바로 감',
                 '일하는 화면 왼쪽 카드에서 겹치던 업무 제목·진행률을 뺌(제목은 가운데, 진행률은 가운데와 오른쪽 「업무 절차」에) — 왼쪽은 상태·마감·명령만. 업무 분담의 「내 담당 n%」는 그대로',
@@ -50399,6 +50400,55 @@ ${deadlineInfo ? `- 마감일 고려: ${deadlineInfo.includes('오늘 마감') ?
                 return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.kind === 'work' ? 1 : 0) - (b.kind === 'work' ? 1 : 0)));
             },
 
+            // 달력 파일(.ics, iCalendar) 글 만들기 — 일정 창에 보이는 「남은 마감」(끝난 것·건너뛴 것 빼고)을 하루 종일 일정으로.
+            //  · UID는 업무·항목 번호로 늘 같게(같은 마감을 다시 넣어도 달력 프로그램이 같은 일정으로 알아보게)
+            //  · 전날 아침 9시 알림(하루 종일 일정은 0시에 시작하므로 15시간 앞) · 줄은 CRLF, 한 줄 75바이트에서 접음(RFC 5545)
+            _schedIcsText(entries) {
+                const z = n => String(n).padStart(2, '0');
+                const now = new Date();
+                const stamp = `${now.getUTCFullYear()}${z(now.getUTCMonth() + 1)}${z(now.getUTCDate())}T${z(now.getUTCHours())}${z(now.getUTCMinutes())}${z(now.getUTCSeconds())}Z`;
+                const ymd = d => d.replace(/-/g, '');
+                const next = d => { const t = _addDays(_ymdDate(d), 1); return `${t.getFullYear()}${z(t.getMonth() + 1)}${z(t.getDate())}`; };
+                const esc = t => String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+                const enc = new TextEncoder();
+                const fold = line => {   // 75바이트마다 줄을 바꾸고 다음 줄은 빈칸으로 시작(한글은 3바이트라 글자 단위로 셈)
+                    const out = []; let cur = '', bytes = 0;
+                    for (const ch of line) {
+                        const b = enc.encode(ch).length;
+                        if (bytes + b > (out.length ? 74 : 75)) { out.push(cur); cur = ''; bytes = 0; }
+                        cur += ch; bytes += b;
+                    }
+                    out.push(cur);
+                    return out.join('\r\n ');
+                };
+                const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//WorkNavigator//Deadlines//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc('업무 내비게이터 마감')];
+                entries.forEach(e => {
+                    const title = e.wf.title || '업무';
+                    const it = e.kind === 'item' ? (e.wf.checklist || [])[e.index] : null;
+                    const uid = `wn-${e.wf.id}-${it ? (it.itemId || 'i' + e.index) : 'w'}@worknavigator`;
+                    const summary = e.kind === 'work' ? `[마감] ${title}` : `${e.text} — ${title}`;
+                    const desc = e.kind === 'work' ? `업무 전체 마감\n업무: ${title}` : `업무: ${title}${e.stageNo ? `\n단계: ${e.stageNo}` : ''}${e.who ? `\n담당: ${e.who}` : ''}`;
+                    lines.push('BEGIN:VEVENT', 'UID:' + uid, 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(e.date), 'DTEND;VALUE=DATE:' + next(e.date),
+                        'SUMMARY:' + esc(summary), 'DESCRIPTION:' + esc(desc + '\n(업무 내비게이터에서 내보냄)'), 'TRANSP:TRANSPARENT',
+                        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(summary), 'TRIGGER:-PT15H', 'END:VALARM', 'END:VEVENT');
+                });
+                lines.push('END:VCALENDAR');
+                return lines.map(fold).join('\r\n') + '\r\n';
+            },
+            // 일정 창 [달력 파일로 저장] — 지금 고른 업무(또는 모든 업무)의 남은 마감
+            schedExportIcs() {
+                const s = this._sched;
+                if (!s) return;
+                const keep = s.showDone;
+                s.showDone = false;   // 끝난 것은 달력에 넣지 않음
+                let entries;
+                try { entries = this._schedEntries(); } finally { s.showDone = keep; }
+                if (!entries.length) { this.showToast('info', '💡', '달력에 넣을 남은 마감이 없습니다 — 업무나 할 일에 마감일을 정하면 여기서 내보낼 수 있습니다', 6000); return; }
+                const blob = new Blob([this._schedIcsText(entries)], { type: 'text/calendar;charset=utf-8' });
+                this._downloadBlob(blob, `업무내비게이터_마감일_${localDateStr()}.ics`);
+                this.showToast('success', '📅', `남은 마감 ${entries.length}건을 달력 파일로 저장했습니다 — 다운로드 폴더의 그 파일을 두 번 누르면 Outlook 같은 달력 프로그램에 들어갑니다(전날 아침 9시 알림)`, 9000);
+            },
+
             // 마감 4단계: 'over' 지남 · 'soon' 오늘~3일 · 'near' 4~7일 · 'far' 8일 이후 (색은 CSS --due-* 변수)
             _dueTone(daysLeft) {
                 return daysLeft < 0 ? 'over' : daysLeft <= 3 ? 'soon' : daysLeft <= 7 ? 'near' : 'far';
@@ -50489,6 +50539,7 @@ ${deadlineInfo ? `- 마감일 고려: ${deadlineInfo.includes('오늘 마감') ?
                             <b>${y}년 ${mo + 1}월</b>
                             <button type="button" onclick="app._schedSet('month',1)" aria-label="다음 달">›</button>
                             <button type="button" class="sched-today" onclick="app._schedSet('month',0)">오늘</button>
+                            <button type="button" class="sched-today" id="schedIcsBtn" onclick="app.schedExportIcs()" title="지금 고른 업무의 남은 마감을 달력 파일(.ics)로 저장합니다 — 그 파일을 두 번 누르면 Outlook 같은 달력 프로그램에 들어갑니다">달력 파일로 저장</button>
                         </div>
                         <button type="button" class="sched-close" onclick="app.closeSchedule()" aria-label="닫기">✕</button>
                     </div>

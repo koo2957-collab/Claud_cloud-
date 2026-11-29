@@ -34,6 +34,7 @@ cdp('메뉴·자료실 정리', ['mk_menu_test.py'])
 cdp('메뉴·자료실 정리 (AI)', ['mk_menu_test.py', 'ai'], app=AIF)
 cdp('검색 넓히기', ['mk_search_test.py'])
 cdp('묻는 창 줄이기', ['mk_noask_test.py'])
+cdp('달력 내보내기(.ics)', ['mk_ics_test.py'])
 if not QUICK:
     cdp('많은 자료(업무 300개)', ['mk_bigdata_test.py', '300'])
     for t in ['row', 'zoom', 'printwin', 'cltitle', 'skippanel', 'tip3', 'panel', 'skip', 'tip', 'icon', 'pick_panel', 'main8', 'report3', 'report', 'files',
