@@ -411,6 +411,7 @@ if on('10'):
 
 # ───────── 11. 법령·매뉴얼 ─────────
 if on('11'):
+    step("11-0 위 메뉴 「자료실」은 마지막에 본 쪽을 엶 → 법령·매뉴얼로 맞춤", "localStorage.setItem('libLast','law');return '자료실 단추='+!!btnT(document.querySelector('.header-center'),'자료실')")
     click("document.getElementById('lawLibraryHeaderBtn')")
     step("11-1 [법령·매뉴얼] 창", "await W(1000);const m=document.getElementById('lawLibraryModal');const rows=[...m.querySelectorAll('[data-sel-key],tr')].filter(r=>r.offsetParent&&/\\.pdf|\\.hwp|\\.docx/i.test(r.textContent));return '창='+vis(m)+' · 파일 줄='+rows.length+' · 이름='+rows.map(r=>r.textContent.replace(/\\s+/g,' ').trim().slice(0,40)).slice(0,3).join(' | ')")
     shot("110_law")
@@ -432,7 +433,9 @@ if on('11'):
 
 # ───────── 12. 서식·문서함 ─────────
 if on('12'):
-    click("btnT(document.querySelector('.header-center'),'서식·문서함')")
+    step("12-0 「자료실」 → 창 머리 단추로 서식·문서함", "localStorage.setItem('libLast','law');return 'ok'")
+    click("document.getElementById('lawLibraryHeaderBtn')")
+    click("[...document.querySelectorAll('#lawLibraryModal .lib-switch button')].find(b=>/서식·문서함/.test(b.textContent))")
     step("12-1 [서식·문서함] 창", "await W(1000);const m=document.getElementById('documentRepoModal');const ds=await app._getAllRepoDocuments();window.__rd=ds[0];return '창='+vis(m)+' · 문서='+ds.map(d=>d.name).join(' | ')")
     shot("120_repo")
     step("12-2 연결된 업무 · 항목", "const d=window.__rd;const users=[];app.allData.workflows.filter(w=>!w.isDeleted).forEach(w=>w.checklist.forEach(it=>{if((it.linkedDocs||[]).includes(d.id))users.push(w.title.slice(0,10)+'›'+it.text.slice(0,12));}));window.__rdUsers=users.length;return '「'+d.name+'」 쓰는 항목='+users.join(' / ')+' · 크기='+d.size")
@@ -442,7 +445,7 @@ if on('12'):
     step("12-4 Esc = 취소 → 그대로", "await W(600);const ds=await app._getAllRepoDocuments();const same=ds.filter(x=>x.name===window.__rd.name);return '같은 이름='+same.length+' · 크기='+same.map(x=>x.size).join(',')+st()")
     step("12-5 다시 → 「교체」", "const d=window.__rd;const f=new File(['새 판 '+Date.now()+' '+'y'.repeat(300)],d.name,{type:d.type||'application/octet-stream'});app._fbCfg('repo').upload([f],d.folderId??null);await W(1500);const b=document.getElementById('owOverwriteBtn');b&&b.click();await W(1800);const ds=await app._getAllRepoDocuments();const same=ds.filter(x=>x.name===d.name);const users=[];app.allData.workflows.filter(w=>!w.isDeleted).forEach(w=>w.checklist.forEach(it=>{if((it.linkedDocs||[]).some(id=>same.some(s=>s.id===id)))users.push(1);}));return '교체 단추='+!!b+' · 같은 이름='+same.length+' · id 그대로='+same.some(x=>x.id===d.id)+' · 새 크기='+same.map(x=>x.size).join(',')+' · 쓰는 항목='+users.length+'/'+window.__rdUsers+' · 알림='+toast()+st()")
     step("12-6 업무 항목 서식 탭에서 새 판이 보이나", "const w=app.allData.workflows.find(w=>w.id===window.__w);const i=w.checklist.findIndex(it=>(it.linkedDocs||[]).includes(window.__rd.id));if(i<0)return '연결 항목 없음';app.closeModal('documentRepoModal');await W(300);app.focusWorkflow(w.id);await W(1200);app.showChecklistItemModal(w.id,i,'formats');await W(900);const t=document.getElementById('cimOverlay').textContent.replace(/\\s+/g,' ');const r='항목='+w.checklist[i].text+' · 서식 탭에 이름='+t.includes(window.__rd.name.replace(/\\.[^.]+$/,'').slice(0,8));app.closeChecklistItemModal();await W(300);app.exitFocusMode();await W(400);return r+st()")
-    click("btnT(document.querySelector('.header-center'),'서식·문서함')")
+    click("document.getElementById('lawLibraryHeaderBtn')")   # 마지막에 본 쪽(서식·문서함)이 열림
     rclick("[...document.querySelectorAll('#documentRepoModal [data-sel-key]')].find(r=>r.offsetParent&&r.dataset.selKey&&!/^f/.test(r.dataset.selKey))")
     step("12-7 문서 오른쪽 클릭 메뉴", "await W(400);const m=document.getElementById('fbCtxMenu');return '메뉴='+(m&&m.style.display!=='none'?m.textContent.replace(/\\s+/g,' ').trim():'없음')")
     esc()

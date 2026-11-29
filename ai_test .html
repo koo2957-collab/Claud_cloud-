@@ -1546,6 +1546,8 @@
         .pr-tabs { flex-shrink: 0; display: inline-flex; padding: 3px; gap: 2px; border-radius: 8px; background: var(--bg-light, #f1f4f8); }
         .pr-tabs button { border: none; background: transparent; padding: 5px 12px; border-radius: 6px; font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-gray); }
         .pr-tabs button.on { background: var(--white, #fff); color: var(--accent); box-shadow: 0 1px 2px rgba(17,31,53,0.12); }
+        .lib-switch { margin-left: 4px; }
+        .lib-switch button.on { cursor: default; }
         .pr-author { border: none; background: none; font-family: inherit; font-size: 0.8rem; color: var(--text-gray); cursor: pointer; padding: 2px 4px; border-radius: 5px; max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .pr-author:hover { background: var(--bg-light); color: var(--accent); }
         .ai-lbl { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 5px; }
@@ -6446,8 +6448,8 @@
                     일정
                 </button>
 
-                <!-- 문서 관리 -->
-                <div class="dropdown">
+                <!-- 문서 관리 — 배포판(AI 잠금)에서 만든 공문·보고서가 없으면 숨김(_syncToolsMenu) -->
+                <div class="dropdown" id="toolsMenuWrap">
                     <button class="btn btn-white" onclick="app.toggleDropdown('toolsMenu')" style="gap:5px;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         문서 관리
@@ -6460,17 +6462,11 @@
                     </div>
                 </div>
 
-                <!-- 자료실 -->
-                <button id="lawLibraryHeaderBtn" class="btn btn-white" onclick="app.openLawLibrary()" style="gap:5px;position:relative;" title="법령·매뉴얼 — 법령·지침을 보관하는 자료실 (AI 연동 시 답변에도 참고)">
+                <!-- 자료실: 법령·매뉴얼 + 서식·문서함 — 같은 모양의 창 둘이 메뉴에 따로 있던 것을 하나로(2026-11-29). 누르면 마지막에 본 쪽이 열리고 창 머리에서 오감 -->
+                <button id="lawLibraryHeaderBtn" class="btn btn-white" onclick="app.openLibrary()" style="gap:5px;position:relative;" title="자료실 — 법령·매뉴얼과 서식·문서를 모아 두는 곳">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    법령·매뉴얼
+                    자료실
                     <span id="lawLibraryEmbedDot" class="bg-emb-live-dot" title="백그라운드 임베딩 진행 중"></span>
-                </button>
-
-                <!-- 문서저장소 -->
-                <button class="btn btn-white" onclick="app.openDocumentRepo()" style="gap:5px;" title="서식·문서함 — 서식·예시공문 등 실무 문서를 모아 관리하는 보관함">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                    서식·문서함
                 </button>
 
                 <!-- 공유 -->
@@ -7683,7 +7679,8 @@
             <div class="wfm-header" ondblclick="if(!event.target.closest('button,input,select,a,label'))app.toggleModalFull('law')">
                 <div class="wfm-header-left">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    <h2>법령·매뉴얼</h2>
+                    <h2>자료실</h2>
+                    <div class="pr-tabs lib-switch" role="tablist" aria-label="자료실 묶음"><button type="button" role="tab" class="on" aria-selected="true">법령·매뉴얼</button><button type="button" role="tab" aria-selected="false" onclick="app.switchLibrary('repo')">서식·문서함</button></div>
                     <span class="fb-total"></span>
                 </div>
                 <div class="wfm-header-right">
@@ -7747,7 +7744,8 @@
             <div class="wfm-header" ondblclick="if(!event.target.closest('button,input,select,a,label'))app.toggleModalFull('repo')">
                 <div class="wfm-header-left">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-                    <h2>서식·문서함</h2>
+                    <h2>자료실</h2>
+                    <div class="pr-tabs lib-switch" role="tablist" aria-label="자료실 묶음"><button type="button" role="tab" aria-selected="false" onclick="app.switchLibrary('law')">법령·매뉴얼</button><button type="button" role="tab" class="on" aria-selected="true">서식·문서함</button></div>
                     <span class="fb-total"></span>
                 </div>
                 <div class="wfm-header-right">
@@ -7958,6 +7956,7 @@
         const APP_RELEASE_DATE = '2026-10-14';
         const APP_RELEASE_NOTES = [
             { version: '1.5.7', date: '2026-10-14', notes: [
+                '메뉴 정리: 위 메뉴의 「법령·매뉴얼」·「서식·문서함」을 「자료실」 하나로 — 누르면 마지막에 본 쪽이 열리고, 창 위쪽 단추로 두 묶음을 오감 · 배포판에서 쓸 수 없던 「문서 관리 ▾」(공문 관리·보고서 작성·보고서 관리) 메뉴를 숨김 · 서식·문서함 기본 폴더에서 「법령·매뉴얼」 창과 겹치던 「매뉴얼」·「법령자료」를 뺌(파일을 넣어 둔 폴더는 그대로)',
                 '자동 백업: 환경설정 → 백업 및 복원 → 「자동 백업」 [켜기] — 바뀐 것이 있는 날마다 한 번, 다운로드 폴더에 저절로 백업 파일을 남김(허락을 묻지 않음 · 파일이 쌓이니 오래된 것은 가끔 지움). 인터넷 기록을 지우거나 PC를 바꿔도 「백업 파일로 되돌리기」로 되살림',
                 '[지금 백업하기]를 누르면 저장할 곳을 고르는 창이 뜸 — USB·공유 폴더에 바로 저장(크롬·엣지 · 다른 브라우저는 예전처럼 다운로드 폴더에) · 백업 파일을 빈칸 없이 적어 크기를 줄임(내용은 같음 — 자동 백업 파일과 같은 크기)',
                 '저장하지 못하면 알려 줌: 저장 공간이 가득 차는 등으로 저장이 안 되면 화면 아래 빨간 줄 「바꾼 내용을 저장하지 못했습니다」 + [백업 파일로 저장]·[다시 저장] (예전엔 아무 표시 없이 넘어가 다음에 켜면 한 일이 사라졌음) · 저장되면 줄이 사라짐',
@@ -9369,6 +9368,7 @@
                 this.primeAudioOnFirstInteraction();
                 this.updateVersionLabel();
                 this._syncAiOff();
+                this._repoDropDupDefaultFolders();   // 예전 판의 겹치는 기본 폴더(비어 있을 때만) 치움
                 { let w = false; try { w = localStorage.getItem('procWide') === '1'; } catch (e) {} this._applyProcWide(w); }  // 넓게 보기 기억
                 this.renderMeAvatar();
                 setTimeout(() => this.checkWelcome(), 600);   // 처음 켤 때 한 번 — 내 정보
@@ -30030,9 +30030,18 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
             // 토스트/모달 등 부수효과 없이 "현재 선택된 provider의 AI 호출이 가능한 상태인지"만 조용히 확인.
             // 체크리스트 AI길잡이·AI 업무파트너 등에서 AI 유/무에 따라 동작을 분기할 때 사용.
             // AI를 쓸 수 없으면 body.ai-off — .ai-only 버튼은 흐리게(자리 그대로), 눌러도 동작 안 함, 마우스를 올리면 이유
+            // 「문서 관리 ▾」(공문 관리·보고서 작성·보고서 관리)는 AI로 만든 글을 모아 보는 곳 — 배포판(외부 통신 잠금)에서는 만들 수 없어
+            // 세 메뉴 모두 빈 창·꺼진 단추뿐이었다. 비어 있는 것은 그리지 않는다: 배포판이고 예전에 만든 공문·보고서도 없으면 메뉴를 숨김
+            _syncToolsMenu() {
+                const wrap = document.getElementById('toolsMenuWrap');
+                if (!wrap) return;
+                const has = (this.allData.workflows || []).some(w => w.type === 'report' || (w.documents && w.documents.length > 0));
+                wrap.style.display = (typeof NET_LOCKED !== 'undefined' && NET_LOCKED && !has) ? 'none' : '';
+            }
             _syncAiOff() {
                 const off = !this.isAIAvailable();
                 document.body.classList.toggle('ai-off', off);
+                this._syncToolsMenu();
                 if (this._aiOffGuard) return;
                 this._aiOffGuard = true;
                 const tip = '이 기능은 AI가 필요합니다 — AI가 연결되지 않아 쓸 수 없습니다';
@@ -33559,6 +33568,7 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
             async _fbAddFolder(kind, parentId) { return this._fbNewFolder(kind, parentId, parentId === undefined ? 'pane' : 'tree'); }
 
             async openLawLibrary() {
+                try { localStorage.setItem('libLast', 'law'); } catch (e) {}
                 this.openModal('lawLibraryModal');
                 this._fbPrepare('law');
                 const embBtn = document.getElementById('lawLibraryEmbedAllBtn');
@@ -34467,17 +34477,31 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
             // ══════════════════════════════════════════
 
             // ── 폴더(카테고리) 관리 — 최상위 7개 + 하위 1단계, 총 2단계 ──
+            // 번호는 예전 그대로(100004 「매뉴얼」·100005 「법령자료」는 뺌 — 「법령·매뉴얼」 창과 겹쳐 어디에 넣을지 헷갈리게 했음)
             get _DOC_REPO_DEFAULT_CATEGORIES() {
-                return ['기안·공문서식', '보고·회의서식', '행정서식', '예시공문', '매뉴얼', '법령자료', '공통자료'];
+                return [[100000, '기안·공문서식'], [100001, '보고·회의서식'], [100002, '행정서식'], [100003, '예시공문'], [100006, '공통자료']];
             }
             _getDocumentRepoFolders() {
                 let folders = this.allData.documentRepoFolders;
                 if (!folders || folders.length === 0) {
-                    folders = this._DOC_REPO_DEFAULT_CATEGORIES.map((name, i) => ({ id: 100000 + i, name, parentId: null, order: i }));
+                    folders = this._DOC_REPO_DEFAULT_CATEGORIES.map(([id, name], i) => ({ id, name, parentId: null, order: i }));
                     this.allData.documentRepoFolders = folders;
                     this.saveData();
                 }
                 return folders;
+            }
+            // 예전 판이 만들어 둔 기본 폴더 「매뉴얼」·「법령자료」 — 이름을 안 바꿨고 파일·하위 폴더가 없을 때만 치움(쓰고 있는 것은 그대로)
+            async _repoDropDupDefaultFolders() {
+                const folders = this.allData.documentRepoFolders;
+                if (!folders || !folders.length) return;
+                const dup = folders.filter(f => (f.id === 100004 && f.name === '매뉴얼') || (f.id === 100005 && f.name === '법령자료'));
+                if (!dup.length) return;
+                let docs;
+                try { docs = await this._getAllRepoDocuments(); } catch (e) { return; }
+                const drop = dup.filter(f => !folders.some(x => x.parentId === f.id) && !docs.some(d => (d.folderId || null) === f.id)).map(f => f.id);
+                if (!drop.length) return;
+                this.allData.documentRepoFolders = folders.filter(f => !drop.includes(f.id));
+                this.saveData();
             }
             _saveDocumentRepoFolders(folders) {
                 this.allData.documentRepoFolders = folders;
@@ -34824,8 +34848,26 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 document.getElementById('doc-repo-move-popup')?.remove();
             }
 
+            // 위 메뉴 「자료실」 — 마지막에 본 묶음(법령·매뉴얼 / 서식·문서함)을 엶
+            openLibrary() {
+                let last = 'law';
+                try { if (localStorage.getItem('libLast') === 'repo') last = 'repo'; } catch (e) {}
+                return last === 'repo' ? this.openDocumentRepo() : this.openLawLibrary();
+            }
+            // 창 머리의 묶음 단추 — 다른 묶음 창을 먼저 열고 지금 창을 닫음(화면이 깜박이지 않게), 전체화면이면 그대로 이어 줌
+            async switchLibrary(kind) {
+                const from = kind === 'repo' ? 'law' : 'repo';
+                const fromId = from === 'law' ? 'lawLibraryModal' : 'documentRepoModal';
+                const full = this._mxIsOn(from);
+                const opening = kind === 'repo' ? this.openDocumentRepo() : this.openLawLibrary();
+                if (this._mxIsOn(kind) !== full) this.toggleModalFull(kind);
+                this.closeModal(fromId);
+                await opening;
+            }
             async openDocumentRepo() {
+                try { localStorage.setItem('libLast', 'repo'); } catch (e) {}
                 this.openModal('documentRepoModal');
+                await this._repoDropDupDefaultFolders();
                 this._fbPrepare('repo');
                 await this._loadRepoDocMetaCache();
                 await this._renderDocumentRepoList();
