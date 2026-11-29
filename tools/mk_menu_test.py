@@ -3,6 +3,7 @@
 #   AI 허용판(ai, `ai_test .html`): 「문서 관리 ▾」 보임
 #   위 메뉴 「자료실」 하나(법령·매뉴얼·서식·문서함 단추 없음) · 실제 클릭: 자료실 → 법령·매뉴얼 → 창 머리 단추로 서식·문서함(앞 창 닫힘·전체화면 이어짐) → 닫고 다시 열면 마지막에 본 쪽
 #   서식·문서함 기본 폴더에 「매뉴얼」·「법령자료」 없음 · 예전 판이 만든 그 폴더는 비어 있을 때만 치움(파일·하위 폴더가 있거나 이름을 바꿨으면 그대로)
+#   색 약속: 오른쪽 패널 머리·패널 여는 단추는 남색(보라 아님) · 건너뛴 까닭 글자는 일하는 화면·편집 화면 모두 보라(빨강 아님)
 import json, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 AI = 'ai' in sys.argv[1:]
@@ -55,6 +56,14 @@ step("D 파일이 든 폴더·하위 폴더가 있는 폴더·이름을 바꾼 �
      "app.allData.documentRepoFolders=" + OLD + ".map(f=>f.id===100005?Object.assign(f,{name:'우리 과 법령'}):f);await app._repoDropDupDefaultFolders();const n3=names();"
      "return [ok(n1.includes('법령자료')&&!n1.includes('매뉴얼'),'파일이 든 「법령자료」는 그대로(빈 「매뉴얼」만 치움)'),ok(n2.includes('매뉴얼')&&n2.includes('소방 매뉴얼'),'하위 폴더가 있는 「매뉴얼」은 그대로'),"
      "ok(n3.includes('우리 과 법령'),'이름을 바꾼 폴더는 그대로')].join(' · ')")
+step("F 색 약속: 패널 머리는 남색 · 건너뛴 까닭은 보라", "app.closeModal('documentRepoModal');const mk=(t,i,o={})=>{const it=Object.assign({text:t,indent:i,completed:false},o);app.ensureChecklistItemId(it);return it};const ID=7993;"
+     "app.allData.workflows=app.allData.workflows.filter(w=>w.id!==ID);app.allData.workflows.unshift({id:ID,type:'manual',title:'색 시험',createdAt:new Date().toISOString(),checklist:[mk('단계',0),mk('할 일',1),mk('버튼으로 건너뜀',1,{skipped:true,skipReason:'2인 견적 (할 일)'})]});"
+     "await app.saveDataImmediate();app.filterWorkflows();app.focusWorkflow(ID);await W(1500);const purple=c=>/139, 92, 246/.test(c);const hasPurple=g=>/(139, 92, 246|109, 40, 217|124, 58, 237|76, 29, 149|59, 7, 100)/.test(g);"
+     "const head=getComputedStyle(document.querySelector('.ai-panel-header')).backgroundImage;const tog=getComputedStyle($('aiPanelToggleIcon')).backgroundImage;"
+     "const r1=[...document.querySelectorAll('.item-title-text span')].find(x=>/사유:/.test(x.textContent));const c1=r1?getComputedStyle(r1).color:'';"
+     "app.enterFocusEditMode();await W(900);const r2=[...document.querySelectorAll('span')].find(x=>x.offsetParent&&x.textContent.trim()==='(2인 견적 (할 일))');const c2=r2?getComputedStyle(r2).color:'';"
+     "app._discardFocusEdit?.();app.exitFocusEditMode?.();await W(400);app.exitFocusMode();await W(400);app.allData.workflows=app.allData.workflows.filter(w=>w.id!==ID);await app.saveDataImmediate();app.filterWorkflows();"
+     "return [ok(/13, 27, 46/.test(head)&&!hasPurple(head),'패널 머리 남색'),ok(!hasPurple(tog),'패널 여는 단추도 보라 아님'),ok(!r1||purple(c1),'일하는 화면 까닭 글자'+(r1?' 보라: '+c1:'는 접혀 있어 안 보임(보이면 보라)')),ok(purple(c2),'편집 화면 까닭 글자 보라: '+c2)].join(' · ')")
 step("정리", "app.allData.documentRepoFolders=[];await app.saveDataImmediate();return 'ok'")
 
 json.dump(S, open(os.path.join(here, 'steps3.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
