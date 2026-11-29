@@ -32,6 +32,7 @@ cdp('저장 실패 알림', ['mk_savefail_test.py'], steps='steps_savefail.json'
 cdp('자동 백업·지금 백업하기', ['mk_autobackup_test.py'], steps='steps_autobackup.json')
 cdp('메뉴·자료실 정리', ['mk_menu_test.py'])
 cdp('메뉴·자료실 정리 (AI)', ['mk_menu_test.py', 'ai'], app=AIF)
+cdp('검색 넓히기', ['mk_search_test.py'])
 if not QUICK:
     cdp('많은 자료(업무 300개)', ['mk_bigdata_test.py', '300'])
     for t in ['row', 'zoom', 'printwin', 'cltitle', 'skippanel', 'tip3', 'panel', 'skip', 'tip', 'icon', 'pick_panel', 'main8', 'report3', 'report', 'files',

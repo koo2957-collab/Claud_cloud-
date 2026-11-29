@@ -27,6 +27,8 @@ step("메인 화면", "document.querySelectorAll('.modal.show').forEach(m=>m.cla
      "mk('둘째'+X('여러 번 하는 일'),1,{repeat:true,logs:[{id:'l1',date:d,text:'기록'+X('기록'),at:Date.now()}],completed:true,completedAt:new Date().toISOString()})]});"
      "localStorage.setItem('collabMyName','이름'+X('내 이름'));localStorage.setItem('collabMyDept','소속'+X('소속'));"
      "await app.saveDataImmediate();app.filterWorkflows();await W(900);return R()")
+step("검색 「찾은 곳」(업무팁·처리결과·기록·까닭·서식 이름이 카드에 그려짐)", "const i=$('mainSearchInput');const go=async t=>{i.value=t;i.dispatchEvent(new Event('input',{bubbles:true}));await W(600)};await go('onerror');const n=document.querySelectorAll('.wf-hit').length;"
+     "app.setViewMode('list');await W(500);app.setViewMode('grid');await W(400);await go('');return (n?'찾은 곳 '+n+'줄 · ':'✗ 찾은 곳이 안 그려짐 · ')+R()")
 step("마감 알림·알림센터", "app.checkDeadlineNotifications({startup:true});await W(700);app.toggleNotifyCenter?.();await W(500);const r=R();app.toggleNotifyCenter?.();app.hideDeadlineBanner?.();document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));return r")
 step("일하는 화면·업무 절차 패널", "app.focusWorkflow(ID);await W(1500);return R()")
 step("길잡이", "await app.showChecklistHelp(ID,1);await W(900);const r=R();document.querySelectorAll('.modal.show').forEach(m=>{const b=m.querySelector('.close-btn');b&&b.click()});return r")
