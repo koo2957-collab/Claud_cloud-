@@ -7958,6 +7958,10 @@
         const APP_RELEASE_DATE = '2026-10-14';
         const APP_RELEASE_NOTES = [
             { version: '1.5.7', date: '2026-10-14', notes: [
+                '자동 백업: 환경설정 → 백업 및 복원 → 「자동 백업」 [켜기] — 바뀐 것이 있는 날마다 한 번, 다운로드 폴더에 저절로 백업 파일을 남김(허락을 묻지 않음 · 파일이 쌓이니 오래된 것은 가끔 지움). 인터넷 기록을 지우거나 PC를 바꿔도 「백업 파일로 되돌리기」로 되살림',
+                '[지금 백업하기]를 누르면 저장할 곳을 고르는 창이 뜸 — USB·공유 폴더에 바로 저장(크롬·엣지 · 다른 브라우저는 예전처럼 다운로드 폴더에) · 백업 파일을 빈칸 없이 적어 크기를 줄임(내용은 같음 — 자동 백업 파일과 같은 크기)',
+                '저장하지 못하면 알려 줌: 저장 공간이 가득 차는 등으로 저장이 안 되면 화면 아래 빨간 줄 「바꾼 내용을 저장하지 못했습니다」 + [백업 파일로 저장]·[다시 저장] (예전엔 아무 표시 없이 넘어가 다음에 켜면 한 일이 사라졌음) · 저장되면 줄이 사라짐',
+                '받은 업무 파일의 「건너뛴 까닭」 글에 기호(< > 등)가 섞여 있으면 편집 화면이 깨지거나 글이 명령처럼 실행될 수 있던 것 고침 — 글자로만 보임',
                 '(AI) AI 업무팁 중복 줄이기(AI로 채우기·AI 편집 세 칸): 단계 업무팁(단계 공통)에 이미 있는 줄 · 같은 단계 여러 할 일에 같은 줄은 프로그램이 걸러 단계에 한 번만 · 같은 근거 조문도 단계에 한 번 · 검토 화면에 「같은 내용 n줄 뺌 · n줄은 단계 공통으로」 · AI에게도 단계 공통 규칙과 줄 수(놓치기 쉬운 것 2줄·요령 3줄)를 알려 줌 · 「같은 뜻」 판단에서 숫자가 다르면 다른 줄(예전엔 「시행령 제25조」와 「제30조」를 같은 근거로 보고 빼던 것)',
                 '할 일 마감 알림: 켤 때 알림·왼쪽 「마감 임박」에 업무 이름 아래 「할 일 · 이름 외 n개」(마우스를 올리면 전부) · 업무 마감과 같은 날이어도 할 일이 묻히지 않음 · 누르면 그 할 일 줄까지 데려감 · 접힌 단계 줄에 그 안 할 일 마감 「할 일 D-1」',
                 '(AI) AI 길잡이 「법령·매뉴얼 점검」이 어디서 찾았는지 사실대로: 「연결한 자료 없음 · 법령·매뉴얼 전체에서 찾음」 / 「연결 자료 n개 + 전체에서」 · 연결 안 된 자료의 근거는 점선 + [＋ 자료 연결](한 번 누르면 이 업무 참고 자료, [실행 취소]) · 연결 안 된 자료는 더 꼭 맞는 조문만 보임',
@@ -8838,7 +8842,9 @@
                     const transaction = this.db.transaction(['projects'], 'readwrite');
                     const store = transaction.objectStore('projects');
                     const request = store.put(project);
-                    request.onsuccess = () => resolve(project.id);
+                    // 기록이 실제로 끝난 뒤(거래 완료)에야 성공으로 봄 — 저장 공간이 가득 차면 put은 되고 거래가 취소되기 때문
+                    transaction.oncomplete = () => resolve(project.id);
+                    transaction.onabort = () => reject(transaction.error || request.error || new Error('저장이 취소되었습니다'));
                     request.onerror = () => reject(request.error);
                 });
             }
@@ -8891,7 +8897,9 @@
                     const transaction = this.db.transaction(['templates'], 'readwrite');
                     const store = transaction.objectStore('templates');
                     const request = store.put(template);
-                    request.onsuccess = () => resolve(template.id);
+                    // 기록이 실제로 끝난 뒤(거래 완료)에야 성공으로 봄 — 저장 공간이 가득 차면 put은 되고 거래가 취소되기 때문
+                    transaction.oncomplete = () => resolve(template.id);
+                    transaction.onabort = () => reject(transaction.error || request.error || new Error('저장이 취소되었습니다'));
                     request.onerror = () => reject(request.error);
                 });
             }
@@ -8946,7 +8954,9 @@
                     const transaction = this.db.transaction(['checklistDetails'], 'readwrite');
                     const store = transaction.objectStore('checklistDetails');
                     const request = store.put(data);
-                    request.onsuccess = () => resolve();
+                    // 기록이 실제로 끝난 뒤(거래 완료)에야 성공으로 봄 — 저장 공간이 가득 차면 put은 되고 거래가 취소되기 때문
+                    transaction.oncomplete = () => resolve();
+                    transaction.onabort = () => reject(transaction.error || request.error || new Error('저장이 취소되었습니다'));
                     request.onerror = () => reject(request.error);
                 });
             }
@@ -9373,6 +9383,7 @@
                 }, 1500);
                 // 위 토스트와 겹치지 않도록 시간차를 두고 백업 리마인더 체크
                 setTimeout(() => this.checkBackupReminder(), 17000);
+                this._abStart();   // 자동 백업(켜 둔 경우): 켠 뒤 6초 · 그 뒤 20분마다 살핌
 
                 // 마이그레이션을 UI 표시 후 백그라운드로 실행 (로딩 화면 블로킹 방지)
                 setTimeout(async () => {
@@ -9847,26 +9858,32 @@
                     });
                 }
                 
-                // localStorage: 필수 설정만 저장 (API 키 암호화)
-                const encryptedKeys = {
-                    gemini: await this.encryptApiKey(this.allData.geminiApiKey),
-                    chatgpt: await this.encryptApiKey(this.allData.chatgptApiKey),
-                    claude: await this.encryptApiKey(this.allData.claudeApiKey),
-                    law: await this.encryptApiKey(this.allData.lawApiKey || '')
-                };
-                localStorage.setItem(this.API_KEY_STORAGE, JSON.stringify(encryptedKeys));
+                let saveFail = null;   // 저장하지 못한 것이 있으면 끝에서 알림(_saveFailed)
+                try {
+                    // localStorage: 필수 설정만 저장 (API 키 암호화)
+                    const encryptedKeys = {
+                        gemini: await this.encryptApiKey(this.allData.geminiApiKey),
+                        chatgpt: await this.encryptApiKey(this.allData.chatgptApiKey),
+                        claude: await this.encryptApiKey(this.allData.claudeApiKey),
+                        law: await this.encryptApiKey(this.allData.lawApiKey || '')
+                    };
+                    localStorage.setItem(this.API_KEY_STORAGE, JSON.stringify(encryptedKeys));
                 
-                localStorage.setItem('appSettings_v5.2', JSON.stringify({
-                    provider: this.allData.provider,
-                    selectedModel: this.allData.selectedModel,
-                    modelMode: this.allData.modelMode,
-                    manualModel: this.allData.manualModel,
-                    ttsAuto: this.allData.ttsAuto || { chat: false, procedure: false, guide: false },
-                    apiStatus: this.allData.apiStatus,
-                    providerConnected: this.providerConnected,
-                    version: '6.2'
-                }));
-                
+                    localStorage.setItem('appSettings_v5.2', JSON.stringify({
+                        provider: this.allData.provider,
+                        selectedModel: this.allData.selectedModel,
+                        modelMode: this.allData.modelMode,
+                        manualModel: this.allData.manualModel,
+                        ttsAuto: this.allData.ttsAuto || { chat: false, procedure: false, guide: false },
+                        apiStatus: this.allData.apiStatus,
+                        providerConnected: this.providerConnected,
+                        version: '6.2'
+                    }));
+                } catch (settingsError) {   // 설정을 못 써도 업무 저장은 계속
+                    console.error('설정 저장 실패:', settingsError);
+                    saveFail = { error: settingsError, where: '설정' };
+                }
+
                 // IndexedDB: 업무와 템플릿 저장
                 if (this.dbReady) {
                     try {
@@ -9949,9 +9966,11 @@
                             localStorage.setItem(this.STORAGE_KEY, JSON.stringify(meta));
                         } catch (metaError) {
                             console.error('folders 메타데이터 저장 실패:', metaError);
+                            saveFail = saveFail || { error: metaError, where: '폴더 정보' };
                         }
                     } catch (error) {
                         console.error('IndexedDB 저장 실패:', error);
+                        saveFail = saveFail || { error, where: '업무 자료' };
                         // 폴백: localStorage에 저장 (현재 메모리 상태만 저장 - 삭제된 항목은 포함되지 않음)
                         try {
                             localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this._persistableAllData()));
@@ -9967,6 +9986,7 @@
                         localStorage.setItem('checklistDetails_v5.1', JSON.stringify(this.checklistDetails));
                     } catch (storageError) {
                         console.error('localStorage 저장 실패:', storageError);
+                        saveFail = saveFail || { error: storageError, where: '업무 자료' };
                     }
                 }
                 
@@ -9974,7 +9994,55 @@
                 if (this.dbReady) {
                     this.displayStorageInfo();
                 }
+                if (saveFail) { this._saveFailed(saveFail.error, saveFail.where); return; }   // 못 저장함 → 화면 아래 빨간 줄(닫을 때도 경고)
+                this._saveOk();
                 this.hasUnsavedChanges = false;
+            }
+
+            // ── 저장 실패 알림 ──────────────────────────────────────────
+            // 저장하지 못하면 조용히 넘어가지 않고 화면 아래에 빨간 줄을 띄워 둔다(다음 저장이 될 때까지 남음).
+            // 자리: 아래 가운데에서 조금 왼쪽 — 위에 두면 일하는 화면의 ✕·메뉴를 가리고, 오른쪽 아래는 알림(toast) 자리
+            // 사용자는 [백업 파일로 저장]으로 지금 화면의 자료를 파일로 건질 수 있다(백업은 메모리의 자료로 만듦).
+            _saveFailed(error, where) {
+                const full = error && (error.name === 'QuotaExceededError' || /quota/i.test(String(error.message || '')));
+                const msg = full ? '브라우저 저장 공간이 가득 찼습니다' : String((error && error.message) || error || '알 수 없는 오류').slice(0, 120);
+                const first = !this._saveFail;
+                this._saveFail = { at: Date.now(), msg, where: where || '업무 자료' };
+                this.hasUnsavedChanges = true;
+                if (first) { try { this._errLogAdd && this._errLogAdd('저장 실패', `${where || '업무 자료'}: ${msg}`); } catch (e) {} }
+                this._saveFailBar();
+            }
+            _saveOk() {
+                if (!this._saveFail) return;
+                this._saveFail = null;
+                const bar = document.getElementById('saveFailBar');
+                if (bar) bar.remove();
+                this.showToast('success', '✅', '다시 저장되었습니다');
+            }
+            _saveFailBar() {
+                const f = this._saveFail;
+                if (!f) return;
+                let bar = document.getElementById('saveFailBar');
+                if (!bar) {
+                    bar = document.createElement('div');
+                    bar.id = 'saveFailBar';
+                    bar.setAttribute('role', 'alert');
+                    bar.style.cssText = 'position:fixed;bottom:22px;left:calc(50% - 110px);transform:translateX(-50%);z-index:10450;display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:max-content;max-width:min(760px,calc(100vw - 700px));padding:10px 14px;border-radius:8px;background:#b91c1c;color:#fff;font-size:0.85rem;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,0.28);';
+                    const btn = 'padding:4px 11px;border-radius:6px;border:1px solid rgba(255,255,255,0.75);background:transparent;color:#fff;font-size:0.8rem;font-weight:600;cursor:pointer;white-space:nowrap;';
+                    bar.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span style="flex:1;min-width:240px;"><b>바꾼 내용을 저장하지 못했습니다.</b> 이 창을 닫으면 방금 한 일이 사라질 수 있습니다 — 먼저 백업 파일로 저장해 두세요. <span id="saveFailWhy" style="opacity:0.85;"></span></span>
+                        <button type="button" id="saveFailBackupBtn" style="${btn}background:#fff;color:#b91c1c;" onclick="app._backupFull(this)">백업 파일로 저장</button>
+                        <button type="button" id="saveFailRetryBtn" style="${btn}" onclick="app._saveRetry(this)">다시 저장</button>`;
+                    document.body.appendChild(bar);
+                }
+                const why = document.getElementById('saveFailWhy');
+                if (why) why.textContent = `(${f.where} · ${f.msg})`;
+            }
+            async _saveRetry(btn) {
+                if (btn) btn.disabled = true;
+                try { await this.saveDataImmediate(); } catch (e) { this._saveFailed(e, '업무 자료'); }
+                if (btn) btn.disabled = false;
+                if (this._saveFail) this.showToast('error', '❌', '아직 저장되지 않습니다 — [백업 파일로 저장]으로 파일을 먼저 남겨 두세요', 6000);
             }
 
             // debounced 저장 (300ms 지연)
@@ -9991,7 +10059,7 @@
                 this.saveDataTimer = setTimeout(async () => {
                     await this.saveDataImmediate();
                     this.saveDataTimer = null;
-                    this.hasUnsavedChanges = false;
+                    if (!this._saveFail) this.hasUnsavedChanges = false;
                 }, 300);
             }
 
@@ -15681,10 +15749,11 @@
                 const msg = lastBackup
                     ? `최근 ${REMINDER_DAYS}일간 백업하지 않았습니다. 데이터 보호를 위해 백업해 주세요.`
                     : '아직 백업 파일이 없습니다. 데이터 보호를 위해 백업해 주세요.';
-                this.showToast('warning', '💾', msg, 12000, {
-                    actionLabel: '지금 백업',
-                    onAction: () => this._backupFull({})
-                });
+                const abOffer = !this._abOn();   // 자동 백업을 아직 안 켠 사람에게만 권함
+                this.showToast('warning', '💾', msg, 12000, { duration: 12000, actions: [
+                    { label: '지금 백업', onAction: () => this._backupFull({}) },
+                    abOffer ? { label: '자동 백업 켜기', onAction: () => this.openPreferences('backup') } : null
+                ] });
                 this.notifyLogOnly('warning', '백업 리마인더', msg, { action: { kind: 'prefs', tab: 'backup' }, key: 'backup-reminder' });
             }
 
@@ -16462,7 +16531,7 @@
                 const titleHtml = isSkipped
                     ? `<span style="flex:1;text-decoration:line-through;color:#b0b8c8;font-size:0.88rem;padding:1px 4px;">
                            ${this.escapeHtml(item.text)}
-                           ${item.skipReason ? `<span style="font-size:0.78rem;color:#ef4444;margin-left:8px;">(${item.skipReason})</span>` : ''}
+                           ${item.skipReason ? `<span style="font-size:0.78rem;color:#ef4444;margin-left:8px;">(${this.escapeHtml(item.skipReason)})</span>` : ''}
                        </span>`
                     : (!item.text ? this._fciInputHtml(workflow, item, index) : `<span class="fci-title-text">${this._isRepeat(item) ? '<span class="cl-rep-mark" title="여러 번 하는 일">↻</span>' : ''}${this.escapeHtml(item.text)}</span>`);
 
@@ -23149,17 +23218,167 @@ ${item.result.text}
                 input.click();
             }
 
-            async _backupFull(btn) {
+            // ── 자동 백업 (다운로드 폴더에 저절로) ───────────────────────────────
+            // 업무 자료는 브라우저 저장 공간에만 있어, 인터넷 기록 삭제·PC 교체·프로필 변경이면 모두 사라진다.
+            // 켜 두면(환경설정 → 백업 및 복원 → 「자동 백업」 [켜기]) 바뀐 것이 있는 날마다 한 번, 전체 백업 파일을 다운로드 폴더에 저절로 내려받는다.
+            //  · 파일: 업무내비게이터_자동백업_YYYY-MM-DD.json — 내용은 [지금 백업하기]와 같은 전체 백업(_buildFullBackupObject) → 「백업 파일로 되돌리기」로 그대로 복원
+            //  · 때: 켠 뒤 6초 + 20분마다 살펴, 마지막 백업과 달라졌고 오늘 아직 안 받았으면 받음
+            //  · 하루에 한 번인 까닭: 브라우저가 내려받는 것이라 덮어쓰거나 지울 수 없다(같은 날 또 받으면 파일이 또 생김) → 쌓이므로 30개마다 알려 줌
+            //  · 업무가 하나도 없으면 받지 않는다(빈 백업 파일을 남기지 않게)
+            //  · 「정한 폴더에 저장」(showDirectoryPicker) 방식은 만들었다가 뺐다(2026-11-29) — 내 PC 파일(file://)로 열면 엣지·크롬이 폴더 허락을 기억하지 않아
+            //    (「방문할 때마다 허용」을 골라도 엣지 158 설정 파일에 기록이 안 남음) 프로그램을 켤 때마다 허락을 물었다. 다시 넣지 말 것
+            //  · 기록: localStorage autoBackupMode('download' = 켜짐) · autoBackupLast · autoBackupSig · autoBackupSize · autoBackupDlCount
+            _abOn() { return localStorage.getItem('autoBackupMode') === 'download'; }
+            _abStart(now) {
+                if (localStorage.getItem('autoBackupFolderName')) {   // 뺀 「폴더」 방식을 켜 두었던 PC → 켜진 채로 이어 줌
+                    localStorage.removeItem('autoBackupFolderName');
+                    localStorage.setItem('autoBackupMode', 'download');
+                    try { indexedDB.deleteDatabase('WorkNavAutoBackup'); } catch (e) {}
+                }
+                if (!this._abOn()) return;
+                if (!this._abTimer) this._abTimer = setInterval(() => this.abRun(), 20 * 60000);
+                if (!now) setTimeout(() => this.abRun(), 6000);
+            }
+            _abRefresh() { this._refreshPrefsIfOpen && this._refreshPrefsIfOpen('backup'); }
+            // 사용자가 [켜기]를 누름 — 잘 되는지 바로 보이게 첫 파일을 그 자리에서 받음
+            async abTurnOn() {
+                localStorage.setItem('autoBackupMode', 'download');
+                this._abState = null;
+                this._abStart(true);
+                const r = await this.abRun({ force: true, quiet: true });
+                if (r === 'saved') this.showToast('success', '✅', '자동 백업을 켰습니다 — 다운로드 폴더에 첫 백업 파일을 저장했습니다. 앞으로 바뀐 것이 있는 날마다 한 번 저절로 저장합니다', 8000);
+                else if (r === 'empty') this.showToast('success', '✅', '자동 백업을 켰습니다 — 업무가 생기면 다운로드 폴더에 저절로 저장합니다', 6000);
+                this._abRefresh();
+            }
+            abTurnOff() {
+                localStorage.removeItem('autoBackupMode');
+                if (this._abTimer) { clearInterval(this._abTimer); this._abTimer = null; }
+                this._abState = null;
+                this._abRefresh();
+                this.showToast('info', '💡', '자동 백업을 껐습니다 — 다운로드 폴더에 있는 백업 파일은 그대로 둡니다', 10000, { duration: 10000, actionLabel: '되돌리기', onAction: () => {
+                    localStorage.setItem('autoBackupMode', 'download');
+                    this._abStart(true);
+                    this._abRefresh();
+                } });
+            }
+            // 마지막 백업과 달라졌는지 가리는 표(파일 내용은 빼고 업무·세부 정보·파일 목록으로). updatedAt은 저장할 때마다 바뀌므로 뺌
+            async _abSignature() {
+                let lib = [], repo = [];
+                try { lib = await this.dbManager.getAllFileKeys('lawLibrary'); } catch (e) {}
+                try { repo = await this.dbManager.getAllFileKeys('repoDocuments'); } catch (e) {}
+                const str = JSON.stringify([this.getSafeAllData(), this.checklistDetails, lib, repo], (k, v) => k === 'updatedAt' ? undefined : v);
+                let h = 5381;
+                for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+                return str.length + ':' + (h >>> 0).toString(36);
+            }
+            // opts: force(달라지지 않았어도 · 오늘 이미 받았어도) · quiet(잘 됐을 때 알림 없이)
+            async abRun(opts = {}) {
+                if (this._abBusy) return 'busy';
+                if (!this._dataLoaded) return 'wait';
+                if (!this._abOn()) return 'off';
+                this._abBusy = true;
+                try {
+                    if (!(this.allData.workflows || []).length) { this._abState = { kind: 'empty' }; this._abRefresh(); return 'empty'; }
+                    const sig = await this._abSignature();
+                    const last = localStorage.getItem('autoBackupLast');
+                    if (!opts.force) {
+                        if (sig === localStorage.getItem('autoBackupSig')) { this._abState = { kind: 'ok' }; return 'same'; }
+                        if (last && localDateStr(new Date(last)) === localDateStr()) return 'soon';   // 오늘은 이미 받음
+                    }
+                    let backup;
+                    this._bkQuiet = true;
+                    try { backup = await this._buildFullBackupObject(); } finally { this._bkQuiet = false; }
+                    const blob = new Blob([JSON.stringify(backup)], { type: 'application/json' });
+                    this._downloadBlob(blob, `업무내비게이터_자동백업_${localDateStr()}.json`);
+                    const nowIso = new Date().toISOString();
+                    let count = 0;
+                    try {
+                        localStorage.setItem('autoBackupLast', nowIso);
+                        localStorage.setItem('autoBackupSig', sig);
+                        localStorage.setItem('autoBackupSize', String(blob.size));
+                        localStorage.setItem('lastBackupTime', nowIso);
+                        count = (+localStorage.getItem('autoBackupDlCount') || 0) + 1;
+                        localStorage.setItem('autoBackupDlCount', String(count));
+                    } catch (e) {}
+                    this._abState = { kind: 'ok' };
+                    this._abWarned = false;
+                    if (!opts.quiet) {   // 브라우저의 다운로드 알림이 왜 떴는지 알 수 있게 · 지울 수 없어 쌓이므로 30개마다 알려 줌
+                        if (count && count % 30 === 0) this.showToast('info', '💾', `자동 백업: 다운로드 폴더에 백업 파일이 ${count}개쯤 쌓였습니다 — 「업무내비게이터_자동백업_날짜」 파일 가운데 오래된 것은 지워도 됩니다`, 12000);
+                        else this.showToast('info', '💾', '자동 백업: 오늘 백업 파일을 다운로드 폴더에 저장했습니다', 4000);
+                    }
+                    this._abRefresh();
+                    return 'saved';
+                } catch (e) {
+                    const msg = String((e && e.message) || e).slice(0, 120);
+                    console.error('자동 백업 실패:', e);
+                    this._abState = { kind: 'error', msg };
+                    try { this._errLogAdd && this._errLogAdd('자동 백업 실패', msg); } catch (x) {}
+                    if (opts.force || !this._abWarned) {
+                        this._abWarned = true;
+                        this.showToast('warning', '⚠️', `자동 백업을 하지 못했습니다 (${msg}) — [지금 백업하기]로 직접 저장해 주세요`, 12000, { duration: 12000, actionLabel: '백업 설정 열기', onAction: () => this.openPreferences('backup') });
+                    }
+                    this._abRefresh();
+                    return 'error';
+                } finally { this._abBusy = false; }
+            }
+            // 환경설정 → 백업 및 복원의 「자동 백업」 줄 — 꺼짐: [켜기] · 켜짐: 마지막 저장 + [끄기]
+            _abRowHtml() {
+                if (!this._abOn()) {
+                    return `<div class="prefs-row"><div class="prefs-row-label">자동 백업<small>켜 두면 바뀐 것이 있는 날마다 한 번, 다운로드 폴더에 저절로 저장합니다. 인터넷 기록을 지우거나 PC를 바꿔도 이 파일로 되돌릴 수 있습니다.</small></div>
+                            <button class="btn btn-primary btn-small" type="button" id="abOnBtn" onclick="app.abTurnOn()">켜기</button></div>`;
+                }
+                const st = this._abState || {};
+                const last = localStorage.getItem('autoBackupLast');
+                const size = +localStorage.getItem('autoBackupSize') || 0;
+                const sizeTxt = size ? ` · ${size >= 1048576 ? (size / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(size / 1024)) + 'KB'}` : '';
+                let line = last ? `마지막 저장 ${this.escapeHtml(fmtDateTime(last) || '')}${sizeTxt}` : '아직 저장한 파일이 없습니다';
+                let color = 'var(--text-muted)';
+                if (st.kind === 'error') { line = `저장하지 못했습니다 (${this.escapeHtml(st.msg || '')})`; color = '#ef4444'; }
+                else if (st.kind === 'empty') line = '업무가 생기면 저절로 저장합니다';
+                return `<div class="prefs-row"><div class="prefs-row-label">자동 백업 <span style="font-size:0.72rem;font-weight:600;color:#059669;">켜짐</span><small>바뀐 것이 있는 날마다 한 번, 다운로드 폴더에 저절로 저장합니다. 오래된 파일은 가끔 지워 주세요.</small>
+                            <small id="abStatus" style="color:${color};">${line}</small></div>
+                            <button class="btn btn-secondary btn-small" type="button" id="abOffBtn" onclick="app.abTurnOff()">끄기</button></div>`;
+            }
+
+            // opts.pick: 저장할 곳을 고르는 창을 먼저 띄움(환경설정의 [지금 백업하기]) — 자동 백업은 다운로드 폴더에, 이 단추는 USB·공유 폴더처럼 내가 고른 곳에.
+            //  · 창은 단추를 누른 바로 그때 띄운다(자료를 모으느라 몇 초 지나면 브라우저가 창을 막음)
+            //  · 창을 못 띄우는 브라우저·상황, 고른 곳에 못 쓸 때는 예전처럼 다운로드 폴더에 받음(백업을 못 하는 일은 없게)
+            //  · 저장 실패 빨간 줄·백업 알림의 단추는 pick 없이 부름 — 급할 때는 묻지 않고 바로 받는 편이 낫다
+            async _backupFull(btn, opts = {}) {
+                const fileName = `전체백업_${localDateStr()}_v${APP_VERSION}.json`;
+                let handle = null;
+                if (opts.pick && typeof window.showSaveFilePicker === 'function') {
+                    try {
+                        handle = await window.showSaveFilePicker({ id: 'worknav-backup', suggestedName: fileName, startIn: 'documents',
+                            types: [{ description: '업무 내비게이터 백업 파일', accept: { 'application/json': ['.json'] } }] });
+                    } catch (e) {
+                        if (e && e.name === 'AbortError') return;   // 고르다 닫음 — 아무 일도 하지 않음
+                        handle = null;
+                    }
+                }
                 const orig = btn.innerHTML;
                 btn.disabled = true; btn.textContent = '백업 중...';
                 try {
                     const backup = await this._buildFullBackupObject();
                     const { data: safeData, formsData, attachmentsData, lawLibraryData, repoDocumentsData } = backup;
-                    this._downloadJsonFile(backup, `전체백업_${localDateStr()}_v${APP_VERSION}.json`);
+                    let where = '';
+                    if (handle) {
+                        try {
+                            const blob = new Blob([JSON.stringify(backup)], { type: 'application/json' });   // 자동 백업과 같이 줄바꿈·빈칸 없이
+                            const w = await handle.createWritable();
+                            await w.write(blob);
+                            await w.close();
+                            where = ` — 「${handle.name}」`;
+                        } catch (e) {
+                            console.warn('고른 곳에 저장 실패 → 다운로드 폴더로:', e);
+                            this._downloadJsonFile(backup, fileName, true);
+                            where = ' — 고른 곳에 저장하지 못해 다운로드 폴더에 저장했습니다';
+                        }
+                    } else this._downloadJsonFile(backup, fileName, true);
                     localStorage.setItem('lastBackupTime', new Date().toISOString());
                     this._refreshPrefsIfOpen('backup');
                     const summary = `업무 ${(safeData.workflows || []).length}개 · 서식 ${Object.values(formsData).reduce((s, a) => s + a.length, 0)}개 · 첨부자료 ${Object.values(attachmentsData).reduce((s, a) => s + a.length, 0)}개 · 법령·매뉴얼 ${lawLibraryData.files.length}개 · 서식·문서함 ${repoDocumentsData.files.length}개`;
-                    this.showToast('success', '✅', `전체 백업 완료 — ${summary}`, 6000);
+                    this.showToast('success', '✅', `전체 백업 완료${where} — ${summary}`, 6000);
                 } catch (e) {
                     this.showToast('error', '❌', '백업 실패: ' + e.message);
                 } finally {
@@ -23220,8 +23439,11 @@ ${item.result.text}
                 return backup;
             }
 
-            _downloadJsonFile(obj, fileName) {
-                const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+            // compact: 줄바꿈·빈칸 없이 적음 — 전체 백업처럼 큰 파일(내용은 같고 크기만 줄어듦). 사람이 열어 읽는 「문제 보고」 파일은 줄을 나눠 적음
+            _downloadJsonFile(obj, fileName, compact) {
+                this._downloadBlob(new Blob([compact ? JSON.stringify(obj) : JSON.stringify(obj, null, 2)], { type: 'application/json' }), fileName);
+            }
+            _downloadBlob(blob, fileName) {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
@@ -23265,7 +23487,7 @@ ${item.result.text}
                     try {
                         safety = await this._buildFullBackupObject();
                         const t = new Date();
-                        this._downloadJsonFile(safety, `복원전_자동백업_${localDateStr(t)}_${pad2(t.getHours())}${pad2(t.getMinutes())}_v${APP_VERSION}.json`);
+                        this._downloadJsonFile(safety, `복원전_자동백업_${localDateStr(t)}_${pad2(t.getHours())}${pad2(t.getMinutes())}_v${APP_VERSION}.json`, true);
                     } catch (e) {
                         this._hideProgress();
                         this.showToast('error', '❌', '지금 자료를 먼저 저장하지 못해 복원을 멈췄습니다. 자료는 그대로입니다: ' + e.message, 8000);
@@ -37310,6 +37532,7 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
 
             // 백업·복원 진행 상태 표시용 오버레이 (단순 토스트로는 실시간 진행률을 보여주기 어려워 별도 구현)
             _showProgress(label) {
+                if (this._bkQuiet) return;   // 자동 백업은 화면을 가리지 않음
                 let el = document.getElementById('bkProgressOverlay');
                 if (!el) {
                     el = document.createElement('div');
@@ -37328,6 +37551,7 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                 el.style.display = 'block';
             }
             _updateProgress(label, current, total) {
+                if (this._bkQuiet) return;
                 const el = document.getElementById('bkProgressOverlay');
                 if (!el || el.style.display === 'none') this._showProgress(label);
                 const labelEl = document.getElementById('bkProgressLabel');
@@ -38329,7 +38553,7 @@ ${docScope === 'internal' ? `[내부결재 — 보고·검토·승인용]
                                     ${skipMark}${isRep ? '<span class="cl-rep-mark" title="여러 번 하는 일 — 할 때마다 기록이 쌓입니다">↻</span>' : ''}${this.escapeHtml(item.text)}${hasDot ? `<span class="cl-has-dot" title="${this.escapeHtml(dotTip)}">•</span>` : ''}${isNow ? '<span class="cl-now">· 지금 할 일</span>' : ''}${item.collabFrom && !isSkipped ? `<span class="cl-from-tag" title="회수하기 전에 받은 처리결과입니다">${this.escapeHtml(item.collabFrom)}</span>` : ''}${item.collabNew && !isSkipped ? `<span class="cl-new-dot" title="새 회신 — ${this.escapeHtml(item.collabNew.from || '')} 님 (${this.escapeHtml(fmtDateTime(item.collabNew.at, { short: true }))}) · 열어 보면 사라집니다"></span>` : ''}
                                     ${item.skipReason ? (item.skipManual
                                         ? `<span style="font-size:0.78rem;color:var(--text-muted);margin-left:8px;font-weight:500;">(${this.escapeHtml(item.skipReason)})</span>`
-                                        : `<span style="font-size:0.78rem;color:#ef4444;margin-left:8px;font-weight:500;">(사유: ${item.skipReason})</span>`) : ''}
+                                        : `<span style="font-size:0.78rem;color:#ef4444;margin-left:8px;font-weight:500;">(사유: ${this.escapeHtml(item.skipReason)})</span>`) : ''}
                                     ${branchMini}
                                 </span>
                                 ${(() => { const meta = [branchButtons].filter(Boolean).join(''); return meta ? `<span class="cl-meta">${meta}</span>` : ''; })()}
@@ -42652,9 +42876,10 @@ ${old}`;
                     <div class="prefs-status${old ? ' warn' : ''}"><span>${icon}</span><span>${lastText}${advice}</span></div>
                     <div class="prefs-group">
                         <div class="prefs-group-title">백업</div>
+                        ${this._abRowHtml()}
                         <div class="prefs-row">
-                            <div class="prefs-row-label">전체 백업 파일 저장<small>업무·첨부·서식·법령·매뉴얼·설정을 모두 담습니다. (AI·법제처 키는 빼고)</small></div>
-                            <button class="btn btn-primary btn-small" type="button" onclick="app._backupFull(this)">지금 백업하기</button>
+                            <div class="prefs-row-label">전체 백업 파일 저장<small>업무·첨부·서식·법령·매뉴얼·설정을 모두 담습니다. (AI·법제처 키는 빼고)${typeof window.showSaveFilePicker === 'function' ? ' 누르면 저장할 곳을 고릅니다.' : ''}</small></div>
+                            <button class="btn btn-primary btn-small" type="button" id="backupFullBtn" onclick="app._backupFull(this,{pick:true})">지금 백업하기</button>
                         </div>
                         <div class="prefs-row">
                             <div class="prefs-row-label">백업 알림<small>이 기간 동안 백업하지 않으면 프로그램을 열 때 알려 줍니다.</small></div>
@@ -42869,7 +43094,7 @@ ${old}`;
                     try {
                         const backup = await this._buildFullBackupObject();
                         const t = new Date();
-                        this._downloadJsonFile(backup, `초기화전_자동백업_${localDateStr(t)}_${pad2(t.getHours())}${pad2(t.getMinutes())}_v${APP_VERSION}.json`);
+                        this._downloadJsonFile(backup, `초기화전_자동백업_${localDateStr(t)}_${pad2(t.getHours())}${pad2(t.getMinutes())}_v${APP_VERSION}.json`, true);
                         localStorage.setItem('lastBackupTime', t.toISOString());
                     } catch (e) {
                         this.showToast('error', '❌', '자료를 먼저 저장하지 못해 멈췄습니다. 자료는 그대로입니다: ' + e.message, 8000);

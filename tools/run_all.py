@@ -26,6 +26,10 @@ cdp('전체 기능(16부)', ['mk_full_test.py', 'all'], timeout=2700)
 cdp('추천 1~4', ['mk_reco_test.py'])
 cdp('왕복(새로 고침·되돌리기·내보내기·백업)', ['mk_roundtrip_test.py'])
 cdp('문제 보고·오류 기록', ['mk_problem_test.py'])
+# 2026-11-29 자료를 잃지 않게 하는 장치 셋 — 빠른 판에서도 늘 돌림
+cdp('받은 파일 속 글(실행 안 됨)', ['mk_inject_test.py'], steps='steps_inject.json')
+cdp('저장 실패 알림', ['mk_savefail_test.py'], steps='steps_savefail.json')
+cdp('자동 백업·지금 백업하기', ['mk_autobackup_test.py'], steps='steps_autobackup.json')
 if not QUICK:
     cdp('많은 자료(업무 300개)', ['mk_bigdata_test.py', '300'])
     for t in ['row', 'zoom', 'printwin', 'cltitle', 'skippanel', 'tip3', 'panel', 'skip', 'tip', 'icon', 'pick_panel', 'main8', 'report3', 'report', 'files',
