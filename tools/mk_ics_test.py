@@ -3,12 +3,13 @@
 #   남은 마감만(끝난 할 일·건너뛴 할 일 빼고) · 업무 전체 마감 + 할 일 마감 · 날짜(하루 종일, 끝은 다음 날) · 제목·설명 · 쉼표·세미콜론·줄바꿈 처리 ·
 #   줄 끝 CRLF · 한 줄 75바이트 넘지 않음(한글은 글자 단위로 접음) · 번호(UID)가 다시 내보내도 같음 · 전날 아침 9시 알림 ·
 #   업무 하나만 고르면 그 업무 것만 · 남은 마감이 없으면 파일 없이 알림
+# 알림 글은 화면에서 읽지 않고 showToast에 들어온 글을 모아 확인(켤 때 뜨는 다른 알림이 덮어도 흔들리지 않게 — 전체 시험에서 두 번 떨어졌던 까닭)
 import json, os
 here = os.path.dirname(os.path.abspath(__file__))
 P = ("(async()=>{try{const W=ms=>new Promise(r=>setTimeout(r,ms));const $=id=>document.getElementById(id);"
      "const ok=(c,t)=>(c?'✓ ':'✗ ')+t;app.checkBackupReminder=()=>{};const ID=7997,ID2=7998;"
      "window.__dl=window.__dl||[];app._downloadBlob=(b,n)=>{window.__dl.push({n,b})};const dl=window.__dl;"
-     "const toast=()=>{const t=$('toast');return t&&t.classList.contains('show')?t.textContent:''};"
+     "if(!app.__st){app.__st=app.showToast.bind(app);window.__toasts=[];app.showToast=(...a)=>{window.__toasts.push(String(a[2]));return app.__st(...a)}}const toast=()=>(window.__toasts||[]).join(' ‖ ');"
      "const day=n=>localDateStr(new Date(Date.now()+n*864e5));const ymd=d=>d.replace(/-/g,'');"
      "const unfold=t=>t.replace(/\\r\\n /g,'');const evs=t=>unfold(t).split('BEGIN:VEVENT').slice(1).map(x=>Object.fromEntries(x.split('BEGIN:VALARM')[0].split('\\r\\n').filter(l=>l.indexOf(':')>0).map(l=>[l.slice(0,l.indexOf(':')),l.slice(l.indexOf(':')+1)])));")
 E = "}catch(e){return 'ERR '+e.message+' '+(e.stack||'').split('\\n')[1]}})()"
@@ -36,7 +37,7 @@ step("B 실제 클릭 → 달력 파일", "await W(900);const f=dl[0]||{};const 
 step("C 다시 내보내도 번호(UID)가 같음 · 업무 하나만 고르면 그 업무 것만", "const u1=evs(window.__ics).map(e=>e.UID).filter(u=>/wn-799[78]-/.test(u)).sort().join();dl.length=0;app.schedExportIcs();await W(300);const t2=await dl[0].b.text();"
      "const u2=evs(t2).map(e=>e.UID).filter(u=>/wn-799[78]-/.test(u)).sort().join();app._schedSet('wf',String(ID2));await W(400);dl.length=0;app.schedExportIcs();await W(300);const t3=await dl[0].b.text();const e3=evs(t3);"
      "return [ok(u1===u2&&u1.split(',').length===4,'번호 같음'),ok(e3.length===2&&e3.every(e=>/wn-7998-/.test(e.UID)),'고른 업무 것만 '+e3.length+'건: '+e3.map(e=>e.SUMMARY).join(' / '))].join(' · ')")
-step("D 남은 마감이 없으면 파일 없이 알림", "const w=app.allData.workflows.find(x=>x.id===ID2);const keep=[w.deadline,w.checklist[1].deadline];w.deadline='';delete w.checklist[1].deadline;app.hideToast();dl.length=0;app.schedExportIcs();await W(300);const t=toast();"
+step("D 남은 마감이 없으면 파일 없이 알림", "const w=app.allData.workflows.find(x=>x.id===ID2);const keep=[w.deadline,w.checklist[1].deadline];w.deadline='';delete w.checklist[1].deadline;app.hideToast();window.__toasts.length=0;dl.length=0;app.schedExportIcs();await W(300);const t=toast();"
      "w.deadline=keep[0];w.checklist[1].deadline=keep[1];return [ok(dl.length===0,'파일 없음'),ok(/남은 마감이 없습니다/.test(t),'알림: '+t.slice(0,30))].join(' · ')", nocheck=True)
 step("정리", "app.closeSchedule();app.hideToast();app._allowMassDelete=true;app.allData.workflows=app.allData.workflows.filter(w=>w.id!==ID&&w.id!==ID2);await app.saveDataImmediate();app.filterWorkflows();return 'ok'")
 

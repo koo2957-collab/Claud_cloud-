@@ -36,6 +36,8 @@ cdp('검색 넓히기', ['mk_search_test.py'])
 cdp('묻는 창 줄이기', ['mk_noask_test.py'])
 cdp('달력 내보내기(.ics)', ['mk_ics_test.py'])
 cdp('되풀이 업무', ['mk_recur_test.py'])
+cdp('선 아이콘·글자 크기 통일', ['mk_noemoji_test.py'])
+cdp('선 아이콘·글자 크기 통일 (AI)', ['mk_noemoji_test.py'], app=AIF)
 if not QUICK:
     cdp('많은 자료(업무 300개)', ['mk_bigdata_test.py', '300'])
     for t in ['row', 'zoom', 'printwin', 'cltitle', 'skippanel', 'tip3', 'panel', 'skip', 'tip', 'icon', 'pick_panel', 'main8', 'report3', 'report', 'files',

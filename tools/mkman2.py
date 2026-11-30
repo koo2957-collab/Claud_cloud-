@@ -47,6 +47,9 @@ scene("00_seed",
  "app.saveData();app.displayWorkflows();" + W(900))
 # ── 0. 하루의 시작
 scene("01_main", "", "'.sidebar, #sidebarUrgent, .urgent-section'")
+# 업무 찾기 — 업무팁에 적힌 말로 찾고 카드에 「찾은 곳」
+scene("01b_search", "const si=document.getElementById('mainSearchInput');si.value='나라장터';si.dispatchEvent(new Event('input',{bubbles:true}));" + W(800), "'#workflowList'")
+S.append({"label": "검색어 지우기", "js": "(async()=>{const si=document.getElementById('mainSearchInput');si.value='';si.dispatchEvent(new Event('input',{bubbles:true}));return '{}'})()"})
 scene("02_banner", "app.checkDeadlineNotifications({startup:true});" + W(900), "'#deadlineBanner'", keepToast=True)
 scene("03_notify", "app.hideDeadlineBanner();const b=document.getElementById('deadlineBanner');if(b){b.classList.remove('show');b.style.display='none';}app.toggleNotifyCenter();" + W(700), "'#notifyCenterMenu'")
 scene("04_newmenu", "if(document.getElementById('notifyCenterMenu')?.classList.contains('show'))app.toggleNotifyCenter();document.body.click();" + W(300) + "document.querySelector('[onclick*=\"newWorkMenu\"]').click();" + W(400), "'#newWorkMenu'")
@@ -129,6 +132,8 @@ scene("29_done", "app._shareClose();" + W(300) + "app.focusWorkflow(window.__pm)
 scene("30_main_done", "app.markWorkflowDone(window.__pm);" + W(900) + "if(app.focusMode)app.exitFocusMode();" + W(600) + "const t=document.querySelector('.filter-tab[data-mode=\"done\"]');t&&t.click();" + W(600), "'#workflowList'")
 scene("31_reference", "app.openWorkflowManager();" + W(700) + "app.wfmSetTab('done');" + W(400) + "const tr=document.querySelector('#wfmTableBody tr[data-sel-key=\"'+window.__pm+'\"]');tr&&tr.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:600,clientY:320}));" + W(500), "'#wfmCtxMenu'")
 scene("32_reftab", "document.getElementById('wfmCtxMenu').style.display='none';app.setReference(window.__pm,true);" + W(700) + "const mk=document.querySelector('#refRegisterModal [data-act=ok]');mk&&mk.click();" + W(1200) + "app.wfmSetTab('reference');" + W(700), "'#workflowManagerModal .wfm-tabs'")
+scene("32b_recur", "app.closeModal('workflowManagerModal');" + W(400) + "const r=app.allData.workflows.find(w=>w.isReference&&!w.isDeleted&&/월간/.test(w.title));window.__ref=r.id;app.focusWorkflow(r.id);" + W(1400) + "app.openRecurDialog(r.id);" + W(400) + "const e=document.getElementById('recurEvery');e.value='month';e.dispatchEvent(new Event('change'));document.getElementById('recurDue').value='5';document.getElementById('recurDue').dispatchEvent(new Event('input'));" + W(400), "'#recurModal .modal-content'")
+S.append({"label": "되풀이 창 닫고 업무 관리로", "js": "(async()=>{app.closeRecurDialog();app.exitFocusMode();await new Promise(r=>setTimeout(r,600));app.openWorkflowManager();await new Promise(r=>setTimeout(r,900));return '{}'})()"})
 scene("33_archive", "app.wfmSetTab('done');" + W(400) + "app.archiveTemplate(window.__old);" + W(900) + "app.wfmSetTab('archived');" + W(700), "'#wfmTableBody'")
 scene("34_folders", "app.wfmSetTab('all');" + W(300) + "app._wfmCreateFolderAt('','회계·계약');app._wfmCreateFolderAt('','정기 보고');app._wfmCreateFolderAt('회계·계약','2026년');app.saveData();app._wfmMoveItems([window.__pw,window.__wid],[],'회계·계약/2026년');app._wfmMoveItems([window.__pm],[],'정기 보고');app.wfmSelectFolder('회계·계약/2026년');" + W(700), "'#wfmSidebar'")
 # ── 8. 조직 자료
@@ -138,6 +143,7 @@ scene("36_repo", "const m=[...document.querySelectorAll('.modal.show')].pop();co
 scene("36b_repo_replace", "const ds=await app._getAllRepoDocuments();const d=ds.find(x=>/공개내역서/.test(x.name));app._fbCfg('repo').upload([new File(['새 판 '+'2'.repeat(400)],d.name,{type:d.type||'application/octet-stream'})],d.folderId??null);" + W(1500), "[...document.querySelectorAll('.modal.show .modal-content')].pop()")
 # ── 9. 안전 · 설정
 scene("37_trash", "document.getElementById('owCancelBtn')?.click();" + W(500) + "app.closeModal('documentRepoModal');" + W(300) + "app.allData.workflows.unshift({id:9990,type:'manual',title:'시험 삼아 만든 업무 (지운 것)',checklist:[{text:'연습',completed:false}],date:'2026. 10. 11.',createdAt:new Date().toISOString(),folderPath:''});app.saveData();app._wfmDeleteItems([9990],[]);" + W(600) + "app.openTrashModal();" + W(800) + "const it=document.querySelector('#trash-item-9990');it&&it.click();" + W(300), "'#trashModal .modal-content'")
+scene("38a_autobackup", "app.closeModal('trashModal');" + W(300) + "localStorage.setItem('autoBackupMode','download');localStorage.setItem('autoBackupLast',new Date().toISOString());localStorage.setItem('autoBackupSize','1153000');localStorage.setItem('lastBackupTime',new Date().toISOString());app._abState={kind:'ok'};app.openPreferences('backup');" + W(900), "document.getElementById('abOffBtn').closest('.prefs-row')")
 scene("38_backup", "app.closeModal('trashModal');" + W(300) + "app.openPreferences('backup');" + W(900), "'#prefsModal .modal-content'")
 scene("38b_prefs", "app.openMyInfo();" + W(900), "'#prefsModal .modal-content'")
 # ── 10. 연습 업무 넣기 (메뉴)
